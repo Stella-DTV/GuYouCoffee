@@ -73,7 +73,7 @@ namespace GuYou.Repositories.Migrations
 
                     b.HasKey("CoffeeMixId");
 
-                    b.ToTable("CoffeeMixes");
+                    b.ToTable("CoffeeMix");
                 });
 
             modelBuilder.Entity("GuYou.Repositories.Models.Category", b =>
@@ -268,7 +268,7 @@ namespace GuYou.Repositories.Migrations
 
                     b.HasKey("DiscountId");
 
-                    b.ToTable("Discounts");
+                    b.ToTable("Discount");
                 });
 
             modelBuilder.Entity("GuYou.Repositories.Models.Inventory", b =>
@@ -392,7 +392,7 @@ namespace GuYou.Repositories.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Orders");
+                    b.ToTable("Order");
                 });
 
             modelBuilder.Entity("GuYou.Repositories.Models.OrderDetail", b =>
@@ -543,7 +543,7 @@ namespace GuYou.Repositories.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("ReviewLikes");
+                    b.ToTable("ReviewLike");
                 });
 
             modelBuilder.Entity("GuYou.Repositories.Models.ShippingDetail", b =>
@@ -959,7 +959,7 @@ namespace GuYou.Repositories.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Reviews");
+                    b.ToTable("Review");
                 });
 
             modelBuilder.Entity("GuYou.Repositories.Models.CoffeeBean", b =>
