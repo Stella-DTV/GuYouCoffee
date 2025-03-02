@@ -111,21 +111,5 @@ namespace GuYou.Services.Implements
                 PageNumber = pagedCoffeeMixes.PageNumber
             };
         }
-        public async Task<PagedResult<CoffeeMixDTO>> GetPagedCoffeeMixesbyCategoryAsync(PageRequest pageRequest, string categoryName)
-        {
-            var pagedCoffeeMixes = await _coffeeMixRepository.GetPagedCoffeeMixesByCategoryAsync(pageRequest, categoryName);
-            return new PagedResult<CoffeeMixDTO>
-            {
-                Items = _mapper.Map<List<CoffeeMixDTO>>(pagedCoffeeMixes.Items),
-                TotalCount = pagedCoffeeMixes.TotalCount,
-                PageSize = pagedCoffeeMixes.PageSize,
-                PageNumber = pagedCoffeeMixes.PageNumber
-            };
-        }
-        public async Task<IEnumerable<CoffeeMixDTO>> GetRecommendedCoffeeMixesAsync()
-        {
-            var recommendedCoffeeMixes = await _coffeeMixRepository.GetAllRecommendedAsync();
-            return _mapper.Map<IEnumerable<CoffeeMixDTO>>(recommendedCoffeeMixes);
-        }
     }
 }
