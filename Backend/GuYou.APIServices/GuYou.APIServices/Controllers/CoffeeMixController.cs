@@ -35,6 +35,35 @@ namespace GuYou.APIServices.Controllers
                 return StatusCode(500, ex.Message);
             }
         }
+        [HttpGet("ByCategory")]
+        public async Task<ActionResult<PagedResult<CoffeeMixDTO>>> GetPagedCoffeeMixesByCategory([FromQuery] string category, [FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 10)
+        {
+            try
+            {
+                var pageRequest = new PageRequest { PageNumber = pageNumber, PageSize = pageSize };
+                var coffeeMixes = await _coffeeMixService.GetPagedCoffeeMixesbyCategoryAsync(pageRequest, category);
+                return Ok(coffeeMixes);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
+        }
+        [HttpGet("Recommended")]
+        public async Task<ActionResult<IEnumerable<CoffeeMixDTO>>> GetRecommendedCoffeeMixes()
+        {
+            try
+            {
+                var recommendedCoffeeMixes = await _coffeeMixService.GetRecommendedCoffeeMixesAsync();
+                return Ok(recommendedCoffeeMixes);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
+        }
+
+
 
         [HttpGet("{id}")]
         public async Task<ActionResult<CoffeeMixDTO>> GetCoffeeMixById(int id)
