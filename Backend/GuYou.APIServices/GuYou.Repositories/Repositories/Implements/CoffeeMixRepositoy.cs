@@ -29,5 +29,22 @@ namespace GuYou.Repositories.Repositories.Implements
 
             return await query.CreatePagingAsync(pageRequest.PageNumber, pageRequest.PageSize);
         }
+        public async Task<PagedResult<CoffeeMix>> GetPagedCoffeeMixesByCategoryAsync(PageRequest pageRequest, string category)
+        {
+            var query = _context.CoffeeMix
+                .Include(cm => cm.CoffeeMixDetails)
+                .Include(cm => cm.Reviews)
+                .Where(c => c.Category.Name == category);
+
+            return await query.CreatePagingAsync(pageRequest.PageNumber, pageRequest.PageSize);
+        }
+        public async Task<List<CoffeeMix>> GetAllRecommendedAsync()
+        {
+            return await _context.CoffeeMix
+                .Include(cm => cm.CoffeeMixDetails)
+                .Include(cm => cm.Reviews)
+                .Where(cm => cm.IsRecommend == true)
+                .ToListAsync();
+        }
     }
 }
