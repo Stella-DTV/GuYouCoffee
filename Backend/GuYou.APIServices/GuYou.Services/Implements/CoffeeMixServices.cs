@@ -1,9 +1,11 @@
 ﻿using AutoMapper;
 using GuYou.Contracts.DTOs;
 using GuYou.Contracts.DTOs.Paging;
+using GuYou.Contracts.Request;
 using GuYou.Repositories.Repositories.Implements;
 using GuYou.Repositories.Repositories.Interfaces;
 using GuYou.Services.Interfaces;
+using Microsoft.AspNetCore.Http;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -13,16 +15,18 @@ namespace GuYou.Services.Implements
     public class CoffeeMixServices : ICoffeeMixService
     {
         private readonly CoffeeMixRepository _coffeeMixRepository;
+        private readonly IAzureBlobService _azureBlobService;
         private readonly IMapper _mapper;
         private readonly IUserContextService _userContextService;
         private readonly ITimeService _timeService;
 
-        public CoffeeMixServices(CoffeeMixRepository coffeeMixRepository, IMapper mapper, IUserContextService userContextService, ITimeService timeService)
+        public CoffeeMixServices(IAzureBlobService azureBlobService, CoffeeMixRepository coffeeMixRepository, IMapper mapper, IUserContextService userContextService, ITimeService timeService)
         {
             _coffeeMixRepository = coffeeMixRepository;
             _mapper = mapper;
             _userContextService = userContextService;
             _timeService = timeService;
+            _azureBlobService = azureBlobService;   
         }
 
         public async Task<IEnumerable<CoffeeMixDTO>> GetAllCoffeeMixesAsync()
@@ -37,15 +41,22 @@ namespace GuYou.Services.Implements
             return _mapper.Map<CoffeeMixDTO>(coffeeMixEntity);
         }
 
-        public async Task<CoffeeMixDTO> CreateCoffeeMixAsync(CoffeeMixDTO newCoffeeMixDTO)
+        public async Task<CoffeeMixDTO> CreateCoffeeMixAsync(CreateCoffeeMix newCoffeeMixDTO, IFormFile imageFile)
         {
             try
             {
+                if (imageFile != null)
+                {
+                    newCoffeeMixDTO.ImagePath = await _azureBlobService.UploadImageAsync(imageFile);
+                }
+
                 var newCoffeeMix = _mapper.Map<CoffeeMix>(newCoffeeMixDTO);
                 newCoffeeMix.CreatedBy = _userContextService.GetCurrentUserId();
                 newCoffeeMix.LastUpdatedBy = newCoffeeMix.CreatedBy;
                 newCoffeeMix.CreatedTime = _timeService.SystemTimeNow;
                 newCoffeeMix.LastUpdatedTime = _timeService.SystemTimeNow;
+                newCoffeeMix.ImagePath = newCoffeeMixDTO.ImagePath;
+
                 var createdCoffeeMix = await _coffeeMixRepository.CreateAsync(newCoffeeMix);
                 return _mapper.Map<CoffeeMixDTO>(createdCoffeeMix);
             }
@@ -54,6 +65,7 @@ namespace GuYou.Services.Implements
                 throw new Exception("An error occurred while creating the coffee mix", ex);
             }
         }
+
 
         public async Task<bool> UpdateCoffeeMixAsync(CoffeeMixDTO updatedCoffeeMixDTO)
         {

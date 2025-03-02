@@ -2,6 +2,7 @@
 using GuYou.Contracts.DTOs;
 using GuYou.Contracts.DTOs.Paging;
 using GuYou.Contracts.Request;
+using GuYou.Repositories.Configure;
 using GuYou.Repositories.Models;
 using GuYou.Repositories.Repositories.Implements;
 using GuYou.Repositories.Repositories.Interfaces;
@@ -44,10 +45,22 @@ namespace GuYou.Services.Implements
             try
             {
                 var newCategory = _mapper.Map<Category>(newCategoryDto);
+
+                // Map the Type string to the CategoryType enum
+                if (Enum.TryParse(newCategoryDto.Type, out CategoryType categoryType))
+                {
+                    newCategory.Type = categoryType;
+                }
+                else
+                {
+                    throw new Exception("Invalid category type");
+                }
+
                 newCategory.CreatedBy = _userContextService.GetCurrentUserId();
                 newCategory.LastUpdatedBy = newCategory.CreatedBy;
                 newCategory.CreatedTime = _timeService.SystemTimeNow;
                 newCategory.LastUpdatedTime = _timeService.SystemTimeNow;
+
                 var createdCategory = await _categoryRepository.CreateAsync(newCategory);
                 return _mapper.Map<CategoryDto>(createdCategory);
             }

@@ -1,6 +1,8 @@
 ﻿using GuYou.Contracts.DTOs;
 using GuYou.Contracts.DTOs.Paging;
 using GuYou.Contracts.DTOs.UserDTO;
+using GuYou.Contracts.Request;
+using Microsoft.AspNetCore.Http;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,7 +15,7 @@ namespace GuYou.Services.Interfaces
     {
         Task<IEnumerable<CoffeeMixDTO>> GetAllCoffeeMixesAsync();
         Task<CoffeeMixDTO> GetCoffeeMixByIdAsync(int id);
-        Task<CoffeeMixDTO> CreateCoffeeMixAsync(CoffeeMixDTO coffeeMixDto);
+        Task<CoffeeMixDTO> CreateCoffeeMixAsync(CreateCoffeeMix coffeeMixDto, IFormFile image);
         Task<bool> UpdateCoffeeMixAsync(CoffeeMixDTO coffeeMixDto);
         Task<bool> DeleteCoffeeMixAsync(int id);
         Task<PagedResult<CoffeeMixDTO>> GetPagedCoffeeMixesAsync(PageRequest pageRequest);

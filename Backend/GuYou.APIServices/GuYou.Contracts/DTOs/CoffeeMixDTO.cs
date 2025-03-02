@@ -6,11 +6,11 @@ namespace GuYou.Contracts.DTOs
     public class CoffeeMixDTO
     {
         public int CoffeeMixId { get; set; }
-        public string Name { get; set; }
-        public string ImagePath { get; set; }
-        public string Description { get; set; }
-        public decimal Price { get; set; }
-        public double WeightInGrams { get; set; }
+        public string? Name { get; set; }
+        public string? ImagePath { get; set; }
+        public string? Description { get; set; }
+        public decimal? Price { get; set; }
+        public double? WeightInGrams { get; set; }
         public string? Origin { get; set; }
         public string? RoastType { get; set; }
         public string? RecommendBrewingMethod { get; set; }
@@ -19,8 +19,8 @@ namespace GuYou.Contracts.DTOs
         public double? Bitterness { get; set; }
         public string? RecommendFor { get; set; }
         public bool? IsRecommend { get; set; }
-        public int CategoryId { get; set; }
-        public string CategoryName { get; set; }
-        public ICollection<CoffeeMixDetailDTO> CoffeeMixDetails { get; set; }
+        public int? CategoryId { get; set; }
+        public string? CategoryName { get; set; }
+        public ICollection<CoffeeMixDetailDTO>? CoffeeMixDetails { get; set; }
     }
 }

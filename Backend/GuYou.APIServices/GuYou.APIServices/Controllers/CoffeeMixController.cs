@@ -6,6 +6,7 @@ using GuYou.Contracts.DTOs.Paging;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using GuYou.Contracts.Request;
 
 namespace GuYou.APIServices.Controllers
 {
@@ -54,11 +55,11 @@ namespace GuYou.APIServices.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<CoffeeMixDTO>> CreateCoffeeMix([FromBody] CoffeeMixDTO newCoffeeMix)
+        public async Task<ActionResult<CoffeeMixDTO>> CreateCoffeeMix([FromForm] CreateCoffeeMix newCoffeeMix, IFormFile image)
         {
             try
             {
-                var createdCoffeeMix = await _coffeeMixService.CreateCoffeeMixAsync(newCoffeeMix);
+                var createdCoffeeMix = await _coffeeMixService.CreateCoffeeMixAsync(newCoffeeMix, image);
                 return CreatedAtAction(nameof(GetCoffeeMixById), new { id = createdCoffeeMix.CoffeeMixId }, createdCoffeeMix);
             }
             catch (Exception ex)

@@ -14,7 +14,7 @@ namespace GuYou.Services.Implements
     public class AzureBlobService : IAzureBlobService
     {
         private readonly string _connectionString;
-        private readonly string _containerName = "guest-images";
+        private readonly string _containerName = "guyoucoffeimage";
 
         public AzureBlobService(string connectionString)
         {
