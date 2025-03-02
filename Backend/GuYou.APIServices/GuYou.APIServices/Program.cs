@@ -130,7 +130,6 @@ builder.Services.AddScoped<IPaymentService, PaymentServices>();
 builder.Services.AddScoped<IReviewService, ReviewServices>();
 builder.Services.AddScoped<IReviewLikeService, ReviewLikeServices>();
 builder.Services.AddScoped<IShippingDetailService, ShippingDetailServices>();
-builder.Services.AddScoped<ISupplierService, SupplierServices>();
 
 // Add the repositories for dependency injection
 builder.Services.AddScoped<CategoryRepository>();
@@ -138,7 +137,6 @@ builder.Services.AddScoped<CoffeeBeanRepository>();
 builder.Services.AddScoped<CoffeeMixRepository>();
 builder.Services.AddScoped<CoffeeMixDetailRepository>();
 builder.Services.AddScoped<DiscountRepository>();
-builder.Services.AddScoped<InventoryRepository>();
 builder.Services.AddScoped<OrderRepository>();
 builder.Services.AddScoped<OrderDetailRepository>();
 builder.Services.AddScoped<PackagingRepository>();
@@ -146,7 +144,6 @@ builder.Services.AddScoped<PaymentRepository>();
 builder.Services.AddScoped<ReviewRepository>();
 builder.Services.AddScoped<ReviewLikeRepository>();
 builder.Services.AddScoped<ShippingDetailRepository>();
-builder.Services.AddScoped<SupplierRepository>();
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle

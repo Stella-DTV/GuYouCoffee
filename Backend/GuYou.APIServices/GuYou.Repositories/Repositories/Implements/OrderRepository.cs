@@ -19,7 +19,6 @@ namespace GuYou.Repositories.Repositories.Implements
             return await _context.Order
                 .Include(o => o.User)
                 .Include(o => o.Discount)
-                .Include(o => o.Packaging)
                 .Include(o => o.OrderDetails)
                 .Include(o => o.Payments)
                 .Include(o => o.ShippingDetail)
@@ -32,7 +31,6 @@ namespace GuYou.Repositories.Repositories.Implements
                 .Where(e => e.IsActive && !e.IsDelete)
                 .Include(o => o.User)
                 .Include(o => o.Discount)
-                .Include(o => o.Packaging)
                 .Include(o => o.OrderDetails)
                 .Include(o => o.Payments)
                 .Include(o => o.ShippingDetail);

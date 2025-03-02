@@ -18,7 +18,7 @@ namespace GuYou.Repositories.Repositories.Implements
         {
             return await _context.Packaging
                 .Include(p => p.Category)
-                .Include(p => p.Inventory)
+                .Include(p => p.Sticker)
                 .ToListAsync();
         }
 
@@ -26,7 +26,7 @@ namespace GuYou.Repositories.Repositories.Implements
         {
             var query = _context.Packaging
                 .Include(p => p.Category)
-                .Include(p => p.Inventory);
+                .Include(p => p.Sticker);
 
             return await query.CreatePagingAsync(pageRequest.PageNumber, pageRequest.PageSize);
         }

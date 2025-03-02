@@ -2,6 +2,7 @@
 using GuYou.Contracts.DTOs;
 using GuYou.Contracts.DTOs.UserDTO;
 using GuYou.Contracts.Request;
+using GuYou.DTOs;
 using GuYou.Repositories.Models;
 using Microsoft.AspNetCore.Identity;
 
@@ -11,25 +12,26 @@ namespace GuYou.Repositories.Configure
     {
         public MappingProfile()
         {
-
             CreateMap<IdentityUser, UserDTO>().ReverseMap();
             CreateMap<User, UserDTO>().ReverseMap();
             CreateMap<User, UserResponse>().ReverseMap();
             CreateMap<User, UpdateUserDTO>().ReverseMap();
             CreateMap<IdentityRole, RoleResponse>().ReverseMap();
 
-
             // Category
             CreateMap<Category, CategoryDto>().ReverseMap();
             CreateMap<Category, CreateCategoryRequest>().ReverseMap();
+
             // CoffeeBean
             CreateMap<CoffeeBean, CoffeeBeanDto>().ReverseMap();
 
             // CoffeeMix
-            CreateMap<CoffeeMix, CoffeeMixDto>().ReverseMap();
+            CreateMap<CoffeeMix, CoffeeMixDTO>()
+                    .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.Category.Name));
+            CreateMap<CoffeeMix, CoffeeMixDTO>().ReverseMap();
 
             // CoffeeMixDetail
-            CreateMap<CoffeeMixDetail, CoffeeMixDetailDto>().ReverseMap();
+            CreateMap<CoffeeMixDetail, CoffeeMixDetailDTO>().ReverseMap();
 
             // Discount
             CreateMap<Discount, DiscountDto>().ReverseMap();
@@ -55,9 +57,10 @@ namespace GuYou.Repositories.Configure
             // ShippingDetail
             CreateMap<ShippingDetail, ShippingDetailDto>().ReverseMap();
 
-            // Supplier
-            CreateMap<Supplier, SupplierDto>().ReverseMap();
+            // Sticker
+            CreateMap<Sticker, StickerDTO>()
+                .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.Category.Name));
+            CreateMap<Sticker, StickerDTO>().ReverseMap();
         }
     }
-
 }

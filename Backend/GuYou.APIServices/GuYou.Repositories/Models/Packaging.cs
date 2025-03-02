@@ -14,10 +14,11 @@ namespace GuYou.Repositories.Models
         public string Material { get; set; }
         public decimal Price { get; set; }
         public int CategoryId { get; set; }
-        public string Sticker { get; set; }
+        public int StickerId { get; set; }  
         public string Pattern { get; set; }
         public string TextMessage { get; set; }
+        public virtual Sticker Sticker { get; set; }
         public virtual Category Category { get; set; }
-        public virtual Inventory Inventory { get; set; }
     }
+
 }

@@ -17,14 +17,16 @@ namespace GuYou.Repositories.Repositories.Implements
         public async Task<List<Category>> GetAllAsync()
         {
             return await _context.Category
-                .Include(c => c.CoffeeBeans)
+                .Include(c => c.Stickers)
+                .Include(c => c.CoffeeMixes)
                 .Include(c => c.Packagings)
                 .ToListAsync();
         }
         public async Task<PagedResult<Category>> GetPagedCategorysAsync(PageRequest pageRequest)
         {
             var query = _context.Category
-                .Include(c => c.CoffeeBeans)
+                .Include(c => c.Stickers)
+                .Include(c => c.CoffeeMixes)
                 .Include(c => c.Packagings);
 
             return await query.CreatePagingAsync(pageRequest.PageNumber, pageRequest.PageSize);

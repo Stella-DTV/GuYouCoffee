@@ -1,16 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace GuYou.Contracts.DTOs
+﻿namespace GuYou.DTOs
 {
-    public class CoffeeMixDetailDto
+    public class CoffeeMixDetailDTO
     {
         public int CoffeeMixDetailId { get; set; }
         public int CoffeeMixId { get; set; }
         public int CoffeeBeanId { get; set; }
+        public string CoffeBeanName { get; set; }
         public int Percentage { get; set; }
     }
 

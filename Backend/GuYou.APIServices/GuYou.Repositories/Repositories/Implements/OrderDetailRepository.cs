@@ -18,6 +18,7 @@ namespace GuYou.Repositories.Repositories.Implements
         {
             return await _context.OrderDetail
                 .Include(od => od.Order)
+                .Include(od => od.Packaging)
                 .Include(od => od.CoffeeMix)
                 .ToListAsync();
         }

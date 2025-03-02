@@ -11,10 +11,8 @@ namespace GuYou.Repositories.Models
     {
         public int InventoryId { get; set; }
         public int CoffeeBeanId { get; set; }
-        public int PackagingId { get; set; }
         public double QuantityInKilograms { get; set; } // Quantity left in kilograms
         public virtual CoffeeBean CoffeeBean { get; set; }
-        public virtual Packaging Packaging { get; set; }
     }
 
 }

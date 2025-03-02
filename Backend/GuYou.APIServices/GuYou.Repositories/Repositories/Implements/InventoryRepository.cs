@@ -18,7 +18,6 @@ namespace GuYou.Repositories.Repositories.Implements
         {
             return await _context.Inventory
                 .Include(i => i.CoffeeBean)
-                .Include(i => i.Packaging)
                 .ToListAsync();
         }
 
@@ -26,8 +25,7 @@ namespace GuYou.Repositories.Repositories.Implements
         {
             var query = _context.Inventory
                 .Where(e => e.IsActive && !e.IsDelete)
-                .Include(i => i.CoffeeBean)
-                .Include(i => i.Packaging);
+                .Include(i => i.CoffeeBean);
 
             return await query.CreatePagingAsync(pageRequest.PageNumber, pageRequest.PageSize);
         }

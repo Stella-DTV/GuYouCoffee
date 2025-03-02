@@ -17,8 +17,6 @@ namespace GuYou.Repositories.Repositories.Implements
         public async Task<List<CoffeeBean>> GetAllAsync()
         {
             return await _context.CoffeeBean
-                .Include(cb => cb.Category)
-                .Include(cb => cb.Supplier)
                 .Include(cb => cb.CoffeeMixDetails)
                 .Include(cb => cb.Inventory)
                 .Include(cb => cb.Reviews)
@@ -29,8 +27,6 @@ namespace GuYou.Repositories.Repositories.Implements
         {
             var query = _context.CoffeeBean
                 .Where(e => e.IsActive && !e.IsDelete)
-                .Include(cb => cb.Category)
-                .Include(cb => cb.Supplier)
                 .Include(cb => cb.CoffeeMixDetails)
                 .Include(cb => cb.Inventory)
                 .Include(cb => cb.Reviews);

@@ -13,8 +13,8 @@ namespace GuYou.Repositories.Models
         public int OrderId { get; set; }
         public int? CoffeeMixId { get; set; }
 
-        [NotMapped]
-        public CustomMixConfiguration CustomMixConfiguration { get; set; } // Custom mix configuration object
+        public int? PackagingId { get; set; } // Reference to the selected packaging
+        public virtual Packaging Packaging { get; set; }
 
         public int Quantity { get; set; }
         public decimal UnitPrice { get; set; }

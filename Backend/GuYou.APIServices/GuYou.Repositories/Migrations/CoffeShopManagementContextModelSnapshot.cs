@@ -30,6 +30,15 @@ namespace GuYou.Repositories.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CoffeeMixId"));
 
+                    b.Property<double?>("Bitterness")
+                        .HasColumnType("float");
+
+                    b.Property<double?>("CaffeinePercent")
+                        .HasColumnType("float");
+
+                    b.Property<int>("CategoryId")
+                        .HasColumnType("int");
+
                     b.Property<string>("CreatedBy")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -47,10 +56,17 @@ namespace GuYou.Repositories.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("ImagePath")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
                     b.Property<bool>("IsDelete")
+                        .HasColumnType("bit");
+
+                    b.Property<bool?>("IsRecommend")
                         .HasColumnType("bit");
 
                     b.Property<string>("LastUpdatedBy")
@@ -64,14 +80,31 @@ namespace GuYou.Repositories.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Origin")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<decimal>("Price")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<double>("WeightInKilograms")
+                    b.Property<string>("RecommendBrewingMethod")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("RecommendFor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("RoastType")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Taste")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<double>("WeightInGrams")
                         .HasColumnType("float");
 
                     b.HasKey("CoffeeMixId");
+
+                    b.HasIndex("CategoryId");
 
                     b.ToTable("CoffeeMix");
                 });
@@ -114,6 +147,9 @@ namespace GuYou.Repositories.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
+
                     b.HasKey("CategoryId");
 
                     b.ToTable("Category");
@@ -126,9 +162,6 @@ namespace GuYou.Repositories.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CoffeeBeanId"));
-
-                    b.Property<int>("CategoryId")
-                        .HasColumnType("int");
 
                     b.Property<string>("CreatedBy")
                         .IsRequired()
@@ -168,14 +201,7 @@ namespace GuYou.Repositories.Migrations
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<int>("SupplierId")
-                        .HasColumnType("int");
-
                     b.HasKey("CoffeeBeanId");
-
-                    b.HasIndex("CategoryId");
-
-                    b.HasIndex("SupplierId");
 
                     b.ToTable("CoffeeBean");
                 });
@@ -204,14 +230,6 @@ namespace GuYou.Repositories.Migrations
                     b.HasIndex("CoffeeMixId");
 
                     b.ToTable("CoffeeMixDetail");
-                });
-
-            modelBuilder.Entity("GuYou.Repositories.Models.CustomMixConfiguration", b =>
-                {
-                    b.Property<double>("WeightInKilograms")
-                        .HasColumnType("float");
-
-                    b.ToTable("CustomMixConfiguration");
                 });
 
             modelBuilder.Entity("GuYou.Repositories.Models.Discount", b =>
@@ -308,18 +326,12 @@ namespace GuYou.Repositories.Migrations
                     b.Property<DateTimeOffset>("LastUpdatedTime")
                         .HasColumnType("datetimeoffset");
 
-                    b.Property<int>("PackagingId")
-                        .HasColumnType("int");
-
                     b.Property<double>("QuantityInKilograms")
                         .HasColumnType("float");
 
                     b.HasKey("InventoryId");
 
                     b.HasIndex("CoffeeBeanId")
-                        .IsUnique();
-
-                    b.HasIndex("PackagingId")
                         .IsUnique();
 
                     b.ToTable("Inventory");
@@ -369,9 +381,6 @@ namespace GuYou.Repositories.Migrations
                     b.Property<DateTime>("OrderDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<int?>("PackagingId")
-                        .HasColumnType("int");
-
                     b.Property<string>("PaymentMethod")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -387,8 +396,6 @@ namespace GuYou.Repositories.Migrations
                     b.HasKey("OrderId");
 
                     b.HasIndex("DiscountId");
-
-                    b.HasIndex("PackagingId");
 
                     b.HasIndex("UserId");
 
@@ -409,6 +416,9 @@ namespace GuYou.Repositories.Migrations
                     b.Property<int>("OrderId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("PackagingId")
+                        .HasColumnType("int");
+
                     b.Property<int>("Quantity")
                         .HasColumnType("int");
 
@@ -421,6 +431,8 @@ namespace GuYou.Repositories.Migrations
                     b.HasIndex("CoffeeMixId");
 
                     b.HasIndex("OrderId");
+
+                    b.HasIndex("PackagingId");
 
                     b.ToTable("OrderDetail");
                 });
@@ -452,9 +464,8 @@ namespace GuYou.Repositories.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Sticker")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("StickerId")
+                        .HasColumnType("int");
 
                     b.Property<string>("TextMessage")
                         .IsRequired()
@@ -463,6 +474,9 @@ namespace GuYou.Repositories.Migrations
                     b.HasKey("PackagingId");
 
                     b.HasIndex("CategoryId");
+
+                    b.HasIndex("StickerId")
+                        .IsUnique();
 
                     b.ToTable("Packaging");
                 });
@@ -605,53 +619,6 @@ namespace GuYou.Repositories.Migrations
                         .IsUnique();
 
                     b.ToTable("ShippingDetail");
-                });
-
-            modelBuilder.Entity("GuYou.Repositories.Models.Supplier", b =>
-                {
-                    b.Property<int>("SupplierId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SupplierId"));
-
-                    b.Property<string>("ContactInfo")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("CreatedBy")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTimeOffset>("CreatedTime")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<string>("DeletedBy")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTimeOffset?>("DeletedTime")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("IsDelete")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("LastUpdatedBy")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTimeOffset>("LastUpdatedTime")
-                        .HasColumnType("datetimeoffset");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("SupplierId");
-
-                    b.ToTable("Supplier");
                 });
 
             modelBuilder.Entity("GuYou.Repositories.Models.User", b =>
@@ -962,23 +929,63 @@ namespace GuYou.Repositories.Migrations
                     b.ToTable("Review");
                 });
 
-            modelBuilder.Entity("GuYou.Repositories.Models.CoffeeBean", b =>
+            modelBuilder.Entity("Sticker", b =>
+                {
+                    b.Property<int>("StickerId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("StickerId"));
+
+                    b.Property<int>("CategoryId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTimeOffset>("CreatedTime")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTimeOffset?>("DeletedTime")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("ImagePath")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDelete")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("LastUpdatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTimeOffset>("LastUpdatedTime")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("StickerId");
+
+                    b.HasIndex("CategoryId");
+
+                    b.ToTable("Sticker");
+                });
+
+            modelBuilder.Entity("CoffeeMix", b =>
                 {
                     b.HasOne("GuYou.Repositories.Models.Category", "Category")
-                        .WithMany("CoffeeBeans")
+                        .WithMany("CoffeeMixes")
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("GuYou.Repositories.Models.Supplier", "Supplier")
-                        .WithMany("CoffeeBeans")
-                        .HasForeignKey("SupplierId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.Navigation("Category");
-
-                    b.Navigation("Supplier");
                 });
 
             modelBuilder.Entity("GuYou.Repositories.Models.CoffeeMixDetail", b =>
@@ -1008,15 +1015,7 @@ namespace GuYou.Repositories.Migrations
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
-                    b.HasOne("GuYou.Repositories.Models.Packaging", "Packaging")
-                        .WithOne("Inventory")
-                        .HasForeignKey("GuYou.Repositories.Models.Inventory", "PackagingId")
-                        .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired();
-
                     b.Navigation("CoffeeBean");
-
-                    b.Navigation("Packaging");
                 });
 
             modelBuilder.Entity("GuYou.Repositories.Models.Order", b =>
@@ -1025,11 +1024,6 @@ namespace GuYou.Repositories.Migrations
                         .WithMany()
                         .HasForeignKey("DiscountId");
 
-                    b.HasOne("GuYou.Repositories.Models.Packaging", "Packaging")
-                        .WithMany()
-                        .HasForeignKey("PackagingId")
-                        .OnDelete(DeleteBehavior.SetNull);
-
                     b.HasOne("GuYou.Repositories.Models.User", "User")
                         .WithMany("Orders")
                         .HasForeignKey("UserId")
@@ -1037,8 +1031,6 @@ namespace GuYou.Repositories.Migrations
                         .IsRequired();
 
                     b.Navigation("Discount");
-
-                    b.Navigation("Packaging");
 
                     b.Navigation("User");
                 });
@@ -1055,9 +1047,16 @@ namespace GuYou.Repositories.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("GuYou.Repositories.Models.Packaging", "Packaging")
+                        .WithMany()
+                        .HasForeignKey("PackagingId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.Navigation("CoffeeMix");
 
                     b.Navigation("Order");
+
+                    b.Navigation("Packaging");
                 });
 
             modelBuilder.Entity("GuYou.Repositories.Models.Packaging", b =>
@@ -1068,7 +1067,15 @@ namespace GuYou.Repositories.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("Sticker", "Sticker")
+                        .WithOne("Packaging")
+                        .HasForeignKey("GuYou.Repositories.Models.Packaging", "StickerId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
                     b.Navigation("Category");
+
+                    b.Navigation("Sticker");
                 });
 
             modelBuilder.Entity("GuYou.Repositories.Models.Payment", b =>
@@ -1185,6 +1192,17 @@ namespace GuYou.Repositories.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Sticker", b =>
+                {
+                    b.HasOne("GuYou.Repositories.Models.Category", "Category")
+                        .WithMany("Stickers")
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Category");
+                });
+
             modelBuilder.Entity("CoffeeMix", b =>
                 {
                     b.Navigation("CoffeeMixDetails");
@@ -1194,9 +1212,11 @@ namespace GuYou.Repositories.Migrations
 
             modelBuilder.Entity("GuYou.Repositories.Models.Category", b =>
                 {
-                    b.Navigation("CoffeeBeans");
+                    b.Navigation("CoffeeMixes");
 
                     b.Navigation("Packagings");
+
+                    b.Navigation("Stickers");
                 });
 
             modelBuilder.Entity("GuYou.Repositories.Models.CoffeeBean", b =>
@@ -1219,17 +1239,6 @@ namespace GuYou.Repositories.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("GuYou.Repositories.Models.Packaging", b =>
-                {
-                    b.Navigation("Inventory")
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("GuYou.Repositories.Models.Supplier", b =>
-                {
-                    b.Navigation("CoffeeBeans");
-                });
-
             modelBuilder.Entity("GuYou.Repositories.Models.User", b =>
                 {
                     b.Navigation("Orders");
@@ -1240,6 +1249,12 @@ namespace GuYou.Repositories.Migrations
             modelBuilder.Entity("Review", b =>
                 {
                     b.Navigation("ReviewLikes");
+                });
+
+            modelBuilder.Entity("Sticker", b =>
+                {
+                    b.Navigation("Packaging")
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }

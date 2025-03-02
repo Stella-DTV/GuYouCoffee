@@ -16,10 +16,9 @@ namespace GuYou.Repositories.Models
         public decimal TotalAmount { get; set; }
         public decimal DiscountAmount { get; set; } // Total discount amount applied to the order
         public int? DiscountId { get; set; } // Reference to the applied discount
-        public int? PackagingId { get; set; } // Reference to the selected packaging
         public virtual User User { get; set; }
         public virtual Discount Discount { get; set; }
-        public virtual Packaging Packaging { get; set; }
+
         public virtual ICollection<OrderDetail> OrderDetails { get; set; }
         public virtual ICollection<Payment> Payments { get; set; }
         public virtual ShippingDetail ShippingDetail { get; set; }

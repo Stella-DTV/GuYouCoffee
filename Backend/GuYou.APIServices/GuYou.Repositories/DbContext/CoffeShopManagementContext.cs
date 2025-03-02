@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using System;
+using System.Reflection.Emit;
 
 namespace GuYou.Repositories.DbContext
 {
@@ -29,8 +30,8 @@ namespace GuYou.Repositories.DbContext
         public DbSet<Inventory> Inventory { get; set; }
         public DbSet<OrderDetail> OrderDetail { get; set; }
         public DbSet<Packaging> Packaging { get; set; }
+        public DbSet<Sticker> Sticker { get; set; }
         public DbSet<ShippingDetail> ShippingDetail { get; set; }
-        public DbSet<Supplier> Supplier { get; set; }
 
         public static string GetConnectionString(string connectionStringName)
         {
@@ -86,11 +87,6 @@ namespace GuYou.Repositories.DbContext
                 .WithOne(i => i.CoffeeBean)
                 .OnDelete(DeleteBehavior.NoAction);
 
-            // Configuration for Packaging entity relationships
-            builder.Entity<Packaging>()
-                .HasOne(p => p.Inventory)
-                .WithOne(i => i.Packaging)
-                .OnDelete(DeleteBehavior.NoAction);
 
             // Configuration for Order entity relationships
             builder.Entity<Order>()
@@ -103,11 +99,11 @@ namespace GuYou.Repositories.DbContext
                 .WithOne(p => p.Order)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            builder.Entity<Order>()
+            builder.Entity<OrderDetail>()
                 .HasOne(o => o.Packaging)
                 .WithMany()
                 .HasForeignKey(o => o.PackagingId)
-                .OnDelete(DeleteBehavior.SetNull); // Optional: If you want to preserve the packaging even if deleted from the order
+                .OnDelete(DeleteBehavior.SetNull); // Optional: If you want to preserve the packaging even if deleted from the order detail
 
             builder.Entity<Order>()
                 .HasOne(o => o.ShippingDetail)
@@ -139,9 +135,28 @@ namespace GuYou.Repositories.DbContext
                 .HasForeignKey(rl => rl.UserId)
                 .OnDelete(DeleteBehavior.NoAction);
 
-            // Configuration for Category entity relationships
+            // Configuration for Sticker entity relationships
+
+            builder.Entity<Packaging>()
+                .HasOne(p => p.Sticker)
+                .WithOne(s => s.Packaging)
+                .HasForeignKey<Packaging>(p => p.StickerId)
+                .OnDelete(DeleteBehavior.NoAction);  // Adjust as needed to avoid multiple cascade paths
+
+            builder.Entity<Packaging>()
+                .HasOne(p => p.Category)
+                .WithMany(c => c.Packagings)
+                .HasForeignKey(p => p.CategoryId);
+
+
+        // Configuration for Category entity relationships
+        builder.Entity<Category>()
+                .HasMany(c => c.CoffeeMixes)
+                .WithOne(cb => cb.Category)
+                .OnDelete(DeleteBehavior.Cascade);
+
             builder.Entity<Category>()
-                .HasMany(c => c.CoffeeBeans)
+                .HasMany(c => c.Stickers)
                 .WithOne(cb => cb.Category)
                 .OnDelete(DeleteBehavior.Cascade);
 
@@ -150,14 +165,7 @@ namespace GuYou.Repositories.DbContext
                 .WithOne(p => p.Category)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            // Configuration for Supplier entity relationships
-            builder.Entity<Supplier>()
-                .HasMany(s => s.CoffeeBeans)
-                .WithOne(cb => cb.Supplier)
-                .OnDelete(DeleteBehavior.Cascade);
 
-            // Configure CustomMixConfiguration as a keyless entity
-            builder.Entity<CustomMixConfiguration>().HasNoKey();
 
             // Specify precision and scale for decimal properties
             builder.Entity<CoffeeBean>()
