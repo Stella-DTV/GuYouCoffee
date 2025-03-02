@@ -1,8 +1,423 @@
-import React from "react";
+import React, { useState } from "react";
 import "./AdminDashboard.scss";
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  Legend,
+  Pie,
+  PieChart,
+  Rectangle,
+  ResponsiveContainer,
+  Tooltip as ChartTooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
+import { LiaFileInvoiceDollarSolid, LiaMoneyBillSolid } from "react-icons/lia";
+import { BsBoxSeam } from "react-icons/bs";
+import { Avatar, ConfigProvider, Select, Tooltip } from "antd";
+import { LuExternalLink } from "react-icons/lu";
+import { FiInbox } from "react-icons/fi";
 
 function AdminDashboard() {
-  return <div></div>;
+  const [newOrderList, setNewOrderList] = useState([
+    {
+      id: 1,
+      numProduct: 3,
+      totalPrice: 620000,
+      imgProduct:
+        "https://marketplace.canva.com/EAE3ZQEPq2I/2/0/900w/canva-simple-aesthetic-coffee-time-instagram-instagram-BTsdS_U4hE4.jpg",
+      orderDate: "01/03/2025",
+    },
+    {
+      id: 2,
+      numProduct: 2,
+      totalPrice: 450000,
+      imgProduct:
+        "https://mediaen.vietnamplus.vn/images/cc571c067c64d4f85fb35f04673bf29659e35aa06f65e242fcab18f8829aec169374890883a9c2451658eb77954ea20603a91f0e635241d876a9b173ce529224/coffee.jpg",
+      orderDate: "05/03/2025",
+    },
+    {
+      id: 3,
+      numProduct: 5,
+      totalPrice: 980000,
+      imgProduct:
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLevD4edy8cD0uhbm2e_HKfkVY2iHmH6iygQ&s",
+      orderDate: "10/03/2025",
+    },
+    {
+      id: 4,
+      numProduct: 1,
+      totalPrice: 220000,
+      imgProduct:
+        "https://i.guim.co.uk/img/media/45f1be3d8992f27c63bd0a6ea604c9febe073e44/0_326_5568_3341/master/5568.jpg?width=1200&height=900&quality=85&auto=format&fit=crop&s=21d191a883b430c2d3b70b10fac91903",
+      orderDate: "15/03/2025",
+    },
+    {
+      id: 5,
+      numProduct: 4,
+      totalPrice: 750000,
+      imgProduct:
+        "https://www.allrecipes.com/thmb/gk1cHP21-syS3M_dz1cr6DWxhfE=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/GettyImages-1165807395-2000-28ea3eaf72f34ddaa97d9a54ca0c6025.jpg",
+      orderDate: "20/03/2025",
+    },
+  ]);
+  const [selectedItem, setSelectedItem] = useState("week1");
+
+  const [barChartData, setBarChartData] = useState([
+    { name: "Thứ 2", "Số giao dịch": 3, "Doanh thu": 31200000 },
+    { name: "Thứ 3", "Số giao dịch": 5, "Doanh thu": 4500000 },
+    { name: "Thứ 4", "Số giao dịch": 2, "Doanh thu": 2100000 },
+    { name: "Thứ 5", "Số giao dịch": 4, "Doanh thu": 3800000 },
+    { name: "Thứ 6", "Số giao dịch": 6, "Doanh thu": 5200000 },
+    { name: "Thứ 7", "Số giao dịch": 8, "Doanh thu": 6300000 },
+    { name: "Chủ nhật", "Số giao dịch": 7, "Doanh thu": 5800000 },
+  ]);
+
+  const [topSellProduct, setTopSellProduct] = useState([
+    {
+      id: 1,
+      productImg:
+        "https://enjoycoffee.vn/wp-content/uploads/2020/01/coffee.2-810x524-1.jpg",
+      quantity: 20,
+      productName: "Ristretto Bianco",
+    },
+    {
+      id: 2,
+      productImg:
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLevD4edy8cD0uhbm2e_HKfkVY2iHmH6iygQ&s",
+      quantity: 15,
+      productName: "Espresso",
+    },
+    {
+      id: 3,
+      productImg:
+        "https://www.datocms-assets.com/20941/1663775498-best-coffee-drinks-red-eye-coffee.png?auto=compress&fm=jpg&w=850",
+      quantity: 25,
+      productName: "Cappuccino",
+    },
+    {
+      id: 4,
+      productImg:
+        "https://images.unsplash.com/photo-1509042239860-f550ce710b93?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Y29mZmVlfGVufDB8fDB8fHww",
+      quantity: 18,
+      productName: "ĐẬM HƯƠNG CHOCO - RUTTY",
+    },
+    // {
+    //   id: 5,
+    //   productImg:
+    //     "https://www.seriouseats.com/thmb/hs6uscmu6tgAYiiVCTrwCSdxq44=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/20230621-SEA-DalognaCoffee-LorenaMasso-hedenote4-0f3ebf5c8ed24b51beaf1524f145bf3d.jpg",
+    //   quantity: 12,
+    //   productName: "Mocha",
+    // },
+  ]);
+
+  const [selectTimeChart, setSelectTimeChart] = useState("week");
+
+  return (
+    <div className="ad-container">
+      <div className="ad-data">
+        <div className="data-items">
+          <h3 className="text-gray-500 font-semibold text-lg">
+            Lựa chọn custom bao bì
+          </h3>
+          <PieChartDataCustom />
+        </div>
+        {/* <div className="ad-general-data"> */}
+        <div className="data-items">
+          <div className="data-item" style={{ backgroundColor: "#D3F7ED" }}>
+            <h3>Tổng đơn hàng</h3>
+            <div className="item-info">
+              <h1>5</h1>
+              <div className="item-icon bg-[#20D6A5]">
+                <LiaFileInvoiceDollarSolid />
+              </div>
+            </div>
+          </div>
+          <div className="data-item" style={{ backgroundColor: "#D0EBFF" }}>
+            <h3>Tổng doanh thu</h3>
+            <div className="item-info">
+              <h1>230.000đ</h1>
+              <div className="item-icon bg-[#119AFB]">
+                <LiaMoneyBillSolid />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="data-items">
+          <div className="data-item" style={{ backgroundColor: "#FEEECD" }}>
+            <h3>Tổng số sản phẩm bán ra</h3>
+            <div className="item-info">
+              <h1>8</h1>
+              <div className="item-icon bg-[#FEAA09]">
+                <BsBoxSeam />
+              </div>
+            </div>
+          </div>
+          <div
+            className="data-item last-data-item"
+            style={{ backgroundColor: "#3F4F4F" }}
+          >
+            <h3>Tổng khách hàng</h3>
+            <div className="item-info">
+              <h1>10</h1>
+              <div className="item-icon">
+                <ConfigProvider
+                  theme={{
+                    components: {
+                      Avatar: {
+                        groupOverlapping: -12,
+                      },
+                    },
+                  }}
+                >
+                  <Avatar.Group size={46}>
+                    <Avatar src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNvZCqz4-PBWDi5iG5yJ7LHJKD8HtCskVg1A&s" />
+                    <Avatar src="https://img.cand.com.vn/resize/800x800/NewFiles/Images/2022/06/21/image_6487327-1655781685213.JPG" />
+                    <Avatar src="https://gcs.tripi.vn/public-tripi/tripi-feed/img/473769Wrn/son-tung-m-tp-59477.jpg" />
+                    <Avatar src="https://vnn-imgs-f.vgcloud.vn/2021/08/21/10/10-ngoi-sao-noi-tieng-nhat-trung-quoc-2021-3.jpg?width=260&s=sfkaYXeFk-r4EjTxUscZaw" />
+                    <Avatar src="https://gcs.tripi.vn/public-tripi/tripi-feed/img/473732ZDl/trieu-le-dinh-540132.jpg" />
+                    <Avatar
+                      style={{
+                        backgroundColor: "#f56a00",
+                      }}
+                    >
+                      +N
+                    </Avatar>
+                  </Avatar.Group>
+                </ConfigProvider>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* </div> */}
+      </div>
+      <div className="ad-data">
+        <div className="data-new-order">
+          <h1>Đơn hàng mới</h1>
+          {newOrderList.map((order) => (
+            <div className="order-wrapper">
+              <div className="order-item">
+                <img src={order.imgProduct} alt="order img" />
+              </div>
+              <div className="order-item">
+                <p>#{order.id}</p>
+                <p>{order.numProduct} sản phẩm</p>
+                <p>
+                  <span>{order.orderDate}</span>
+                  &nbsp;&middot;&nbsp;
+                  <span>
+                    {order.totalPrice.toLocaleString("vi-VN", {
+                      style: "currency",
+                      currency: "VND",
+                    })}
+                  </span>
+                </p>
+              </div>
+              <div className="order-item">
+                <span>
+                  <LuExternalLink />
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="data-orther">
+          <div className="ad-bar-chart">
+            <div className="bar-chart-wrapper">
+              <div className="wrapper-items">
+                <div className="wrapper-item">
+                  <h2>Thống kê tuần này</h2>
+                  <h1>23.450.000đ</h1>
+                </div>
+                <div className="wrapper-item">
+                  <span
+                    className={selectTimeChart === "week" ? "active" : ""}
+                    onClick={() => setSelectTimeChart("week")}
+                  >
+                    Tuần
+                  </span>
+                  <span
+                    className={selectTimeChart === "month" ? "active" : ""}
+                    onClick={() => setSelectTimeChart("month")}
+                  >
+                    Tháng
+                  </span>
+                </div>
+              </div>
+              <div className="wrapper-items">
+                <div className="chart-info">
+                  <p>
+                    <span className="bg-[#F7D78E]"></span>Số giao dịch
+                  </p>
+                  <p>
+                    <span className="bg-[#A27B5A]"></span>Doanh thu
+                  </p>
+                </div>
+                <div className="chart-select">
+                  <Select
+                    showSearch
+                    optionFilterProp="label"
+                    onChange={(value) => setSelectedItem(value)}
+                    defaultValue={selectedItem}
+                    style={{ width: 300, height: 40 }}
+                    options={[
+                      {
+                        value: "week1",
+                        label: "Week 1",
+                      },
+                      {
+                        value: "week2",
+                        label: "Week 2",
+                      },
+                      {
+                        value: "week3",
+                        label: "Week 3",
+                      },
+                    ]}
+                  />
+                </div>
+              </div>
+            </div>
+            <BarChartDataSale data={barChartData} />
+          </div>
+          <div className="ad-data-top-selling">
+            <h1>Top sản phẩm bán chạy nhất</h1>
+            <div className="top-sell-list">
+              {topSellProduct.map((product) => (
+                <div className="top-sell-item" key={product.id}>
+                  <img src={product.productImg} alt="product img" />
+                  <h2>{product.productName}</h2>
+                  <span>
+                    <FiInbox />
+                    <p>{product.quantity}kg</p>
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }
+
+const BarChartDataSale = ({ data }) => {
+  const formatCurrency = (value) => {
+    return new Intl.NumberFormat("vi-VN").format(value / 1000) + "k";
+  };
+  return (
+    // <ResponsiveContainer width="100%" height="100%">
+    <BarChart
+      width={820}
+      height={360}
+      data={data}
+      margin={{
+        top: 5,
+        right: 30,
+        left: 0,
+        bottom: 5,
+      }}
+    >
+      <CartesianGrid strokeDasharray="3 3" />
+      <XAxis dataKey="name" />
+      {/* <YAxis /> */}
+      {/* Trục Y cho Doanh thu */}
+      <YAxis yAxisId="left" orientation="left" />
+
+      {/* Trục Y riêng cho Số giao dịch */}
+      <YAxis
+        yAxisId="right"
+        orientation="right"
+        tickFormatter={(value) => (value === 0 ? "0" : formatCurrency(value))}
+      />
+      {/* <ChartTooltip formatter={formatCurrency} /> */}
+      <ChartTooltip
+        formatter={(value, name) =>
+          name === "Doanh thu" ? formatCurrency(value) : value
+        }
+      />
+      {/* <Legend /> */}
+      <Bar
+        yAxisId="left"
+        dataKey="Số giao dịch"
+        fill="#F7D78E"
+        activeBar={<Rectangle fill="#F7D78E" stroke="#F7D78E" />}
+      />
+      <Bar
+        yAxisId="right"
+        dataKey="Doanh thu"
+        fill="#A27B5A"
+        activeBar={<Rectangle fill="#A27B5A" stroke="#A27B5A" />}
+      />
+    </BarChart>
+    // </ResponsiveContainer>
+  );
+};
+
+const PieChartDataCustom = () => {
+  const data = [
+    { name: "Custom bao bì", value: 400 },
+    { name: "Bao bì mặc định", value: 300 },
+    // { name: "Group C", value: 300 },
+    // { name: "Group D", value: 200 },
+  ];
+
+  const COLORS = [
+    "#F7D78E",
+    "#A27B5A",
+    "#0088FE",
+    "#00C49F",
+    "#FFBB28",
+    "#FF8042",
+  ];
+
+  const RADIAN = Math.PI / 180;
+  const renderCustomizedLabel = (props) => {
+    const { cx, cy, midAngle, innerRadius, outerRadius, percent, index } =
+      props;
+    const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
+    const x = cx + radius * Math.cos(-midAngle * RADIAN);
+    const y = cy + radius * Math.sin(-midAngle * RADIAN);
+
+    return (
+      <text
+        x={x}
+        y={y}
+        fill="white"
+        textAnchor={x > cx ? "start" : "end"}
+        dominantBaseline="central"
+      >
+        {`${(percent * 100).toFixed(0)}%`}
+      </text>
+    );
+  };
+  return (
+    <PieChart
+      width={370}
+      height={250}
+      // style={{BackgroundColor}}
+    >
+      <Legend />
+      <Pie
+        data={data}
+        cx={180}
+        cy={100}
+        labelLine={false}
+        label={renderCustomizedLabel}
+        outerRadius={95}
+        fill="#8884d8"
+        dataKey="value"
+      >
+        {data.map((entry, index) => (
+          <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+        ))}
+      </Pie>
+    </PieChart>
+  );
+};
 
 export default AdminDashboard;

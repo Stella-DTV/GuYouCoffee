@@ -47,11 +47,11 @@ function AdminLayout() {
       label: "Promotion",
       icon: <RiDiscountPercentLine size={18} />,
     },
-    {
-      path: "/admin/account",
-      label: "Account",
-      icon: <FaRegUserCircle size={18} />,
-    },
+    // {
+    //   path: "/admin/account",
+    //   label: "Account",
+    //   icon: <FaRegUserCircle size={18} />,
+    // },
     {
       path: "/admin/setting",
       label: "Setting",
@@ -265,7 +265,9 @@ function AdminLayout() {
             <FaRegBell size={22} />
           </div>
         </div>
+        {/* <div style={{ marginTop: 107 }}> */}
         <Outlet />
+        {/* </div> */}
       </div>
     </div>
   );
