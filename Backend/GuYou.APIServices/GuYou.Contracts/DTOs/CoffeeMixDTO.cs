@@ -1,8 +1,7 @@
-﻿using GuYou.Contracts.DTOs;
-using System;
+﻿using System;
 using System.Collections.Generic;
 
-namespace GuYou.DTOs
+namespace GuYou.Contracts.DTOs
 {
     public class CoffeeMixDTO
     {

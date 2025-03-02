@@ -26,25 +26,25 @@ namespace GuYou.Services.Implements
             _timeService = timeService;
         }
 
-        public async Task<IEnumerable<CoffeeMixDetailDto>> GetAllCoffeeMixDetailsAsync()
+        public async Task<IEnumerable<CoffeeMixDetailDTO>> GetAllCoffeeMixDetailsAsync()
         {
             var coffeeMixDetails = await _coffeeMixDetailRepository.GetAllAsync();
-            return _mapper.Map<IEnumerable<CoffeeMixDetailDto>>(coffeeMixDetails);
+            return _mapper.Map<IEnumerable<CoffeeMixDetailDTO>>(coffeeMixDetails);
         }
 
-        public async Task<CoffeeMixDetailDto> GetCoffeeMixDetailByIdAsync(int id)
+        public async Task<CoffeeMixDetailDTO> GetCoffeeMixDetailByIdAsync(int id)
         {
             var coffeeMixDetailEntity = await _coffeeMixDetailRepository.GetByIdAsync(id);
-            return _mapper.Map<CoffeeMixDetailDto>(coffeeMixDetailEntity);
+            return _mapper.Map<CoffeeMixDetailDTO>(coffeeMixDetailEntity);
         }
 
-        public async Task<CoffeeMixDetailDto> CreateCoffeeMixDetailAsync(CoffeeMixDetailDto newCoffeeMixDetailDto)
+        public async Task<CoffeeMixDetailDTO> CreateCoffeeMixDetailAsync(CoffeeMixDetailDTO newCoffeeMixDetailDTO)
         {
             try
             {
-                var newCoffeeMixDetail = _mapper.Map<CoffeeMixDetail>(newCoffeeMixDetailDto);
+                var newCoffeeMixDetail = _mapper.Map<CoffeeMixDetail>(newCoffeeMixDetailDTO);
                 var createdCoffeeMixDetail = await _coffeeMixDetailRepository.CreateAsync(newCoffeeMixDetail);
-                return _mapper.Map<CoffeeMixDetailDto>(createdCoffeeMixDetail);
+                return _mapper.Map<CoffeeMixDetailDTO>(createdCoffeeMixDetail);
             }
             catch (Exception ex)
             {
@@ -52,16 +52,16 @@ namespace GuYou.Services.Implements
             }
         }
 
-        public async Task<bool> UpdateCoffeeMixDetailAsync(CoffeeMixDetailDto updatedCoffeeMixDetailDto)
+        public async Task<bool> UpdateCoffeeMixDetailAsync(CoffeeMixDetailDTO updatedCoffeeMixDetailDTO)
         {
             try
             {
-                var existingCoffeeMixDetail = await _coffeeMixDetailRepository.GetByIdAsync(updatedCoffeeMixDetailDto.CoffeeMixDetailId);
+                var existingCoffeeMixDetail = await _coffeeMixDetailRepository.GetByIdAsync(updatedCoffeeMixDetailDTO.CoffeeMixDetailId);
                 if (existingCoffeeMixDetail == null)
                 {
                     throw new Exception("Coffee mix detail not found");
                 }
-                _mapper.Map(updatedCoffeeMixDetailDto, existingCoffeeMixDetail); // Map updated fields to existing entity
+                _mapper.Map(updatedCoffeeMixDetailDTO, existingCoffeeMixDetail); // Map updated fields to existing entity
                 return await _coffeeMixDetailRepository.UpdateAsync(existingCoffeeMixDetail);
             }
             catch (Exception ex)
@@ -83,12 +83,12 @@ namespace GuYou.Services.Implements
             }
         }
 
-        public async Task<PagedResult<CoffeeMixDetailDto>> GetPagedCoffeeMixDetailsAsync(PageRequest pageRequest)
+        public async Task<PagedResult<CoffeeMixDetailDTO>> GetPagedCoffeeMixDetailsAsync(PageRequest pageRequest)
         {
             var pagedCoffeeMixDetails = await _coffeeMixDetailRepository.GetPagedCoffeeMixDetailsAsync(pageRequest);
-            return new PagedResult<CoffeeMixDetailDto>
+            return new PagedResult<CoffeeMixDetailDTO>
             {
-                Items = _mapper.Map<List<CoffeeMixDetailDto>>(pagedCoffeeMixDetails.Items),
+                Items = _mapper.Map<List<CoffeeMixDetailDTO>>(pagedCoffeeMixDetails.Items),
                 TotalCount = pagedCoffeeMixDetails.TotalCount,
                 PageSize = pagedCoffeeMixDetails.PageSize,
                 PageNumber = pagedCoffeeMixDetails.PageNumber

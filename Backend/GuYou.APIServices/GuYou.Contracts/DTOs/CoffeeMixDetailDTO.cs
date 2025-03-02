@@ -1,4 +1,4 @@
-﻿namespace GuYou.DTOs
+﻿namespace GuYou.Contracts.DTOs
 {
     public class CoffeeMixDetailDTO
     {

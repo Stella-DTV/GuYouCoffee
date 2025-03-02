@@ -11,12 +11,12 @@ namespace GuYou.Services.Interfaces
 {
     public interface ICoffeeMixService
     {
-        Task<IEnumerable<CoffeeMixDto>> GetAllCoffeeMixesAsync();
-        Task<CoffeeMixDto> GetCoffeeMixByIdAsync(int id);
-        Task<CoffeeMixDto> CreateCoffeeMixAsync(CoffeeMixDto coffeeMixDto);
-        Task<bool> UpdateCoffeeMixAsync(CoffeeMixDto coffeeMixDto);
+        Task<IEnumerable<CoffeeMixDTO>> GetAllCoffeeMixesAsync();
+        Task<CoffeeMixDTO> GetCoffeeMixByIdAsync(int id);
+        Task<CoffeeMixDTO> CreateCoffeeMixAsync(CoffeeMixDTO coffeeMixDto);
+        Task<bool> UpdateCoffeeMixAsync(CoffeeMixDTO coffeeMixDto);
         Task<bool> DeleteCoffeeMixAsync(int id);
-        Task<PagedResult<CoffeeMixDto>> GetPagedCoffeeMixesAsync(PageRequest pageRequest);
+        Task<PagedResult<CoffeeMixDTO>> GetPagedCoffeeMixesAsync(PageRequest pageRequest);
     }
 
 }

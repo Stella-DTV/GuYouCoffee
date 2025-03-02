@@ -20,7 +20,7 @@ namespace GuYou.APIServices.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<PagedResult<CoffeeMixDetailDto>>> GetPagedCoffeeMixDetails([FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 10)
+        public async Task<ActionResult<PagedResult<CoffeeMixDetailDTO>>> GetPagedCoffeeMixDetails([FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 10)
         {
             try
             {
@@ -35,7 +35,7 @@ namespace GuYou.APIServices.Controllers
         }
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<CoffeeMixDetailDto>> GetCoffeeMixDetailById(int id)
+        public async Task<ActionResult<CoffeeMixDetailDTO>> GetCoffeeMixDetailById(int id)
         {
             try
             {
@@ -53,7 +53,7 @@ namespace GuYou.APIServices.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<CoffeeMixDetailDto>> CreateCoffeeMixDetail([FromBody] CoffeeMixDetailDto newCoffeeMixDetail)
+        public async Task<ActionResult<CoffeeMixDetailDTO>> CreateCoffeeMixDetail([FromBody] CoffeeMixDetailDTO newCoffeeMixDetail)
         {
             try
             {
@@ -67,7 +67,7 @@ namespace GuYou.APIServices.Controllers
         }
 
         [HttpPut]
-        public async Task<IActionResult> UpdateCoffeeMixDetail([FromBody] CoffeeMixDetailDto updatedCoffeeMixDetail)
+        public async Task<IActionResult> UpdateCoffeeMixDetail([FromBody] CoffeeMixDetailDTO updatedCoffeeMixDetail)
         {
             try
             {

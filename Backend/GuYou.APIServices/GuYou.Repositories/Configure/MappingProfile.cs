@@ -2,7 +2,6 @@
 using GuYou.Contracts.DTOs;
 using GuYou.Contracts.DTOs.UserDTO;
 using GuYou.Contracts.Request;
-using GuYou.DTOs;
 using GuYou.Repositories.Models;
 using Microsoft.AspNetCore.Identity;
 
