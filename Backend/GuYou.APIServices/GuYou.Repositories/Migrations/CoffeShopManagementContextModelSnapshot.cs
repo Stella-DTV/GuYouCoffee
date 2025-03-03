@@ -36,7 +36,7 @@ namespace GuYou.Repositories.Migrations
                     b.Property<double?>("CaffeinePercent")
                         .HasColumnType("float");
 
-                    b.Property<int>("CategoryId")
+                    b.Property<int?>("CategoryId")
                         .HasColumnType("int");
 
                     b.Property<string>("CreatedBy")
@@ -53,11 +53,9 @@ namespace GuYou.Repositories.Migrations
                         .HasColumnType("datetimeoffset");
 
                     b.Property<string>("Description")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ImagePath")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("IsActive")
@@ -77,13 +75,12 @@ namespace GuYou.Repositories.Migrations
                         .HasColumnType("datetimeoffset");
 
                     b.Property<string>("Name")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Origin")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<decimal>("Price")
+                    b.Property<decimal?>("Price")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
@@ -99,7 +96,7 @@ namespace GuYou.Repositories.Migrations
                     b.Property<string>("Taste")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<double>("WeightInGrams")
+                    b.Property<double?>("WeightInGrams")
                         .HasColumnType("float");
 
                     b.HasKey("CoffeeMixId");
@@ -442,38 +439,41 @@ namespace GuYou.Repositories.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PackagingId"));
 
-                    b.Property<int>("CategoryId")
+                    b.Property<int?>("CategoryId")
                         .HasColumnType("int");
 
+                    b.Property<string>("FinalImagePath")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Material")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Pattern")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<decimal>("Price")
+                    b.Property<decimal?>("Price")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("Shape")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("StickerId")
+                    b.Property<int?>("StickerId")
                         .HasColumnType("int");
 
                     b.Property<string>("TextMessage")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool?>("isDefault")
+                        .HasColumnType("bit");
 
                     b.HasKey("PackagingId");
 
                     b.HasIndex("CategoryId");
 
                     b.HasIndex("StickerId")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasFilter("[StickerId] IS NOT NULL");
 
                     b.ToTable("Packaging");
                 });
@@ -934,7 +934,7 @@ namespace GuYou.Repositories.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("StickerId"));
 
-                    b.Property<int>("CategoryId")
+                    b.Property<int?>("CategoryId")
                         .HasColumnType("int");
 
                     b.Property<string>("CreatedBy")
@@ -979,8 +979,7 @@ namespace GuYou.Repositories.Migrations
                     b.HasOne("GuYou.Repositories.Models.Category", "Category")
                         .WithMany("CoffeeMixes")
                         .HasForeignKey("CategoryId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Cascade);
 
                     b.Navigation("Category");
                 });
@@ -1061,14 +1060,12 @@ namespace GuYou.Repositories.Migrations
                     b.HasOne("GuYou.Repositories.Models.Category", "Category")
                         .WithMany("Packagings")
                         .HasForeignKey("CategoryId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Cascade);
 
                     b.HasOne("Sticker", "Sticker")
                         .WithOne("Packaging")
                         .HasForeignKey("GuYou.Repositories.Models.Packaging", "StickerId")
-                        .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.Navigation("Category");
 
@@ -1194,8 +1191,7 @@ namespace GuYou.Repositories.Migrations
                     b.HasOne("GuYou.Repositories.Models.Category", "Category")
                         .WithMany("Stickers")
                         .HasForeignKey("CategoryId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Cascade);
 
                     b.Navigation("Category");
                 });

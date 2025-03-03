@@ -131,6 +131,8 @@ builder.Services.AddScoped<IReviewService, ReviewServices>();
 builder.Services.AddScoped<IReviewLikeService, ReviewLikeServices>();
 builder.Services.AddScoped<IShippingDetailService, ShippingDetailServices>();
 builder.Services.AddScoped<IInventoryService, InventoryServices>();
+builder.Services.AddScoped<IStickerService, StickerService>();
+builder.Services.AddScoped<IVnPayService, VnPayService>();
 builder.Services.AddScoped<IAzureBlobService>(provider =>
     new AzureBlobService(builder.Configuration.GetConnectionString("AzureBlobStorage")));
 
@@ -148,6 +150,7 @@ builder.Services.AddScoped<ReviewRepository>();
 builder.Services.AddScoped<ReviewLikeRepository>();
 builder.Services.AddScoped<ShippingDetailRepository>();
 builder.Services.AddScoped<InventoryRepository>();
+builder.Services.AddScoped<StickerRepository>();
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle

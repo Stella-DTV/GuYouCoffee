@@ -1,5 +1,6 @@
 ﻿using GuYou.Contracts.DTOs;
 using GuYou.Contracts.DTOs.Paging;
+using GuYou.Contracts.Request;
 using GuYou.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using System;
@@ -53,7 +54,7 @@ namespace GuYou.APIServices.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<PackagingDto>> CreatePackaging([FromBody] PackagingDto newPackaging)
+        public async Task<ActionResult<PackagingDto>> CreatePackaging([FromBody] CreatePackagingRequest newPackaging)
         {
             try
             {

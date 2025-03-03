@@ -1,6 +1,7 @@
 ﻿using GuYou.Contracts.DTOs;
 using GuYou.Contracts.DTOs.Paging;
 using GuYou.Contracts.DTOs.UserDTO;
+using GuYou.Contracts.Request;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,7 +14,7 @@ namespace GuYou.Services.Interfaces
     {
         Task<IEnumerable<PackagingDto>> GetAllPackagingsAsync();
         Task<PackagingDto> GetPackagingByIdAsync(int id);
-        Task<PackagingDto> CreatePackagingAsync(PackagingDto packagingDto);
+        Task<PackagingDto> CreatePackagingAsync(CreatePackagingRequest packagingDto);
         Task<bool> UpdatePackagingAsync(PackagingDto packagingDto);
         Task<bool> DeletePackagingAsync(int id);
         Task<PagedResult<PackagingDto>> GetPagedPackagingsAsync(PageRequest pageRequest);

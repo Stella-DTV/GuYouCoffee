@@ -2,6 +2,7 @@
 using GuYou.Contracts.DTOs;
 using GuYou.Contracts.DTOs.Paging;
 using GuYou.Contracts.DTOs.UserDTO;
+using GuYou.Contracts.Request;
 using GuYou.Repositories.Models;
 using GuYou.Repositories.Repositories.Implements;
 using GuYou.Repositories.Repositories.Interfaces;
@@ -15,12 +16,14 @@ namespace GuYou.Services.Implements
     public class PackagingServices : IPackagingService
     {
         private readonly PackagingRepository _packagingRepository;
+        private readonly StickerRepository _stickerRepository;
         private readonly IMapper _mapper;
         private readonly IUserContextService _userContextService;
         private readonly ITimeService _timeService;
 
-        public PackagingServices(PackagingRepository packagingRepository, IMapper mapper, IUserContextService userContextService, ITimeService timeService)
+        public PackagingServices(StickerRepository stickerRepository, PackagingRepository packagingRepository, IMapper mapper, IUserContextService userContextService, ITimeService timeService)
         {
+            _stickerRepository = stickerRepository;
             _packagingRepository = packagingRepository;
             _mapper = mapper;
             _userContextService = userContextService;
@@ -39,11 +42,18 @@ namespace GuYou.Services.Implements
             return _mapper.Map<PackagingDto>(packagingEntity);
         }
 
-        public async Task<PackagingDto> CreatePackagingAsync(PackagingDto newPackagingDto)
+        public async Task<PackagingDto> CreatePackagingAsync(CreatePackagingRequest newPackagingDto)
         {
             try
             {
                 var newPackaging = _mapper.Map<Packaging>(newPackagingDto);
+                
+                var sticker = await _stickerRepository.GetByIdAsync((int)newPackaging.StickerId);
+                if (sticker == null) {
+                    throw new Exception("Sticker not found");
+                }
+
+                newPackaging.Sticker = sticker;
                 var createdPackaging = await _packagingRepository.CreateAsync(newPackaging);
                 return _mapper.Map<PackagingDto>(createdPackaging);
             }

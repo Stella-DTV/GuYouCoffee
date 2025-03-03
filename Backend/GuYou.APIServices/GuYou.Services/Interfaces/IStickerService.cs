@@ -1,5 +1,6 @@
 ﻿using GuYou.Contracts.DTOs;
 using GuYou.Contracts.DTOs.Paging;
+using Microsoft.AspNetCore.Http;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -9,7 +10,7 @@ namespace GuYou.Services.Interfaces
     {
         Task<IEnumerable<StickerDTO>> GetAllStickersAsync();
         Task<StickerDTO> GetStickerByIdAsync(int id);
-        Task<StickerDTO> CreateStickerAsync(StickerDTO stickerDto);
+        Task<StickerDTO> CreateStickerAsync(StickerDTO stickerDto, IFormFile image);
         Task<bool> UpdateStickerAsync(StickerDTO stickerDto);
         Task<bool> DeleteStickerAsync(int id);
         Task<PagedResult<StickerDTO>> GetPagedStickersAsync(PageRequest pageRequest);

@@ -148,9 +148,14 @@ namespace GuYou.Repositories.DbContext
                 .WithMany(c => c.Packagings)
                 .HasForeignKey(p => p.CategoryId);
 
+            builder.Entity<Sticker>()
+                .HasOne(s => s.Category)
+                .WithMany(c => c.Stickers)
+                .HasForeignKey(s => s.CategoryId);
 
-        // Configuration for Category entity relationships
-        builder.Entity<Category>()
+
+            // Configuration for Category entity relationships
+            builder.Entity<Category>()
                 .HasMany(c => c.CoffeeMixes)
                 .WithOne(cb => cb.Category)
                 .OnDelete(DeleteBehavior.Cascade);

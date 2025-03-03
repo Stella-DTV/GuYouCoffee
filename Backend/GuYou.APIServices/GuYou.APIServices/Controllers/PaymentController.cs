@@ -1,5 +1,6 @@
 ﻿using GuYou.Contracts.DTOs;
 using GuYou.Contracts.DTOs.Paging;
+using GuYou.Services.Implements;
 using GuYou.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using System;
@@ -13,10 +14,12 @@ namespace GuYou.APIServices.Controllers
     public class PaymentController : ControllerBase
     {
         private readonly IPaymentService _paymentService;
+        private readonly IVnPayService _vnPayService;
 
-        public PaymentController(IPaymentService paymentService)
+        public PaymentController(IPaymentService paymentService, IVnPayService vnPayService)
         {
             _paymentService = paymentService;
+            _vnPayService = vnPayService;
         }
 
         [HttpGet]
@@ -95,6 +98,34 @@ namespace GuYou.APIServices.Controllers
             catch (NullReferenceException ex)
             {
                 return NotFound(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
+        }
+
+        [HttpPost("create-payment-url")]
+        public ActionResult<string> CreatePaymentUrl([FromBody] PaymentDto model)
+        {
+            try
+            {
+                var url = _vnPayService.CreatePaymentUrl(model, HttpContext);
+                return Ok(url);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
+        }
+
+        [HttpPost("payment-callback")]
+        public ActionResult<string> PaymentCallback()
+        {
+            try
+            {
+                var response = _vnPayService.PaymentExecute(Request.Query);
+                return Ok(response);
             }
             catch (Exception ex)
             {

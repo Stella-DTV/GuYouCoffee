@@ -50,6 +50,7 @@ namespace GuYou.Repositories.Configure
 
             // Packaging
             CreateMap<Packaging, PackagingDto>().ReverseMap();
+            CreateMap<Packaging, CreatePackagingRequest>().ReverseMap();
 
             // Payment
             CreateMap<Payment, PaymentDto>().ReverseMap();

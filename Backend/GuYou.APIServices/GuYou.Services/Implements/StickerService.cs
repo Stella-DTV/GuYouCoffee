@@ -4,6 +4,7 @@ using GuYou.Contracts.DTOs.Paging;
 using GuYou.Repositories.Models;
 using GuYou.Repositories.Repositories.Implements;
 using GuYou.Services.Interfaces;
+using Microsoft.AspNetCore.Http;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -13,12 +14,16 @@ namespace GuYou.Services.Implements
     public class StickerService : IStickerService
     {
         private readonly StickerRepository _stickerRepository;
+        private readonly CategoryRepository _categoryRepository;
         private readonly IMapper _mapper;
+        private readonly IAzureBlobService _azureBlobService;
         private readonly IUserContextService _userContextService;
         private readonly ITimeService _timeService;
 
-        public StickerService(StickerRepository stickerRepository, IMapper mapper, IUserContextService userContextService, ITimeService timeService)
+        public StickerService(CategoryRepository categoryRepository, IAzureBlobService azureBlobService, StickerRepository stickerRepository, IMapper mapper, IUserContextService userContextService, ITimeService timeService)
         {
+            _categoryRepository = categoryRepository;
+            _azureBlobService = azureBlobService;
             _stickerRepository = stickerRepository;
             _mapper = mapper;
             _userContextService = userContextService;
@@ -37,15 +42,30 @@ namespace GuYou.Services.Implements
             return _mapper.Map<StickerDTO>(stickerEntity);
         }
 
-        public async Task<StickerDTO> CreateStickerAsync(StickerDTO newStickerDto)
+        public async Task<StickerDTO> CreateStickerAsync(StickerDTO newStickerDto, IFormFile imageFile)
         {
             try
             {
+                if (imageFile != null)
+                {
+                    newStickerDto.ImagePath = await _azureBlobService.UploadImageAsync(imageFile);
+                }
+
                 var newSticker = _mapper.Map<Sticker>(newStickerDto);
+
+                // Reference the existing category
+                var category = await _categoryRepository.GetByIdAsync((int)newStickerDto.CategoryId);
+                if (category == null)
+                {
+                    throw new Exception("Category not found");
+                }
+                newSticker.Category = category;
+
                 newSticker.CreatedBy = _userContextService.GetCurrentUserId();
                 newSticker.LastUpdatedBy = newSticker.CreatedBy;
                 newSticker.CreatedTime = _timeService.SystemTimeNow;
                 newSticker.LastUpdatedTime = _timeService.SystemTimeNow;
+
                 var createdSticker = await _stickerRepository.CreateAsync(newSticker);
                 return _mapper.Map<StickerDTO>(createdSticker);
             }
@@ -55,11 +75,14 @@ namespace GuYou.Services.Implements
             }
         }
 
+
+
+
         public async Task<bool> UpdateStickerAsync(StickerDTO updatedStickerDto)
         {
             try
             {
-                var existingSticker = await _stickerRepository.GetByIdAsync(updatedStickerDto.StickerId);
+                var existingSticker = await _stickerRepository.GetByIdAsync((int)updatedStickerDto.StickerId);
                 if (existingSticker == null)
                 {
                     throw new Exception("Sticker not found");
