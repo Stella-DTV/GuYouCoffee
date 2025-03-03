@@ -14,6 +14,7 @@ import CustomerDashboard from "@/pages/customer/dashboard/CustomerDashboard";
 import ProductPage from "@/pages/ProductPage/ProductPage";
 import ProductDetailPage from "@/pages/ProductDetailPage/ProductDetailPage";
 import AdminLayout from "@/pages/admin/layout/AdminLayout";
+import CategoryManagement from "@/pages/admin/category/CategoryManagement";
 
 export const router = createBrowserRouter([
   {
@@ -58,7 +59,7 @@ export const router = createBrowserRouter([
     element: (
       <ProtectedRoute allowedRoles={"admin"}>
         <ScrollToTop />
-        <AdminLayout/>
+        <AdminLayout />
       </ProtectedRoute>
     ),
     children: [
@@ -67,36 +68,64 @@ export const router = createBrowserRouter([
         element: <AdminDashboard />,
       },
       {
-        path:'setting',
-        element:<div><h1>Setting Page</h1></div>
+        path: "setting",
+        element: (
+          <div>
+            <h1>Setting Page</h1>
+          </div>
+        ),
       },
       {
-        path:'promotion',
-        element:<div><h1>Promotion Page</h1></div>
+        path: "promotion",
+        element: (
+          <div>
+            <h1>Promotion Page</h1>
+          </div>
+        ),
       },
       {
-        path:'product/coffee-bean',
-        element:<div><h1>Coffee Bean Page</h1></div>
+        path: "product/coffee-bean",
+        element: (
+          <div>
+            <h1>Coffee Bean Page</h1>
+          </div>
+        ),
       },
       {
-        path:'product/coffee-mix',
-        element:<div><h1>Coffee Mix Page</h1></div>
+        path: "product/coffee-mix",
+        element: (
+          <div>
+            <h1>Coffee Mix Page</h1>
+          </div>
+        ),
       },
       {
-        path:'product/category',
-        element:<div><h1>Category Page</h1></div>
+        path: "product/category",
+        element: <CategoryManagement />,
       },
       {
-        path:'orders',
-        element:<div><h1>Order Page</h1></div>
+        path: "orders",
+        element: (
+          <div>
+            <h1>Order Page</h1>
+          </div>
+        ),
       },
       {
-        path:'customers',
-        element:<div><h1>Customer Page</h1></div>
+        path: "customers",
+        element: (
+          <div>
+            <h1>Customer Page</h1>
+          </div>
+        ),
       },
       {
-        path:'account',
-        element:<div><h1>Account Page</h1></div>
+        path: "account",
+        element: (
+          <div>
+            <h1>Account Page</h1>
+          </div>
+        ),
       },
     ],
   },

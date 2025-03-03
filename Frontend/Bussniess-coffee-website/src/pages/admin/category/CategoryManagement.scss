@@ -1,0 +1,60 @@
+@use "../../../untils/base";
+
+.category-container {
+    .wrapper {
+        &:first-child {
+            // background-color: lightblue;
+            display: flex;
+            margin-bottom: 2rem;
+            // gap: 2.5rem;
+            justify-content: space-between;
+
+            .search {
+                display: flex;
+                // background-color: lightcoral;
+                border: 2px solid base.$admin-primary-color-2;
+                width: 75%;
+
+                input {
+                    padding: .5rem 1rem;
+                    width: 95%;
+
+                    &:focus {
+                        border: none;
+                        outline: none;
+                    }
+                }
+
+                span {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    // background-color: lightblue;
+                    width: 50px;
+                    font-size: 20px;
+                }
+            }
+
+            .add-category-btn {
+                background-color: base.$admin-primary-color-2;
+                color: white;
+                // font-weight: 600;
+                display: flex;
+                gap: 1rem;
+                justify-content: center;
+                align-items: center;
+                width: 20%;
+                cursor: pointer;
+                transition: all 0.3s;
+
+                &:hover {
+                    opacity: .8;
+                }
+
+                &:active {
+                    opacity: .6;
+                }
+            }
+        }
+    }
+}
