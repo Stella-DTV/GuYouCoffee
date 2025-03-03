@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using GuYou.Contracts.DTOs;
 using GuYou.Contracts.DTOs.Paging;
+using GuYou.Contracts.Request;
 using GuYou.Repositories.Models;
 using GuYou.Repositories.Repositories.Implements;
 using GuYou.Repositories.Repositories.Interfaces;
@@ -38,7 +39,7 @@ namespace GuYou.Services.Implements
             return _mapper.Map<CoffeeBeanDto>(coffeeBeanEntity);
         }
 
-        public async Task<CoffeeBeanDto> CreateCoffeeBeanAsync(CoffeeBeanDto newCoffeeBeanDto)
+        public async Task<CoffeeBeanDto> CreateCoffeeBeanAsync(CreateCoffeBeanRequest newCoffeeBeanDto)
         {
             try
             {
@@ -56,7 +57,7 @@ namespace GuYou.Services.Implements
             }
         }
 
-        public async Task<bool> UpdateCoffeeBeanAsync(CoffeeBeanDto updatedCoffeeBeanDto)
+        public async Task<bool> UpdateCoffeeBeanAsync(UpdateCoffeBeanRequest updatedCoffeeBeanDto)
         {
             try
             {

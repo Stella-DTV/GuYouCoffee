@@ -9,6 +9,5 @@ namespace GuYou.Contracts.Request
     public class CreateCategoryRequest
     {
         public required string Name { get; set; }
-        public string Type { get; set; }
     }
 }

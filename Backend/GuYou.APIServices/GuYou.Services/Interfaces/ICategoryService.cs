@@ -10,7 +10,7 @@ namespace GuYou.Services.Interfaces
         Task<IEnumerable<CategoryDto>> GetAllCategoriesAsync();
         Task<CategoryDto> GetCategoryByIdAsync(int id);
         Task<CategoryDto> CreateCategoryAsync(CreateCategoryRequest request);
-        Task<bool> UpdateCategoryAsync(CategoryDto categoryDto);
+        Task<bool> UpdateCategoryAsync(UpdateCategoryRequest categoryDto);
         Task<bool> DeleteCategoryAsync(int id);
         Task<PagedResult<CategoryDto>> GetPagedCategoriesAsync(PageRequest pageRequest);
     }

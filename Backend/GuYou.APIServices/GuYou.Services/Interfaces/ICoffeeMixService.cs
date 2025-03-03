@@ -15,7 +15,7 @@ namespace GuYou.Services.Interfaces
     {
         Task<IEnumerable<CoffeeMixDTO>> GetAllCoffeeMixesAsync();
         Task<CoffeeMixDTO> GetCoffeeMixByIdAsync(int id);
-        Task<CoffeeMixDTO> CreateCoffeeMixAsync(CreateCoffeeMix coffeeMixDto, IFormFile image);
+        Task<CoffeeMixDTO> CreateCoffeeMixAsync(CreateCoffeeMixRequest coffeeMixDto, IFormFile image);
         Task<bool> UpdateCoffeeMixAsync(CoffeeMixDTO coffeeMixDto);
         Task<bool> DeleteCoffeeMixAsync(int id);
         Task<PagedResult<CoffeeMixDTO>> GetPagedCoffeeMixesAsync(PageRequest pageRequest);

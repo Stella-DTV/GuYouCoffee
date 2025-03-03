@@ -65,7 +65,7 @@ namespace GuYou.APIServices.Controllers
         }
 
         [HttpPut]
-        public async Task<IActionResult> UpdateCategory([FromBody] CategoryDto updatedCategory)
+        public async Task<IActionResult> UpdateCategory([FromBody] UpdateCategoryRequest updatedCategory)
         {
             try
             {

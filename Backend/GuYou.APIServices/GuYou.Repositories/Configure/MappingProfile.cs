@@ -20,15 +20,18 @@ namespace GuYou.Repositories.Configure
             // Category
             CreateMap<Category, CategoryDto>().ReverseMap();
             CreateMap<Category, CreateCategoryRequest>().ReverseMap();
+            CreateMap<Category, UpdateCategoryRequest>().ReverseMap();
 
             // CoffeeBean
             CreateMap<CoffeeBean, CoffeeBeanDto>().ReverseMap();
+            CreateMap<CoffeeBean, CreateCoffeBeanRequest>().ReverseMap();
+            CreateMap<CoffeeBean, UpdateCoffeBeanRequest>().ReverseMap();
 
             // CoffeeMix
             CreateMap<CoffeeMix, CoffeeMixDTO>()
                     .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.Category.Name));
             CreateMap<CoffeeMix, CoffeeMixDTO>().ReverseMap();
-            CreateMap<CoffeeMix, CreateCoffeeMix>().ReverseMap();
+            CreateMap<CoffeeMix, CreateCoffeeMixRequest>().ReverseMap();
 
             // CoffeeMixDetail
             CreateMap<CoffeeMixDetail, CoffeeMixDetailDTO>().ReverseMap();

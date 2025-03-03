@@ -12,7 +12,6 @@ namespace GuYou.Repositories.Models
     {
         public int CategoryId { get; set; }
         public string Name { get; set; }
-        public CategoryType Type { get; set; }  // Add this property
         public virtual ICollection<CoffeeMix> CoffeeMixes { get; set; }
         public virtual ICollection<Sticker> Stickers { get; set; }
         public virtual ICollection<Packaging> Packagings { get; set; }

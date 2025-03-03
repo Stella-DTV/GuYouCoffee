@@ -13,7 +13,7 @@ namespace GuYou.Contracts.DTOs
         public string Material { get; set; }
         public decimal Price { get; set; }
         public int CategoryId { get; set; }
-        public string Sticker { get; set; }
+        public StickerDTO Sticker { get; set; }
         public string Pattern { get; set; }
         public string TextMessage { get; set; }
     }

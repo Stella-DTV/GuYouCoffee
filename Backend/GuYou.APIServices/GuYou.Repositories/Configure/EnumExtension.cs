@@ -13,14 +13,6 @@ namespace GuYou.Repositories.Configure
         Production
     }
 
-    public enum CategoryType
-    {
-        CoffeeMix,
-        Sticker,
-        Packaging
-    }
-
-
     public class EnumExtension
     {
         public EnumExtension() { }

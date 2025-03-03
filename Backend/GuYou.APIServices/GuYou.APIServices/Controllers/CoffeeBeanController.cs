@@ -1,5 +1,6 @@
 ﻿using GuYou.Contracts.DTOs;
 using GuYou.Contracts.DTOs.Paging;
+using GuYou.Contracts.Request;
 using GuYou.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using System;
@@ -53,7 +54,7 @@ namespace GuYou.APIServices.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<CoffeeBeanDto>> CreateCoffeeBean([FromBody] CoffeeBeanDto newCoffeeBean)
+        public async Task<ActionResult<CoffeeBeanDto>> CreateCoffeeBean([FromBody] CreateCoffeBeanRequest newCoffeeBean)
         {
             try
             {
@@ -67,7 +68,7 @@ namespace GuYou.APIServices.Controllers
         }
 
         [HttpPut]
-        public async Task<IActionResult> UpdateCoffeeBean([FromBody] CoffeeBeanDto updatedCoffeeBean)
+        public async Task<IActionResult> UpdateCoffeeBean([FromBody] UpdateCoffeBeanRequest updatedCoffeeBean)
         {
             try
             {

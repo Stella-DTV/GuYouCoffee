@@ -84,7 +84,7 @@ namespace GuYou.APIServices.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<CoffeeMixDTO>> CreateCoffeeMix([FromForm] CreateCoffeeMix newCoffeeMix, IFormFile image)
+        public async Task<ActionResult<CoffeeMixDTO>> CreateCoffeeMix([FromForm] CreateCoffeeMixRequest newCoffeeMix, IFormFile image)
         {
             try
             {

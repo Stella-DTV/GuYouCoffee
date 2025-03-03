@@ -46,16 +46,6 @@ namespace GuYou.Services.Implements
             {
                 var newCategory = _mapper.Map<Category>(newCategoryDto);
 
-                // Map the Type string to the CategoryType enum
-                if (Enum.TryParse(newCategoryDto.Type, out CategoryType categoryType))
-                {
-                    newCategory.Type = categoryType;
-                }
-                else
-                {
-                    throw new Exception("Invalid category type");
-                }
-
                 newCategory.CreatedBy = _userContextService.GetCurrentUserId();
                 newCategory.LastUpdatedBy = newCategory.CreatedBy;
                 newCategory.CreatedTime = _timeService.SystemTimeNow;
@@ -70,7 +60,7 @@ namespace GuYou.Services.Implements
             }
         }
 
-        public async Task<bool> UpdateCategoryAsync(CategoryDto updatedCategoryDto)
+        public async Task<bool> UpdateCategoryAsync(UpdateCategoryRequest updatedCategoryDto)
         {
             try
             {

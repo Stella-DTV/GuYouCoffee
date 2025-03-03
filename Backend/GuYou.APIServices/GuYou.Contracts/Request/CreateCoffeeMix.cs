@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace GuYou.Contracts.Request
 {
-    public class CreateCoffeeMix
+    public class CreateCoffeeMixRequest
     {
             public string? Name { get; set; }
             public string? ImagePath { get; set; }

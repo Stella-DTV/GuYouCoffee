@@ -41,7 +41,7 @@ namespace GuYou.Services.Implements
             return _mapper.Map<CoffeeMixDTO>(coffeeMixEntity);
         }
 
-        public async Task<CoffeeMixDTO> CreateCoffeeMixAsync(CreateCoffeeMix newCoffeeMixDTO, IFormFile imageFile)
+        public async Task<CoffeeMixDTO> CreateCoffeeMixAsync(CreateCoffeeMixRequest newCoffeeMixDTO, IFormFile imageFile)
         {
             try
             {
