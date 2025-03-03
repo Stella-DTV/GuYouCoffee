@@ -199,7 +199,7 @@ function AdminDashboard() {
         <div className="data-new-order">
           <h1>Đơn hàng mới</h1>
           {newOrderList.map((order) => (
-            <div className="order-wrapper">
+            <div className="order-wrapper" key={order.id}>
               <div className="order-item">
                 <img src={order.imgProduct} alt="order img" />
               </div>

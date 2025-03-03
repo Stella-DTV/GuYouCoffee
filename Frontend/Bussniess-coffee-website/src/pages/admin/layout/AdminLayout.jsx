@@ -234,32 +234,19 @@ function AdminLayout() {
           <div className="link">
             {/* <h1>{currentMenuItem?.label || "Page Not Found"}</h1> */}
             <h1>{findMenuItem(pathname) || "Page Not Found"}</h1>
-            {/* <Breadcrumb style={{ marginBottom: 16 }}>
-              {breadcrumbItems.map((item, index) => (
-                <Breadcrumb.Item key={index}>
-                  {index === breadcrumbItems.length - 1 ? (
-                    item.label // Hiển thị text nếu là mục cuối
-                  ) : (
-                    <Link to={item.path}>
-                      {item.label}
-                    </Link> // Link điều hướng
-                  )}
-                </Breadcrumb.Item>
-              ))}
-            </Breadcrumb> */}
-            <Breadcrumb style={{ marginBottom: 16, fontSize: 16 }}>
-              {breadcrumbItems.map((item, index) => (
-                <Breadcrumb.Item key={index}>
-                  {index === breadcrumbItems.length - 1 ? (
-                    <span style={{ fontSize: 17 }}>{item.label}</span> // Áp dụng font-size cho mục cuối
+            <Breadcrumb
+              style={{ marginBottom: 16, fontSize: 16 }}
+              items={breadcrumbItems.map((item, index) => ({
+                title:
+                  index === breadcrumbItems.length - 1 ? (
+                    <span style={{ fontSize: 17 }}>{item.label}</span>
                   ) : (
                     <Link to={item.path} style={{ fontSize: 17 }}>
                       {item.label}
                     </Link>
-                  )}
-                </Breadcrumb.Item>
-              ))}
-            </Breadcrumb>
+                  ),
+              }))}
+            />
           </div>
           <div className="notice-btn">
             <FaRegBell size={22} />
