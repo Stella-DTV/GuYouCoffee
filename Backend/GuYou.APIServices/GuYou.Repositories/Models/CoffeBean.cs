@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 namespace GuYou.Repositories.Models
 {
     public class CoffeeBean : BaseEntity
+    
     {
         public int CoffeeBeanId { get; set; }
         public string Name { get; set; }

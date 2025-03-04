@@ -1,9 +1,6 @@
 ﻿using GuYou.Contracts.Base;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using static GuYou.Contracts.EntityEnum;
 
 namespace GuYou.Contracts.DTOs
 {
@@ -11,6 +8,6 @@ namespace GuYou.Contracts.DTOs
     {
         public int CategoryId { get; set; }
         public string Name { get; set; }
+        public CategoryType CategoryType { get; set; } // Add this line
     }
-
 }

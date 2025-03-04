@@ -51,6 +51,9 @@ namespace GuYou.Services.Implements
                 newCategory.CreatedTime = _timeService.SystemTimeNow;
                 newCategory.LastUpdatedTime = _timeService.SystemTimeNow;
 
+                // Ensure CategoryType is set
+                newCategory.CategoryType = newCategoryDto.Type;
+
                 var createdCategory = await _categoryRepository.CreateAsync(newCategory);
                 return _mapper.Map<CategoryDto>(createdCategory);
             }
@@ -59,6 +62,7 @@ namespace GuYou.Services.Implements
                 throw new Exception("An error occurred while creating the category", ex);
             }
         }
+
 
         public async Task<bool> UpdateCategoryAsync(UpdateCategoryRequest updatedCategoryDto)
         {

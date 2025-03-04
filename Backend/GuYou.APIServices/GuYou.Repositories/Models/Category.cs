@@ -2,9 +2,7 @@
 using GuYou.Repositories.Configure;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using static GuYou.Contracts.EntityEnum;
 
 namespace GuYou.Repositories.Models
 {
@@ -12,6 +10,8 @@ namespace GuYou.Repositories.Models
     {
         public int CategoryId { get; set; }
         public string Name { get; set; }
+        public CategoryType CategoryType { get; set; } // Add this line
+
         public virtual ICollection<CoffeeMix> CoffeeMixes { get; set; }
         public virtual ICollection<Sticker> Stickers { get; set; }
         public virtual ICollection<Packaging> Packagings { get; set; }
