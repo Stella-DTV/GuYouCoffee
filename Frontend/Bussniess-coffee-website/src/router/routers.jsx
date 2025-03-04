@@ -15,6 +15,8 @@ import ProductPage from "@/pages/ProductPage/ProductPage";
 import ProductDetailPage from "@/pages/ProductDetailPage/ProductDetailPage";
 import AdminLayout from "@/pages/admin/layout/AdminLayout";
 import CategoryManagement from "@/pages/admin/category/CategoryManagement";
+import CoffeeBeanManagement from "@/pages/admin/coffeeBean/CoffeeBeanManagement";
+import CoffeeMixManagement from "@/pages/admin/coffeeMix/CoffeeMixManagement";
 
 export const router = createBrowserRouter([
   {
@@ -85,19 +87,11 @@ export const router = createBrowserRouter([
       },
       {
         path: "product/coffee-bean",
-        element: (
-          <div>
-            <h1>Coffee Bean Page</h1>
-          </div>
-        ),
+        element: <CoffeeBeanManagement />,
       },
       {
         path: "product/coffee-mix",
-        element: (
-          <div>
-            <h1>Coffee Mix Page</h1>
-          </div>
-        ),
+        element: <CoffeeMixManagement />,
       },
       {
         path: "product/category",
