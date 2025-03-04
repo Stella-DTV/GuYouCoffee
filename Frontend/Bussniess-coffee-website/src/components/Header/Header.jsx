@@ -78,7 +78,9 @@ function Header() {
       </div>
 
       <div className="header-item">
-        <span className="h-item">Trang chủ</span>
+        <span className="h-item" onClick={() => handleNavigate("/")}>
+          Trang chủ
+        </span>
         <span className="h-item">Mix Cà Phê</span>
         <span className="h-item" onClick={() => handleNavigate("/products")}>
           Sản phẩm
