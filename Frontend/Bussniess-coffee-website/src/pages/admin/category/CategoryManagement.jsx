@@ -15,9 +15,12 @@ import "./CategoryManagement.scss";
 
 function CategoryManagement() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState(null);
   const [editingCategory, setEditingCategory] = useState(null);
   const [searchText, setSearchText] = useState("");
   const [form] = Form.useForm();
+  const [pagination, setPagination] = useState({ current: 1, pageSize: 10 });
   const [data, setData] = useState([
     { key: 1, no: 1, name: "TRUYỀN THỐNG", status: true, type: "CoffeeMix" },
     {
@@ -63,6 +66,29 @@ function CategoryManagement() {
     setData(newData);
   };
 
+  const confirmStatusChange = (record) => {
+    setSelectedCategory(record);
+    setIsConfirmModalOpen(true);
+  };
+
+  const handleConfirmChange = () => {
+    if (selectedCategory) {
+      const newData = data.map((item) =>
+        item.key === selectedCategory.key
+          ? { ...item, status: !item.status }
+          : item
+      );
+      setData(newData);
+    }
+    setIsConfirmModalOpen(false);
+    setSelectedCategory(null);
+  };
+
+  const handleCancelConfirm = () => {
+    setIsConfirmModalOpen(false);
+    setSelectedCategory(null);
+  };
+
   // Mở Modal (Tạo hoặc Chỉnh sửa)
   const showModal = (category = null) => {
     setEditingCategory(category);
@@ -102,10 +128,12 @@ function CategoryManagement() {
   const columns = [
     {
       title: <p className="text-center text-base">No</p>,
-      dataIndex: "no",
-      key: "no",
+      dataIndex: "index",
+      key: "index",
       align: "center",
       width: "10%",
+      render: (_, __, index) =>
+        (pagination.current - 1) * pagination.pageSize + index + 1,
     },
     {
       title: <p className=" text-base">Name</p>,
@@ -130,7 +158,7 @@ function CategoryManagement() {
         >
           <Switch
             checked={status}
-            onChange={(checked) => handleStatusChange(checked, record.key)}
+            onChange={() => confirmStatusChange(record)}
           />
         </ConfigProvider>
       ),
@@ -221,7 +249,12 @@ function CategoryManagement() {
             columns={columns}
             dataSource={filteredData}
             showSorterTooltip
-            // pagination={false}
+            pagination={{
+              current: pagination.current,
+              pageSize: pagination.pageSize,
+              onChange: (page, pageSize) =>
+                setPagination({ current: page, pageSize }),
+            }}
             components={{
               header: {
                 cell: (props) => (
@@ -273,6 +306,18 @@ function CategoryManagement() {
             </Button>
           </Form.Item>
         </Form>
+      </Modal>
+
+      <Modal
+        title="Confirm Change"
+        open={isConfirmModalOpen}
+        onCancel={handleCancelConfirm}
+        onOk={handleConfirmChange}
+        okButtonProps={{
+          style: { backgroundColor: "#A27B5A", borderColor: "#A27B5A" },
+        }}
+      >
+        <p>Are you sure you want to change the status of this category?</p>
       </Modal>
     </div>
   );

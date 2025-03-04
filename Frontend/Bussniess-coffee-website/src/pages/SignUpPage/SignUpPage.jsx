@@ -16,7 +16,7 @@ function SignUpPage() {
           password: values.password,
           fullName: values.name,
           phoneNumber: values.phone,
-          roleID: "0471596f-3055-49d6-8c39-fb4cbb2e600c", // Role mặc định
+          roleID: "341fee53-8118-46c4-be25-1eb2b67d536a", // Role mặc định
         };
 
         const response = await axios.post(
