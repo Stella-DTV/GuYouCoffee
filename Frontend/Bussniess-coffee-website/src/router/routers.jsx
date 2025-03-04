@@ -17,6 +17,7 @@ import AdminLayout from "@/pages/admin/layout/AdminLayout";
 import CategoryManagement from "@/pages/admin/category/CategoryManagement";
 import CoffeeBeanManagement from "@/pages/admin/coffeeBean/CoffeeBeanManagement";
 import CoffeeMixManagement from "@/pages/admin/coffeeMix/CoffeeMixManagement";
+import CartPage from "@/pages/CartPage/CartPage";
 
 export const router = createBrowserRouter([
   {
@@ -145,5 +146,22 @@ export const router = createBrowserRouter([
   {
     path: "/not-authorized",
     element: <NotAuthorized />,
+  },
+  {
+    path: "/",
+    element: (
+      <ProtectedRoute allowedRoles={["customer", "admin"]}>
+        <Header />
+        <ScrollToTop />
+        <Outlet />
+        <Footer />
+      </ProtectedRoute>
+    ),
+    children: [
+      {
+        path: "cart",
+        element: <CartPage />,
+      },
+    ],
   },
 ]);
