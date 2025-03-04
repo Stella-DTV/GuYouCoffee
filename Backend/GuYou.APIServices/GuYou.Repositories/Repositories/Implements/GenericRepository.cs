@@ -41,9 +41,14 @@ namespace GuYou.Repositories.Repositories.Implements
 
         public async Task<T> CreateAsync(T entity)
         {
-            var entry = await _context.AddAsync(entity);
-            await _context.SaveChangesAsync();
-            return entry.Entity;
+                if (_context.Entry(entity).State == EntityState.Detached)
+                {
+                    _context.Set<T>().Attach(entity);
+                }
+                await _context.Set<T>().AddAsync(entity);
+            _context.SaveChanges();
+            return entity;
+
         }
 
 

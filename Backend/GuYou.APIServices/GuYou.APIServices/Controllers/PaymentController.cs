@@ -119,7 +119,7 @@ namespace GuYou.APIServices.Controllers
             }
         }
 
-        [HttpPost("payment-callback")]
+        [HttpGet("callback")]
         public ActionResult<string> PaymentCallback()
         {
             try

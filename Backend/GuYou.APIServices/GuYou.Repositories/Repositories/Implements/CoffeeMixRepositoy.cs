@@ -18,9 +18,19 @@ namespace GuYou.Repositories.Repositories.Implements
         {
             return await _context.CoffeeMix
                 .Include(cm => cm.CoffeeMixDetails)
+                .Include(cm => cm.Category)
                 .Include(cm => cm.Reviews)
                 .ToListAsync();
         }
+        public async Task<CoffeeMix> GetByCoffeeMixIdAsync(int id)
+        {
+            return await _context.CoffeeMix
+                .Include(cm => cm.CoffeeMixDetails)
+                .Include(cm => cm.Category)
+                .Include(cm => cm.Reviews)
+                .FirstOrDefaultAsync(cm => cm.CoffeeMixId == id);
+        }
+
         public async Task<PagedResult<CoffeeMix>> GetPagedCoffeeMixesAsync(PageRequest pageRequest)
         {
             var query = _context.CoffeeMix

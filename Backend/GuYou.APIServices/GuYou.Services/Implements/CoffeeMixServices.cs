@@ -15,13 +15,15 @@ namespace GuYou.Services.Implements
     public class CoffeeMixServices : ICoffeeMixService
     {
         private readonly CoffeeMixRepository _coffeeMixRepository;
+        private readonly CategoryRepository _categoryRepository ;
         private readonly IAzureBlobService _azureBlobService;
         private readonly IMapper _mapper;
         private readonly IUserContextService _userContextService;
         private readonly ITimeService _timeService;
 
-        public CoffeeMixServices(IAzureBlobService azureBlobService, CoffeeMixRepository coffeeMixRepository, IMapper mapper, IUserContextService userContextService, ITimeService timeService)
+        public CoffeeMixServices(CategoryRepository categoryRepository, IAzureBlobService azureBlobService, CoffeeMixRepository coffeeMixRepository, IMapper mapper, IUserContextService userContextService, ITimeService timeService)
         {
+            _categoryRepository = categoryRepository;
             _coffeeMixRepository = coffeeMixRepository;
             _mapper = mapper;
             _userContextService = userContextService;
@@ -37,7 +39,7 @@ namespace GuYou.Services.Implements
 
         public async Task<CoffeeMixDTO> GetCoffeeMixByIdAsync(int id)
         {
-            var coffeeMixEntity = await _coffeeMixRepository.GetByIdAsync(id);
+            var coffeeMixEntity = await _coffeeMixRepository.GetByCoffeeMixIdAsync(id);
             return _mapper.Map<CoffeeMixDTO>(coffeeMixEntity);
         }
 
@@ -51,6 +53,15 @@ namespace GuYou.Services.Implements
                 }
 
                 var newCoffeeMix = _mapper.Map<CoffeeMix>(newCoffeeMixDTO);
+
+                // Fetch and attach the category
+                var category = await _categoryRepository.GetByIdAsync((int)newCoffeeMixDTO.CategoryId);
+                if (category == null)
+                {
+                    throw new Exception("Category not found");
+                }
+                newCoffeeMix.Category = category;
+
                 newCoffeeMix.CreatedBy = _userContextService.GetCurrentUserId();
                 newCoffeeMix.LastUpdatedBy = newCoffeeMix.CreatedBy;
                 newCoffeeMix.CreatedTime = _timeService.SystemTimeNow;
@@ -65,6 +76,7 @@ namespace GuYou.Services.Implements
                 throw new Exception("An error occurred while creating the coffee mix", ex);
             }
         }
+
 
 
         public async Task<bool> UpdateCoffeeMixAsync(CoffeeMixDTO updatedCoffeeMixDTO)
