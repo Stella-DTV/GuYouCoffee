@@ -3,6 +3,8 @@ using GuYou.Contracts.DTOs.Paging;
 using GuYou.Services.Implements;
 using GuYou.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using Net.payOS.Types;
+using Net.payOS;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -104,6 +106,54 @@ namespace GuYou.APIServices.Controllers
                 return StatusCode(500, ex.Message);
             }
         }
+
+        [HttpPost("create-payment")]
+        public async Task<IActionResult> CreatePaymentPayOS([FromBody] PaymentDto model)
+        {
+            try
+            {
+                // Extract sensitive keys from environment variables
+                var clientId = "223e769c-1356-489d-ba58-0b9944d6cd31";
+                var apiKey = "b076a725-ff75-4a1f-8d3f-5e31f4fe81bc";
+                var checksumKey = "efeceb158a864e06f0b44e34920d4c48369cf996284fdc4e2a7e0e040fe794ee";
+
+                var payOS = new PayOS(clientId, apiKey, checksumKey);
+
+                var domain = "https://localhost:7240/";
+
+                var paymentLinkRequest = new PaymentData(
+                    orderCode: int.Parse(DateTimeOffset.Now.ToString("ffffff")),
+                    amount: (int)model.Amount, // Use the amount from the model
+                    description: model.PaymentMethod, // Use the description from the model
+                    items: [new("Mì tôm hảo hảo ly", 1, 2000)], // Use the items from the model
+                    returnUrl: domain,
+                    cancelUrl: domain
+                );
+
+                var response = await payOS.createPaymentLink(paymentLinkRequest);
+
+                if (response != null && !string.IsNullOrEmpty(response.checkoutUrl))
+                {
+                    return Ok(response);
+                }
+                else
+                {
+                    throw new Exception("Failed to generate the payment URL.");
+                }
+            }
+            catch (Exception ex)
+            {
+                // Log detailed exception information for debugging
+                Console.WriteLine($"Exception Message: {ex.Message}");
+                Console.WriteLine($"Stack Trace: {ex.StackTrace}");
+                if (ex.InnerException != null)
+                {
+                    Console.WriteLine($"Inner Exception: {ex.InnerException.Message}");
+                }
+                return StatusCode(500, "An error occurred while creating the payment link.");
+            }
+        }
+
 
         [HttpPost("create-payment-url")]
         public ActionResult<string> CreatePaymentUrl([FromBody] PaymentDto model)
