@@ -16,6 +16,7 @@ namespace GuYou.Repositories.Models
         public decimal TotalAmount { get; set; }
         public decimal DiscountAmount { get; set; } // Total discount amount applied to the order
         public int? DiscountId { get; set; } // Reference to the applied discount
+        public string Status { get; set; }
         public virtual User User { get; set; }
         public virtual Discount Discount { get; set; }
 

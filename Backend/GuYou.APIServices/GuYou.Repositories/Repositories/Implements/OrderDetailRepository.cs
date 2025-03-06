@@ -27,9 +27,20 @@ namespace GuYou.Repositories.Repositories.Implements
         {
             var query = _context.OrderDetail
                 .Include(od => od.Order)
+                .Include(od => od.Packaging)
                 .Include(od => od.CoffeeMix);
 
             return await query.CreatePagingAsync(pageRequest.PageNumber, pageRequest.PageSize);
         }
+        public async Task<int> GetTotalDefaultPackagingSoldAsync()
+        {
+            return await _context.OrderDetail
+                .Include(od => od.Order)
+                .Include(od => od.Packaging)
+                .Include(od => od.CoffeeMix)
+                .Where(od => od.Packaging.isDefault == true)
+                .CountAsync();
+        }
+
     }
 }

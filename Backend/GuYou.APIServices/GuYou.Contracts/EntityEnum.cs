@@ -14,6 +14,30 @@ namespace GuYou.Contracts
             Sticker,
             Packaging
         }
-
     }
+    public enum OrderStatus
+    {
+        Complete = 1,
+        Cancelled = 2,
+        Processing = 3
+    }
+
+    public static class OrderStatusExtensions
+    {
+        public static string GetName(this OrderStatus status)
+        {
+            switch (status)
+            {
+                case OrderStatus.Complete:
+                    return "Complete";
+                case OrderStatus.Cancelled:
+                    return "Cancelled";
+                case OrderStatus.Processing:
+                    return "Processing";
+                default:
+                    throw new ArgumentOutOfRangeException();
+            }
+        }
+    }
+
 }

@@ -13,6 +13,7 @@ namespace GuYou.Services.Interfaces
         Task<bool> UpdateCategoryAsync(UpdateCategoryRequest categoryDto);
         Task<bool> DeleteCategoryAsync(int id);
         Task<PagedResult<CategoryDto>> GetPagedCategoriesAsync(PageRequest pageRequest);
+        Task<List<CategoryDto>> GetCategoriesByTypenameAsync(string typename);
     }
 
 }

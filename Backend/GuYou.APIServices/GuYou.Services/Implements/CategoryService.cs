@@ -108,5 +108,11 @@ namespace GuYou.Services.Implements
                 PageNumber = pagedCategories.PageNumber
             };
         }
+
+        public async Task<List<CategoryDto>> GetCategoriesByTypenameAsync(string typename)
+        {
+             var categories = await _categoryRepository.GetCategoriesByTypeAsync(typename);
+            return _mapper.Map<List<CategoryDto>>(categories);
+        }
     }
 }

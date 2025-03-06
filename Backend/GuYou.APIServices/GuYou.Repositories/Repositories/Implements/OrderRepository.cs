@@ -1,4 +1,5 @@
-﻿using GuYou.Contracts.DTOs.Paging;
+﻿using GuYou.Contracts;
+using GuYou.Contracts.DTOs.Paging;
 using GuYou.Repositories.DbContext;
 using GuYou.Repositories.Models;
 using Microsoft.EntityFrameworkCore;
@@ -37,5 +38,19 @@ namespace GuYou.Repositories.Repositories.Implements
 
             return await query.CreatePagingAsync(pageRequest.PageNumber, pageRequest.PageSize);
         }
+        public async Task<List<Order>> GetNearbyDayOrdersAsync()
+        {
+            return await _context.Order
+                .OrderByDescending(o => o.OrderDate)
+                .ToListAsync();
+        }
+
+        public async Task<int> GetTotalSoldOrdersAsync()
+        {
+            return await _context.Order
+                .Where(o => o.IsActive && !o.IsDelete && o.Status == OrderStatus.Complete.GetName())
+                .CountAsync();
+        }
+
     }
 }

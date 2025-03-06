@@ -96,5 +96,24 @@ namespace GuYou.Repositories.Repositories.Implements
                 .FirstOrDefaultAsync(u => u.Email.ToLower().Equals(searchTerm) && u.IsDelete == false && u.IsActive == true);
             return user;
         }
+        public async Task<int> GetTotalCustomerAsync()
+        {
+            var userCount = await _dbContext.UserRoles
+                .Join(_dbContext.Users,
+                      userRole => userRole.UserId,
+                      user => user.Id,
+                      (userRole, user) => new { userRole, user })
+                .Join(_dbContext.Roles,
+                      userRoleUser => userRoleUser.userRole.RoleId,
+                      role => role.Id,
+                      (userRoleUser, role) => new { userRoleUser.user, role })
+                .Where(joined => joined.user.IsActive &&
+                                 !joined.user.IsDelete &&
+                                 joined.role.NormalizedName == "customer")
+                .CountAsync();
+
+            return userCount;
+        }
+
     }
 }

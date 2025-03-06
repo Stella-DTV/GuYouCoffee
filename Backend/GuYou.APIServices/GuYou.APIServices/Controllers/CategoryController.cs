@@ -50,6 +50,24 @@ namespace GuYou.APIServices.Controllers
             }
         }
 
+        [HttpGet("/get-by-type-name/{categoryTypeName}")]
+        public async Task<ActionResult<CategoryDto>> GetCategoryByCategoryTypeName(string categoryTypeName)
+        {
+            try
+            {
+                var category = await _categoryService.GetCategoriesByTypenameAsync(categoryTypeName);
+                return Ok(category);
+            }
+            catch (NullReferenceException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
+        }
+
         [HttpPost]
         public async Task<ActionResult<CategoryDto>> CreateCategory(CreateCategoryRequest request)
         {

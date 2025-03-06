@@ -41,16 +41,14 @@ namespace GuYou.Repositories.Repositories.Implements
 
         public async Task<T> CreateAsync(T entity)
         {
-                if (_context.Entry(entity).State == EntityState.Detached)
-                {
-                    _context.Set<T>().Attach(entity);
-                }
-                await _context.Set<T>().AddAsync(entity);
+            if (_context.Entry(entity).State == EntityState.Detached)
+            {
+                _context.Set<T>().Attach(entity);
+            }
+            await _context.Set<T>().AddAsync(entity);
             _context.SaveChanges();
             return entity;
-
         }
-
 
         public void Update(T entity)
         {
@@ -63,7 +61,7 @@ namespace GuYou.Repositories.Repositories.Implements
         {
             var tracker = _context.Attach(entity);
             tracker.State = EntityState.Modified;
-            return await _context.SaveChangesAsync()>0? true : false;
+            return await _context.SaveChangesAsync() > 0 ? true : false;
         }
 
         public bool Remove(T entity)
@@ -87,7 +85,6 @@ namespace GuYou.Repositories.Repositories.Implements
             {
                 _context.Entry(entity).State = EntityState.Detached;
             }
-
             return entity;
         }
 
@@ -98,7 +95,6 @@ namespace GuYou.Repositories.Repositories.Implements
             {
                 _context.Entry(entity).State = EntityState.Detached;
             }
-
             return entity;
         }
 
@@ -109,7 +105,6 @@ namespace GuYou.Repositories.Repositories.Implements
             {
                 _context.Entry(entity).State = EntityState.Detached;
             }
-
             return entity;
         }
 
@@ -120,7 +115,6 @@ namespace GuYou.Repositories.Repositories.Implements
             {
                 _context.Entry(entity).State = EntityState.Detached;
             }
-
             return entity;
         }
 
@@ -131,7 +125,6 @@ namespace GuYou.Repositories.Repositories.Implements
             {
                 _context.Entry(entity).State = EntityState.Detached;
             }
-
             return entity;
         }
 
@@ -142,12 +135,15 @@ namespace GuYou.Repositories.Repositories.Implements
             {
                 _context.Entry(entity).State = EntityState.Detached;
             }
-
             return entity;
         }
 
-        #region Separating assigned entity and save operations
+        public async Task<int> CountAsync()
+        {
+            return await _context.Set<T>().CountAsync();
+        }
 
+        #region Separating assigned entity and save operations
         public void PrepareCreate(T entity)
         {
             _context.Add(entity);
@@ -173,7 +169,6 @@ namespace GuYou.Repositories.Repositories.Implements
         {
             return await _context.SaveChangesAsync();
         }
-
         #endregion Separating assigned entity and save operations
     }
 }
