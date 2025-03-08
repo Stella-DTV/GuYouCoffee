@@ -25,7 +25,8 @@ namespace GuYou.Repositories.Repositories.Implements
         {
             var query = _context.CoffeeMixDetail
                 .Include(cmd => cmd.CoffeeMix)
-                .Include(cmd => cmd.CoffeeBean);
+                .Include(cmd => cmd.CoffeeBean)
+                ;
 
             return await query.CreatePagingAsync(pageRequest.PageNumber, pageRequest.PageSize);
         }

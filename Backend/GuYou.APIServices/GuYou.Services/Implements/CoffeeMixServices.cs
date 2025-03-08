@@ -15,20 +15,22 @@ namespace GuYou.Services.Implements
     public class CoffeeMixServices : ICoffeeMixService
     {
         private readonly CoffeeMixRepository _coffeeMixRepository;
-        private readonly CategoryRepository _categoryRepository ;
+        private readonly CoffeeBeanRepository _coffeeBeanRepository;
+        private readonly CategoryRepository _categoryRepository;
         private readonly IAzureBlobService _azureBlobService;
         private readonly IMapper _mapper;
         private readonly IUserContextService _userContextService;
         private readonly ITimeService _timeService;
 
-        public CoffeeMixServices(CategoryRepository categoryRepository, IAzureBlobService azureBlobService, CoffeeMixRepository coffeeMixRepository, IMapper mapper, IUserContextService userContextService, ITimeService timeService)
+        public CoffeeMixServices(CoffeeBeanRepository coffeeBeanRepository, CategoryRepository categoryRepository, IAzureBlobService azureBlobService, CoffeeMixRepository coffeeMixRepository, IMapper mapper, IUserContextService userContextService, ITimeService timeService)
         {
+            _coffeeBeanRepository = coffeeBeanRepository;
             _categoryRepository = categoryRepository;
             _coffeeMixRepository = coffeeMixRepository;
             _mapper = mapper;
             _userContextService = userContextService;
             _timeService = timeService;
-            _azureBlobService = azureBlobService;   
+            _azureBlobService = azureBlobService;
         }
 
         public async Task<IEnumerable<CoffeeMixDTO>> GetAllCoffeeMixesAsync()
@@ -42,6 +44,19 @@ namespace GuYou.Services.Implements
             var coffeeMixEntity = await _coffeeMixRepository.GetByCoffeeMixIdAsync(id);
             return _mapper.Map<CoffeeMixDTO>(coffeeMixEntity);
         }
+        public async Task<CoffeeMixDTO> GetCoffeeMixByIdWithGramAsync(int id, int gram)
+        {
+            var coffeeMixEntity = await _coffeeMixRepository.GetByCoffeeMixIdAsync(id);
+            var coffeeMixDto = _mapper.Map<CoffeeMixDTO>(coffeeMixEntity);
+
+            // Adjust price based on gram input
+            decimal pricePerKilogram = (decimal)coffeeMixEntity.Price;
+            decimal pricePerGram = pricePerKilogram / 1000m;
+            coffeeMixDto.Price = pricePerGram * gram;
+
+            return coffeeMixDto;
+        }
+
 
         public async Task<CoffeeMixDTO> CreateCoffeeMixAsync(CreateCoffeeMixRequest newCoffeeMixDTO, IFormFile imageFile)
         {
@@ -50,6 +65,16 @@ namespace GuYou.Services.Implements
                 if (imageFile != null)
                 {
                     newCoffeeMixDTO.ImagePath = await _azureBlobService.UploadImageAsync(imageFile);
+                }
+
+                // Check if all CoffeeBeanIds in CoffeeMixDetails exist
+                foreach (var detail in newCoffeeMixDTO.CoffeeMixDetails)
+                {
+                    var coffeeBeanExists = await _coffeeBeanRepository.GetByIdAsync(detail.CoffeeBeanId);
+                    if (coffeeBeanExists != null)
+                    {
+                        throw new Exception($"CoffeeBean with ID {detail.CoffeeBeanId} not found.");
+                    }
                 }
 
                 var newCoffeeMix = _mapper.Map<CoffeeMix>(newCoffeeMixDTO);
@@ -67,6 +92,7 @@ namespace GuYou.Services.Implements
                 newCoffeeMix.CreatedTime = _timeService.SystemTimeNow;
                 newCoffeeMix.LastUpdatedTime = _timeService.SystemTimeNow;
                 newCoffeeMix.ImagePath = newCoffeeMixDTO.ImagePath;
+                newCoffeeMix.IsRecommend = true;
 
                 var createdCoffeeMix = await _coffeeMixRepository.CreateAsync(newCoffeeMix);
                 return _mapper.Map<CoffeeMixDTO>(createdCoffeeMix);
@@ -76,8 +102,36 @@ namespace GuYou.Services.Implements
                 throw new Exception("An error occurred while creating the coffee mix", ex);
             }
         }
+        public async Task<CoffeeMixDTO> CreateCoffeeMixForCustomerAsync(CreateCoffeeMixForCustomerRequest newCoffeeMixDTO)
+        {
+            try
+            {
+                // Check if all CoffeeBeanIds in CoffeeMixDetails exist
+                foreach (var detail in newCoffeeMixDTO.CoffeeMixDetails)
+                {
+                    var coffeeBeanExists = await _coffeeBeanRepository.GetByIdAsync(detail.CoffeeBeanId);
+                    if (coffeeBeanExists != null)
+                    {
+                        throw new Exception($"CoffeeBean with ID {detail.CoffeeBeanId} not found.");
+                    }
+                }
+
+                var newCoffeeMix = _mapper.Map<CoffeeMix>(newCoffeeMixDTO);
 
 
+                newCoffeeMix.CreatedBy = _userContextService.GetCurrentUserId();
+                newCoffeeMix.LastUpdatedBy = newCoffeeMix.CreatedBy;
+                newCoffeeMix.CreatedTime = _timeService.SystemTimeNow;
+                newCoffeeMix.LastUpdatedTime = _timeService.SystemTimeNow;
+
+                var createdCoffeeMix = await _coffeeMixRepository.CreateAsync(newCoffeeMix);
+                return _mapper.Map<CoffeeMixDTO>(createdCoffeeMix);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("An error occurred while creating the coffee mix", ex);
+            }
+        }
 
         public async Task<bool> UpdateCoffeeMixAsync(CoffeeMixDTO updatedCoffeeMixDTO)
         {
@@ -123,6 +177,7 @@ namespace GuYou.Services.Implements
                 PageNumber = pagedCoffeeMixes.PageNumber
             };
         }
+
         public async Task<PagedResult<CoffeeMixDTO>> GetPagedCoffeeMixesbyCategoryAsync(PageRequest pageRequest, string categoryName)
         {
             var pagedCoffeeMixes = await _coffeeMixRepository.GetPagedCoffeeMixesByCategoryAsync(pageRequest, categoryName);
@@ -134,10 +189,50 @@ namespace GuYou.Services.Implements
                 PageNumber = pagedCoffeeMixes.PageNumber
             };
         }
+
         public async Task<IEnumerable<CoffeeMixDTO>> GetRecommendedCoffeeMixesAsync()
         {
             var recommendedCoffeeMixes = await _coffeeMixRepository.GetAllRecommendedAsync();
             return _mapper.Map<IEnumerable<CoffeeMixDTO>>(recommendedCoffeeMixes);
+        }
+
+        // New methods for CoffeeMix objects
+        public async Task<bool> ActivateCoffeeMixAsync(int id)
+        {
+            var coffeeMix = await _coffeeMixRepository.GetByIdAsync(id);
+            if (coffeeMix == null)
+            {
+                throw new Exception("Coffee mix not found.");
+            }
+            coffeeMix.IsDelete = false;
+            coffeeMix.DeletedBy = null;
+            coffeeMix.DeletedTime = null;
+            coffeeMix.LastUpdatedBy = _userContextService.GetCurrentUserId();
+            coffeeMix.LastUpdatedTime = _timeService.SystemTimeNow;
+            var result = await _coffeeMixRepository.UpdateAsync(coffeeMix);
+            return result;
+        }
+
+        public async Task<bool> DeactivateCoffeeMixAsync(int id)
+        {
+            var coffeeMix = await _coffeeMixRepository.GetByIdAsync(id);
+            if (coffeeMix == null)
+            {
+                throw new Exception("Coffee mix not found.");
+            }
+            coffeeMix.IsActive = false;
+            coffeeMix.IsDelete = true;
+            coffeeMix.DeletedBy = _userContextService.GetCurrentUserId();
+            coffeeMix.DeletedTime = _timeService.SystemTimeNow;
+            coffeeMix.LastUpdatedBy = _userContextService.GetCurrentUserId();
+            coffeeMix.LastUpdatedTime = _timeService.SystemTimeNow;
+            var result = await _coffeeMixRepository.UpdateAsync(coffeeMix);
+            return result;
+        }
+
+        public async Task<int> CountCoffeeMixesAsync()
+        {
+            return await _coffeeMixRepository.CountAsync();
         }
     }
 }

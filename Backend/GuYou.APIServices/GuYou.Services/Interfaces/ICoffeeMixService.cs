@@ -15,11 +15,17 @@ namespace GuYou.Services.Interfaces
     {
         Task<IEnumerable<CoffeeMixDTO>> GetAllCoffeeMixesAsync();
         Task<CoffeeMixDTO> GetCoffeeMixByIdAsync(int id);
-        Task<CoffeeMixDTO> CreateCoffeeMixAsync(CreateCoffeeMixRequest coffeeMixDto, IFormFile image);
+        Task<CoffeeMixDTO> CreateCoffeeMixAsync(CreateCoffeeMixRequest request, IFormFile imageFile);
+        Task<CoffeeMixDTO> CreateCoffeeMixForCustomerAsync(CreateCoffeeMixForCustomerRequest request);
+        Task<CoffeeMixDTO> GetCoffeeMixByIdWithGramAsync(int id, int gram);
         Task<bool> UpdateCoffeeMixAsync(CoffeeMixDTO coffeeMixDto);
         Task<bool> DeleteCoffeeMixAsync(int id);
         Task<PagedResult<CoffeeMixDTO>> GetPagedCoffeeMixesAsync(PageRequest pageRequest);
         Task<PagedResult<CoffeeMixDTO>> GetPagedCoffeeMixesbyCategoryAsync(PageRequest pageRequest, string categoryName);
         Task<IEnumerable<CoffeeMixDTO>> GetRecommendedCoffeeMixesAsync();
+        Task<bool> ActivateCoffeeMixAsync(int id);
+        Task<bool> DeactivateCoffeeMixAsync(int id);
+        Task<int> CountCoffeeMixesAsync();
     }
+
 }

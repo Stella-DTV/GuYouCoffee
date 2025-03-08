@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 
 namespace GuYou.Services.Interfaces
 {
@@ -24,7 +25,7 @@ namespace GuYou.Services.Interfaces
         Task<User> GetUserByIdAsync(string userId);
         Task<string> GetUserEmailByIdAsync(string userId);
         Task<IEnumerable<User>> GetUsersByFullNameAsync(string fullName);
-        Task<IdentityResult> UpdateUserAsync(UpdateUserDTO user);
+        Task<IdentityResult> UpdateUserAsync(UpdateUserDTO user, IFormFile imageFile);
         Task<IdentityResult> ChangeUserPasswordAsync(ChangePasswordDTO request);
         Task<bool> DeactiveUserAsync(string userId);
         Task<bool> ActiveUserAsync(string userId);

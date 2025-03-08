@@ -102,5 +102,16 @@ namespace GuYou.Services.Implements
                 PageNumber = pagedOrders.PageNumber
             };
         }
+        // New methods
+        public async Task<List<OrderDto>> GetNearbyDayOrdersAsync()
+        {
+            var orders = await _orderRepository.GetNearbyDayOrdersAsync();
+            return _mapper.Map<List<OrderDto>>(orders);
+        }
+
+        public async Task<int> GetTotalSoldOrdersAsync()
+        {
+            return await _orderRepository.GetTotalSoldOrdersAsync();
+        }
     }
 }

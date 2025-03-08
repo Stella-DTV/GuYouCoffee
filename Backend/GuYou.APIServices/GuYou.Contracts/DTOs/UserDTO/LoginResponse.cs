@@ -13,6 +13,7 @@ namespace GuYou.Contracts.DTOs.UserDTO
         public string UserId { get; set; }
         public string Username { get; set; }
         public string Email { get; set; }
+        public string ImagePath { get; set; }
         public string RoleName { get; set; }
     }
 }

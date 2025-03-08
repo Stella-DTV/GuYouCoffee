@@ -143,6 +143,32 @@ namespace GuYou.Repositories.Repositories.Implements
             return await _context.Set<T>().CountAsync();
         }
 
+        public async Task<bool> ActivateAsync(T entity)
+        {
+            _context.Entry(entity).Property("isActive").CurrentValue = true;
+            var tracker = _context.Attach(entity);
+            tracker.State = EntityState.Modified;
+            return await _context.SaveChangesAsync() > 0 ? true : false;
+        }
+
+        public async Task<bool> DeactivateAsync(T entity)
+        {
+            _context.Entry(entity).Property("isActive").CurrentValue = false;
+            var tracker = _context.Attach(entity);
+            tracker.State = EntityState.Modified;
+            return await _context.SaveChangesAsync() > 0 ? true : false;
+        }
+
+
+        public async Task<List<T>> GetAllActiveAndNonDeletedAsync()
+        {
+            return await _context.Set<T>()
+                .Where(entity => EF.Property<bool>(entity, "isDelete") == false &&
+                                 EF.Property<bool>(entity, "isActive") == true)
+                .ToListAsync();
+        }
+
+
         #region Separating assigned entity and save operations
         public void PrepareCreate(T entity)
         {

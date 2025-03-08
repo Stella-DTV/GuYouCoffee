@@ -29,5 +29,24 @@ namespace GuYou.Repositories.Repositories.Implements
 
             return await query.CreatePagingAsync(pageRequest.PageNumber, pageRequest.PageSize);
         }
+
+        public async Task<List<Sticker>> GetStickersByCategoryAsync(string? categoryName, int? categoryId = null)
+        {
+            var query = _context.Sticker.Include(s => s.Category).AsQueryable();
+
+            if (!string.IsNullOrEmpty(categoryName))
+            {
+                query = query.Where(s => s.Category.Name == categoryName);
+            }
+
+            if (categoryId.HasValue)
+            {
+                query = query.Where(s => s.Category.CategoryId == categoryId.Value);
+            }
+
+            return await query.ToListAsync();
+        }
+
+
     }
 }

@@ -17,6 +17,8 @@ namespace GuYou.Services.Interfaces
         Task<bool> UpdateOrderAsync(OrderDto orderDto);
         Task<bool> DeleteOrderAsync(int id);
         Task<PagedResult<OrderDto>> GetPagedOrdersAsync(PageRequest pageRequest);
+        Task<List<OrderDto>> GetNearbyDayOrdersAsync(); // New method
+        Task<int> GetTotalSoldOrdersAsync(); // New method
     }
 
 }

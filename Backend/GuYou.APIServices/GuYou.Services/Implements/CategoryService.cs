@@ -63,7 +63,6 @@ namespace GuYou.Services.Implements
             }
         }
 
-
         public async Task<bool> UpdateCategoryAsync(UpdateCategoryRequest updatedCategoryDto)
         {
             try
@@ -111,8 +110,48 @@ namespace GuYou.Services.Implements
 
         public async Task<List<CategoryDto>> GetCategoriesByTypenameAsync(string typename)
         {
-             var categories = await _categoryRepository.GetCategoriesByTypeAsync(typename);
+            var categories = await _categoryRepository.GetCategoriesByTypeAsync(typename);
             return _mapper.Map<List<CategoryDto>>(categories);
+        }
+
+        // New methods
+        public async Task<bool> ActiveCategoriesAsync(int id)
+        {
+            var category = await _categoryRepository.GetByIdAsync(id);
+            if (category == null)
+            {
+                throw new Exception("Category not found.");
+            }
+            category.IsDelete = false;
+            category.DeletedBy = null;
+            category.DeletedTime = null;
+            category.LastUpdatedBy = _userContextService.GetCurrentUserId();
+            category.LastUpdatedTime = _timeService.SystemTimeNow;
+            var result = await _categoryRepository.UpdateAsync(category);
+            return result;
+        }
+
+
+        public async Task<bool> DeactiveCategoriesAsync(int id)
+        {
+            var category = await _categoryRepository.GetByIdAsync(id);
+            if (category == null)
+            {
+                throw new Exception("Category not found.");
+            }
+            category.IsActive = false;
+            category.IsDelete = true;
+            category.DeletedBy = _userContextService.GetCurrentUserId();
+            category.DeletedTime = _timeService.SystemTimeNow;
+            category.LastUpdatedBy = _userContextService.GetCurrentUserId();
+            category.LastUpdatedTime = _timeService.SystemTimeNow;
+            var result = await _categoryRepository.UpdateAsync(category);
+            return result;
+        }
+
+        public async Task<int> CountCategoriesAsync()
+        {
+            return await _categoryRepository.CountAsync();
         }
     }
 }

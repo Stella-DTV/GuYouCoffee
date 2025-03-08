@@ -14,6 +14,11 @@ namespace GuYou.Services.Interfaces
         Task<bool> DeleteCategoryAsync(int id);
         Task<PagedResult<CategoryDto>> GetPagedCategoriesAsync(PageRequest pageRequest);
         Task<List<CategoryDto>> GetCategoriesByTypenameAsync(string typename);
+        // New methods
+        Task<bool> ActiveCategoriesAsync(int id);
+        Task<bool> DeactiveCategoriesAsync(int id);
+        Task<int> CountCategoriesAsync();
+
     }
 
 }

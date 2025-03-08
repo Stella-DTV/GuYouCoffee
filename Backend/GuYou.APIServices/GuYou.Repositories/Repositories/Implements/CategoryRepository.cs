@@ -28,7 +28,8 @@ namespace GuYou.Repositories.Repositories.Implements
             var query = _context.Category
                 .Include(c => c.Stickers)
                 .Include(c => c.CoffeeMixes)
-                .Include(c => c.Packagings);
+                .Include(c => c.Packagings)
+                .Where(c => c.IsDelete != true && c.IsActive != false);
 
             return await query.CreatePagingAsync(pageRequest.PageNumber, pageRequest.PageSize);
         }
@@ -40,7 +41,7 @@ namespace GuYou.Repositories.Repositories.Implements
                     .Include(c => c.Stickers)
                     .Include(c => c.CoffeeMixes)
                     .Include(c => c.Packagings)
-                    .Where(c => c.CategoryType == categoryType)
+                    .Where(c => c.CategoryType == categoryType && c.IsDelete != true && c.IsActive != false)
                     .ToListAsync();
             }
             else

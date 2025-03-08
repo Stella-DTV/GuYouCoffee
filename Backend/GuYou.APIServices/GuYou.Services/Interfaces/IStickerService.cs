@@ -14,5 +14,9 @@ namespace GuYou.Services.Interfaces
         Task<bool> UpdateStickerAsync(StickerDTO stickerDto);
         Task<bool> DeleteStickerAsync(int id);
         Task<PagedResult<StickerDTO>> GetPagedStickersAsync(PageRequest pageRequest);
+        Task<bool> DeactivateStickerAsync(int id);
+        Task<bool> ActivateStickerAsync(int id);
+        Task<int> CountStickersAsync();
+        Task<IEnumerable<StickerDTO>> GetStickersByCategoryAsync(string? categoryName, int? categoryId);
     }
 }

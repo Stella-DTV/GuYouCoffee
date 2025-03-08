@@ -102,5 +102,18 @@ namespace GuYou.APIServices.Controllers
                 return StatusCode(500, ex.Message);
             }
         }
+        [HttpGet("GetAll")]
+        public async Task<ActionResult<IEnumerable<CoffeeBeanDto>>> GetAllCoffeeBeans()
+        {
+            try
+            {
+                var coffeeBeans = await _coffeeBeanService.GetAllCoffeeBeansAsync();
+                return Ok(coffeeBeans);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
+        }
     }
 }

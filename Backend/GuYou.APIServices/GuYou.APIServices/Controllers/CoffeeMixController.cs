@@ -62,7 +62,19 @@ namespace GuYou.APIServices.Controllers
                 return StatusCode(500, ex.Message);
             }
         }
-
+        [HttpGet("GetAll")]
+        public async Task<ActionResult<IEnumerable<CoffeeMixDTO>>> GetCoffeeMixes()
+        {
+            try
+            {
+                var recommendedCoffeeMixes = await _coffeeMixService.GetAllCoffeeMixesAsync();
+                return Ok(recommendedCoffeeMixes);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
+        }
 
 
         [HttpGet("{id}")]
@@ -83,12 +95,44 @@ namespace GuYou.APIServices.Controllers
             }
         }
 
+        [HttpGet("{id}&{gram}")]
+        public async Task<ActionResult<CoffeeMixDTO>> GetCoffeeMixByIdWithGram(int id, int gram)
+        {
+            try
+            {
+                var coffeeMix = await _coffeeMixService.GetCoffeeMixByIdWithGramAsync(id, gram);
+                return Ok(coffeeMix);
+            }
+            catch (NullReferenceException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
+        }
+
         [HttpPost]
         public async Task<ActionResult<CoffeeMixDTO>> CreateCoffeeMix([FromForm] CreateCoffeeMixRequest newCoffeeMix, IFormFile image)
         {
             try
             {
                 var createdCoffeeMix = await _coffeeMixService.CreateCoffeeMixAsync(newCoffeeMix, image);
+                return CreatedAtAction(nameof(GetCoffeeMixById), new { id = createdCoffeeMix.CoffeeMixId }, createdCoffeeMix);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
+        }
+
+        [HttpPost("for-customer")]
+        public async Task<ActionResult<CoffeeMixDTO>> CreateCoffeeMixForCustomer([FromForm] CreateCoffeeMixForCustomerRequest newCoffeeMix)
+        {
+            try
+            {
+                var createdCoffeeMix = await _coffeeMixService.CreateCoffeeMixForCustomerAsync(newCoffeeMix);
                 return CreatedAtAction(nameof(GetCoffeeMixById), new { id = createdCoffeeMix.CoffeeMixId }, createdCoffeeMix);
             }
             catch (Exception ex)

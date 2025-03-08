@@ -32,6 +32,7 @@ namespace GuYou.Repositories.Configure
                     .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.Category.Name));
             CreateMap<CoffeeMix, CoffeeMixDTO>().ReverseMap();
             CreateMap<CoffeeMix, CreateCoffeeMixRequest>().ReverseMap();
+            CreateMap<CoffeeMix, CreateCoffeeMixForCustomerRequest>().ReverseMap();
 
             // CoffeeMixDetail
             CreateMap<CoffeeMixDetail, CoffeeMixDetailDTO>().ReverseMap();
@@ -49,7 +50,10 @@ namespace GuYou.Repositories.Configure
             CreateMap<OrderDetail, OrderDetailDto>().ReverseMap();
 
             // Packaging
-            CreateMap<Packaging, PackagingDto>().ReverseMap();
+            CreateMap<Packaging, PackagingDto>()
+            .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.Category.Name))
+            .ReverseMap();
+
             CreateMap<Packaging, CreatePackagingRequest>().ReverseMap();
 
             // Payment

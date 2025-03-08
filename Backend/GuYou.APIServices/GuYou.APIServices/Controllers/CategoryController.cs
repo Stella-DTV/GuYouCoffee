@@ -3,6 +3,9 @@ using GuYou.Contracts.DTOs.Paging;
 using GuYou.Contracts.Request;
 using GuYou.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace GuYou.APIServices.Controllers
 {
@@ -50,12 +53,29 @@ namespace GuYou.APIServices.Controllers
             }
         }
 
-        [HttpGet("/get-by-type-name/{categoryTypeName}")]
-        public async Task<ActionResult<CategoryDto>> GetCategoryByCategoryTypeName(string categoryTypeName)
+        [HttpGet("get-by-type-name/{categoryTypeName}")]
+        public async Task<ActionResult<List<CategoryDto>>> GetCategoryByCategoryTypeName(string categoryTypeName)
         {
             try
             {
                 var category = await _categoryService.GetCategoriesByTypenameAsync(categoryTypeName);
+                return Ok(category);
+            }
+            catch (NullReferenceException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
+        }
+        [HttpGet("GetAll")]
+        public async Task<ActionResult<List<CategoryDto>>> GetCategories()
+        {
+            try
+            {
+                var category = await _categoryService.GetAllCategoriesAsync();
                 return Ok(category);
             }
             catch (NullReferenceException ex)
@@ -111,6 +131,64 @@ namespace GuYou.APIServices.Controllers
             catch (NullReferenceException ex)
             {
                 return NotFound(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
+        }
+
+        // New endpoints for activating, deactivating, and counting categories
+
+        [HttpPut("{id}/activate")]
+        public async Task<IActionResult> ActivateCategory(int id)
+        {
+            try
+            {
+                var result = await _categoryService.ActiveCategoriesAsync(id);
+                if (result)
+                {
+                    return Ok(new { message = "Category activated successfully." });
+                }
+                else
+                {
+                    return BadRequest("Failed to activate the category.");
+                }
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
+        }
+
+        [HttpPut("{id}/deactivate")]
+        public async Task<IActionResult> DeactivateCategory(int id)
+        {
+            try
+            {
+                var result = await _categoryService.DeactiveCategoriesAsync(id);
+                if (result)
+                {
+                    return Ok(new { message = "Category deactivated successfully." });
+                }
+                else
+                {
+                    return BadRequest("Failed to deactivate the category.");
+                }
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
+        }
+
+        [HttpGet("count")]
+        public async Task<ActionResult<int>> CountCategories()
+        {
+            try
+            {
+                var count = await _categoryService.CountCategoriesAsync();
+                return Ok(count);
             }
             catch (Exception ex)
             {

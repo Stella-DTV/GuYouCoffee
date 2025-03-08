@@ -19,6 +19,8 @@ namespace GuYou.APIServices.Controllers
             _orderService = orderService;
         }
 
+
+
         [HttpGet]
         public async Task<ActionResult<PagedResult<OrderDto>>> GetPagedOrders([FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 10)
         {
@@ -40,6 +42,24 @@ namespace GuYou.APIServices.Controllers
             try
             {
                 var order = await _orderService.GetOrderByIdAsync(id);
+                return Ok(order);
+            }
+            catch (NullReferenceException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
+        }
+
+        [HttpGet("GetAll")]
+        public async Task<ActionResult<IEnumerable<OrderDto>>> GetOrders()
+        {
+            try
+            {
+                var order = await _orderService.GetAllOrdersAsync();
                 return Ok(order);
             }
             catch (NullReferenceException ex)
@@ -101,5 +121,34 @@ namespace GuYou.APIServices.Controllers
                 return StatusCode(500, ex.Message);
             }
         }
+
+
+        [HttpGet("nearby")]
+        public async Task<ActionResult<List<OrderDto>>> GetNearbyDayOrders()
+        {
+            try
+            {
+                var orders = await _orderService.GetNearbyDayOrdersAsync();
+                return Ok(orders);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
+        }
+
+        [HttpGet("total-sold")]
+        public async Task<ActionResult<int>> GetTotalSoldOrders()
+        {
+            try
+            {
+                var totalSold = await _orderService.GetTotalSoldOrdersAsync();
+                return Ok(totalSold);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
+        }
+        }
     }
-}

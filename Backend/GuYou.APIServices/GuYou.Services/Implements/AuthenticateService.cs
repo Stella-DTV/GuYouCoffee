@@ -29,9 +29,11 @@ namespace GuYou.Services.Implements
         private readonly IMapper _mapper;
         private readonly RoleManager<IdentityRole> _roleManager;
         private readonly IEmailService _emailService;
+        private readonly IAzureBlobService _azureBlobService;
 
-        public AuthenticateService(RoleManager<IdentityRole> roleManager, IMapper mapper, IUserRepository authenticateRepo, IConfiguration configuration, UserManager<User> userManager, ITimeService timeService, IUserContextService userContextService, IEmailService emailService)
+        public AuthenticateService(IAzureBlobService azureBlobService, RoleManager<IdentityRole> roleManager, IMapper mapper, IUserRepository authenticateRepo, IConfiguration configuration, UserManager<User> userManager, ITimeService timeService, IUserContextService userContextService, IEmailService emailService)
         {
+            _azureBlobService = azureBlobService;
             _authenticateRepo = authenticateRepo;
             _configuration = configuration;
             _userManager = userManager;
@@ -59,18 +61,26 @@ namespace GuYou.Services.Implements
             return await _authenticateRepo.GetUserByRefreshTokenAsync(refreshToken);
         }
 
-        public async Task<IdentityResult> UpdateUserAsync(UpdateUserDTO user)
+        public async Task<IdentityResult> UpdateUserAsync(UpdateUserDTO user, IFormFile imageFile)
         {
             var existingUser = await _userManager.FindByIdAsync(user.Id);
             if (existingUser == null)
             {
                 throw new ArgumentException("Không tìm thấy người dùng");
             }
+
+            // Upload the image to Azure Blob Storage if the file is provided
+            if (imageFile != null)
+            {
+                existingUser.ImagePath = await _azureBlobService.UploadImageAsync(imageFile);
+            }
+
             existingUser = _mapper.Map(user, existingUser);
             existingUser.LastUpdatedBy = _userContextService.GetCurrentUserId();
             existingUser.LastUpdatedTime = _timeService.SystemTimeNow;
             return await _userManager.UpdateAsync(existingUser);
         }
+
 
         public async Task<string?> GetUserNameByIdAsync(object id)
         {
@@ -153,6 +163,7 @@ namespace GuYou.Services.Implements
                     VerificationToken = accessToken,
                     ResetToken = refreshToken,
                     UserId = user.Id,
+                    ImagePath = user.ImagePath,
                     Username = user.UserName,
                     Email = user.Email,
                     RoleName = userRole
@@ -290,6 +301,7 @@ namespace GuYou.Services.Implements
                     ResetToken = refreshToken,
                     UserId = user.Id,
                     Username = user.UserName,
+                    ImagePath = user.ImagePath,
                     Email = user.Email,
                     RoleName = userRole
                 };
@@ -302,31 +314,47 @@ namespace GuYou.Services.Implements
 
         public async Task<bool> DeactiveUserAsync(string id)
         {
+            var currentUserId = _userContextService.GetCurrentUserId();
+            if (currentUserId == id)
+            {
+                throw new Exception("You cannot deactivate your own account.");
+            }
+
             var existingUser = await _userManager.FindByIdAsync(id);
             if (existingUser != null)
             {
                 existingUser.IsActive = false;
                 existingUser.IsDelete = true;
                 existingUser.DeletedTime = _timeService.SystemTimeNow;
-                existingUser.LastUpdatedBy = _userContextService.GetCurrentUserId();
+                existingUser.LastUpdatedBy = currentUserId;
                 existingUser.LastUpdatedTime = _timeService.SystemTimeNow;
                 await _authenticateRepo.UpdateUserAsync(existingUser);
                 return true;
             }
             return false;
         }
+
         public async Task<bool> ActiveUserAsync(string id)
         {
+            var currentUserId = _userContextService.GetCurrentUserId();
+            if (currentUserId == id)
+            {
+                throw new Exception("You cannot activate your own account.");
+            }
+
             var existingUser = await _userManager.FindByIdAsync(id);
             if (existingUser != null)
             {
                 existingUser.IsActive = true;
                 existingUser.IsDelete = false;
+                existingUser.LastUpdatedBy = currentUserId;
+                existingUser.LastUpdatedTime = _timeService.SystemTimeNow;
                 await _authenticateRepo.UpdateUserAsync(existingUser);
                 return true;
             }
             return false;
         }
+
 
         public async Task<IEnumerable<UserResponse>> GetUsers()
         {

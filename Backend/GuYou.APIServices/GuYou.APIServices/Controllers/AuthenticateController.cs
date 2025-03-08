@@ -1,5 +1,6 @@
 ﻿using GuYou.Contracts.DTOs.UserDTO;
 using GuYou.Repositories.Configure;
+using GuYou.Repositories.Models;
 using GuYou.Services.Interfaces;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
@@ -84,7 +85,33 @@ namespace GuYou.APIServices.Controllers
             return Ok(response);
         }
 
+        [HttpPut("update")]
+        public async Task<IActionResult> UpdateUser([FromForm] UpdateUserDTO user, IFormFile imageFile)
+        {
+            try
+            {
+                var result = await _authenticateService.UpdateUserAsync(user, imageFile);
+                if (result.Succeeded)
+                {
+                    return Ok(new { message = "User updated successfully." });
+                }
+                else
+                {
+                    return BadRequest(result.Errors);
+                }
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = ex.Message });
+            }
+        }
+        [HttpGet("get-user-by-id")]
+        public async Task<ActionResult<User>> GetUserById(string id)
+        {
+            var response = await _authenticateService.GetUserByIdAsync(id);
+            return Ok(response);
+        }
 
 
     }
-}
+    }

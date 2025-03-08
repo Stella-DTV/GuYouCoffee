@@ -1,6 +1,7 @@
 ﻿using GuYou.Contracts.DTOs;
 using GuYou.Contracts.DTOs.Paging;
 using GuYou.Contracts.Request;
+using GuYou.Services.Implements;
 using GuYou.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using System;
@@ -18,6 +19,20 @@ namespace GuYou.APIServices.Controllers
         public PackagingController(IPackagingService packagingService)
         {
             _packagingService = packagingService;
+        }
+
+        [HttpGet("GetAll")]
+        public async Task<ActionResult<IEnumerable<PackagingDto>>> GetAllPackagings()
+        {
+            try
+            {
+                var packagings = await _packagingService.GetAllPackagingsAsync();
+                return Ok(packagings);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
         }
 
         [HttpGet]
@@ -54,11 +69,11 @@ namespace GuYou.APIServices.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<PackagingDto>> CreatePackaging([FromBody] CreatePackagingRequest newPackaging)
+        public async Task<ActionResult<PackagingDto>> CreatePackaging([FromForm] CreatePackagingRequest newPackaging, IFormFile image)
         {
             try
             {
-                var createdPackaging = await _packagingService.CreatePackagingAsync(newPackaging);
+                var createdPackaging = await _packagingService.CreatePackagingAsync(newPackaging, image);
                 return CreatedAtAction(nameof(GetPackagingById), new { id = createdPackaging.PackagingId }, createdPackaging);
             }
             catch (Exception ex)
