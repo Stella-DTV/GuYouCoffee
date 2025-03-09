@@ -1,4 +1,9 @@
 import {
+  createCoffeeBean,
+  fetchAllCoffeeBean,
+  updateCoffeeBean,
+} from "@/services/coffeeBeanService";
+import {
   Button,
   ConfigProvider,
   Form,
@@ -8,55 +13,57 @@ import {
   Switch,
   Table,
 } from "antd";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { FaPlus } from "react-icons/fa";
 import { IoSearch } from "react-icons/io5";
 
 function CoffeeBeanManagement() {
-  const [data, setData] = useState([
-    {
-      isActive: true,
-      coffeeBeanId: 1,
-      name: "Arabica",
-      description: "Thơm quyến rũ, chua thanh tao.",
-      price: 450000,
-    },
-    {
-      isActive: true,
-      coffeeBeanId: 2,
-      name: "Robusta",
-      description: "Đậm đà, hậu vị mạnh, caffeine cao.",
-      price: 250000,
-    },
-    {
-      isActive: true,
-      coffeeBeanId: 3,
-      name: "Culi Robusta",
-      description: "Đắng đậm, bùng nổ năng lượng.",
-      price: 300000,
-    },
-    {
-      isActive: true,
-      coffeeBeanId: 4,
-      name: "Culi Arabica",
-      description: "Đắng nhẹ, thơm nồng nàn.",
-      price: 500000,
-    },
-    {
-      isActive: false,
-      coffeeBeanId: 5,
-      name: "Moka",
-      description: "Thơm ngọt, chua thanh sang trọng.",
-      price: 600000,
-    },
-    {
-      isActive: false,
-      coffeeBeanId: 6,
-      name: "Cherry",
-      description: "Chua nhẹ, hậu vị ngọt dịu.",
-      price: 350000,
-    },
-  ]);
+  // const [data, setData] = useState([
+  //   {
+  //     isActive: true,
+  //     coffeeBeanId: 1,
+  //     name: "Arabica",
+  //     description: "Thơm quyến rũ, chua thanh tao.",
+  //     price: 450000,
+  //   },
+  //   {
+  //     isActive: true,
+  //     coffeeBeanId: 2,
+  //     name: "Robusta",
+  //     description: "Đậm đà, hậu vị mạnh, caffeine cao.",
+  //     price: 250000,
+  //   },
+  //   {
+  //     isActive: true,
+  //     coffeeBeanId: 3,
+  //     name: "Culi Robusta",
+  //     description: "Đắng đậm, bùng nổ năng lượng.",
+  //     price: 300000,
+  //   },
+  //   {
+  //     isActive: true,
+  //     coffeeBeanId: 4,
+  //     name: "Culi Arabica",
+  //     description: "Đắng nhẹ, thơm nồng nàn.",
+  //     price: 500000,
+  //   },
+  //   {
+  //     isActive: false,
+  //     coffeeBeanId: 5,
+  //     name: "Moka",
+  //     description: "Thơm ngọt, chua thanh sang trọng.",
+  //     price: 600000,
+  //   },
+  //   {
+  //     isActive: false,
+  //     coffeeBeanId: 6,
+  //     name: "Cherry",
+  //     description: "Chua nhẹ, hậu vị ngọt dịu.",
+  //     price: 350000,
+  //   },
+  // ]);
+
+  const [data, setData] = useState([]);
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
@@ -113,6 +120,7 @@ function CoffeeBeanManagement() {
     setIsModalOpen(true);
     form.setFieldsValue(
       CoffeeBean || { name: "", description: "", price: 0, isActive: true }
+      // ...record,
     );
   };
 
@@ -125,27 +133,37 @@ function CoffeeBeanManagement() {
 
   // Submit Form
   const handleSubmit = (values) => {
-    if (editingCoffeeBean) {
-      // Cập nhật CoffeeBean
-      const newData = data.map((item) =>
-        item.coffeeBeanId === editingCoffeeBean.coffeeBeanId
-          ? { ...item, ...values }
-          : item
-      );
-      setData(newData);
-    } else {
-      // Thêm CoffeeBean mới
-
-      const newCoffeeBean = {
-        coffeeBeanId: data.length + 1,
-        // no: data.length + 1,
-        isActive: true,
-        ...values,
-      };
-      setData([...data, newCoffeeBean]);
-    }
-    handleCancel();
+    form.validateFields().then(async (values) => {
+      try {
+        // console.log("Submitting values:", values);
+        if (editingCoffeeBean) {
+          // Cập nhật CoffeeBean
+          const res = await updateCoffeeBean({
+            ...editingCoffeeBean,
+            ...values,
+          });
+          // console.log("Update response:", res);
+          setData((prevData) =>
+            prevData.map((coffee) =>
+              coffee.coffeeBeanId === editingCoffeeBean.coffeeBeanId
+                ? { ...editingCoffeeBean, ...values }
+                : coffee
+            )
+          );
+        } else {
+          // Thêm CoffeeBean mới
+          const newCoffeeBean = await createCoffeeBean(values);
+          // console.log("Create response:", newCoffeeBean);
+          setData((prevData) => [...prevData, newCoffeeBean]);
+        }
+      } catch (error) {
+        console.error("Fail to save Coffee Bean", error);
+      }
+      handleCancel();
+    });
   };
+
+  // console.log(createCoffeeBean, updateCoffeeBean);
 
   const columns = [
     {
@@ -218,6 +236,21 @@ function CoffeeBeanManagement() {
       ),
     },
   ];
+
+  const getData = async () => {
+    try {
+      const res = await fetchAllCoffeeBean();
+      setData(res.items.$values);
+    } catch (error) {
+      console.error("Error fetching data", error);
+    }
+  };
+
+  useEffect(() => {
+    getData();
+  }, [data]);
+  // console.log("Coffee Bean", data);
+
   return (
     <div className="category-container">
       <div className="wrapper">
@@ -308,6 +341,7 @@ function CoffeeBeanManagement() {
         title={editingCoffeeBean ? "Edit CoffeeBean" : "Add New CoffeeBean"}
         open={isModalOpen}
         onCancel={handleCancel}
+        // onOk={handleSubmit}
         footer={null}
       >
         <Form form={form} layout="vertical" onFinish={handleSubmit}>
@@ -387,7 +421,12 @@ function CoffeeBeanManagement() {
           </Form.Item>
 
           <Form.Item>
-            <Button type="primary" htmlType="submit" className="bg-[#A27B5A]">
+            <Button
+              type="primary"
+              htmlType="submit"
+              className="bg-[#A27B5A]"
+              // onClick={handleSubmit}
+            >
               {editingCoffeeBean ? "Update" : "Create"}
             </Button>
           </Form.Item>

@@ -5,8 +5,10 @@ import { RiDiscountPercentFill } from "react-icons/ri";
 import { FaFacebookSquare, FaInstagramSquare, FaPhone } from "react-icons/fa";
 import { IoMail } from "react-icons/io5";
 import { BiSolidDiscount } from "react-icons/bi";
+import { useNavigate } from "react-router-dom";
 
 function CartPage() {
+  const navigate = useNavigate();
   return (
     <div className="mt-[82px] cart-container">
       <img src="/imgs/coffee2.jpeg" alt="img banner" className="banner" />
@@ -76,7 +78,9 @@ function CartPage() {
             <h2>00,00đ</h2>
           </div>
         </div>
-        <div className="payment-btn">THANH TOÁN NGAY</div>
+        <div className="payment-btn" onClick={() => navigate("/order")}>
+          THANH TOÁN NGAY
+        </div>
       </div>
     </div>
   );
