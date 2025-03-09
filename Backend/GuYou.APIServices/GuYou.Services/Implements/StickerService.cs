@@ -110,38 +110,38 @@ namespace GuYou.Services.Implements
         }
 
         // New methods for Sticker objects
-        public async Task<bool> ActivateStickerAsync(int id)
+        public async Task<bool> ToggleStickerAsync(int id)
         {
             var sticker = await _stickerRepository.GetByIdAsync(id);
             if (sticker == null)
             {
                 throw new Exception("Sticker not found.");
             }
-            sticker.IsDelete = false;
-            sticker.DeletedBy = null;
-            sticker.DeletedTime = null;
+
+            if (sticker.IsDelete)
+            {
+                // Activate the sticker
+                sticker.IsDelete = false;
+                sticker.DeletedBy = null;
+                sticker.DeletedTime = null;
+                sticker.IsActive = true;
+            }
+            else
+            {
+                // Deactivate the sticker
+                sticker.IsDelete = true;
+                sticker.DeletedBy = _userContextService.GetCurrentUserId();
+                sticker.DeletedTime = _timeService.SystemTimeNow;
+                sticker.IsActive = false;
+            }
+
             sticker.LastUpdatedBy = _userContextService.GetCurrentUserId();
             sticker.LastUpdatedTime = _timeService.SystemTimeNow;
+
             var result = await _stickerRepository.UpdateAsync(sticker);
             return result;
         }
 
-        public async Task<bool> DeactivateStickerAsync(int id)
-        {
-            var sticker = await _stickerRepository.GetByIdAsync(id);
-            if (sticker == null)
-            {
-                throw new Exception("Sticker not found.");
-            }
-            sticker.IsActive = false;
-            sticker.IsDelete = true;
-            sticker.DeletedBy = _userContextService.GetCurrentUserId();
-            sticker.DeletedTime = _timeService.SystemTimeNow;
-            sticker.LastUpdatedBy = _userContextService.GetCurrentUserId();
-            sticker.LastUpdatedTime = _timeService.SystemTimeNow;
-            var result = await _stickerRepository.UpdateAsync(sticker);
-            return result;
-        }
 
         public async Task<int> CountStickersAsync()
         {

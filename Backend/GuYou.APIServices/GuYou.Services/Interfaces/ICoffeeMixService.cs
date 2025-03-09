@@ -23,8 +23,7 @@ namespace GuYou.Services.Interfaces
         Task<PagedResult<CoffeeMixDTO>> GetPagedCoffeeMixesAsync(PageRequest pageRequest);
         Task<PagedResult<CoffeeMixDTO>> GetPagedCoffeeMixesbyCategoryAsync(PageRequest pageRequest, string categoryName);
         Task<IEnumerable<CoffeeMixDTO>> GetRecommendedCoffeeMixesAsync();
-        Task<bool> ActivateCoffeeMixAsync(int id);
-        Task<bool> DeactivateCoffeeMixAsync(int id);
+        Task<bool> ToggleCoffeeMixAsync(int id);
         Task<int> CountCoffeeMixesAsync();
     }
 

@@ -10,6 +10,6 @@ namespace GuYou.Contracts.Request
     public class CreateCoffeeMixForCustomerRequest
     {
             public double? WeightInGrams { get; set; }
-            public ICollection<CoffeeMixDetailDTO>? CoffeeMixDetails { get; set; }
+            public ICollection<CreateCoffeeMixDetailRequest>? CoffeeMixDetails { get; set; }
     }
 }

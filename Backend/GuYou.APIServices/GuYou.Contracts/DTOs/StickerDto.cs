@@ -1,8 +1,9 @@
-﻿using System;
+﻿using GuYou.Contracts.Base;
+using System;
 
 namespace GuYou.Contracts.DTOs
 {
-    public class StickerDTO
+    public class StickerDTO : BaseEntity
     {
         public int? StickerId { get; set; }
         public string? ImagePath { get; set; }

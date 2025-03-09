@@ -23,6 +23,6 @@ namespace GuYou.Contracts.Request
             public string? RecommendFor { get; set; }
             public bool? IsRecommend { get; set; }
             public int? CategoryId { get; set; }
-            public ICollection<CoffeeMixDetailDTO>? CoffeeMixDetails { get; set; }
+        public List<CreateCoffeeMixDetailRequest>? CoffeeMixDetails { get; set; }
     }
 }

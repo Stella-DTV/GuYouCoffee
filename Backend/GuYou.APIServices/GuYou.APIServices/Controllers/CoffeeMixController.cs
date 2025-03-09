@@ -176,5 +176,28 @@ namespace GuYou.APIServices.Controllers
                 return StatusCode(500, ex.Message);
             }
         }
+        [HttpPut("{id}/toggle")]
+        public async Task<IActionResult> ToggleCoffeeMix(int id)
+        {
+            try
+            {
+                var result = await _coffeeMixService.ToggleCoffeeMixAsync(id);
+                if (result)
+                {
+                    var coffeeMix = await _coffeeMixService.GetCoffeeMixByIdAsync(id);
+                    var message = coffeeMix.IsDelete ? "Coffee mix deactivated successfully." : "Coffee mix activated successfully.";
+                    return Ok(new { message });
+                }
+                else
+                {
+                    return BadRequest("Failed to toggle the coffee mix.");
+                }
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
+
+        }
     }
 }

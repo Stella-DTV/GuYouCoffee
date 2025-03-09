@@ -106,19 +106,21 @@ namespace GuYou.APIServices.Controllers
 
         // New endpoints for activating, deactivating, counting stickers, and getting stickers by category
 
-        [HttpPut("{id}/activate")]
-        public async Task<IActionResult> ActivateSticker(int id)
+        [HttpPut("{id}/toggle")]
+        public async Task<IActionResult> ToggleSticker(int id)
         {
             try
             {
-                var result = await _stickerService.ActivateStickerAsync(id);
+                var result = await _stickerService.ToggleStickerAsync(id);
                 if (result)
                 {
-                    return Ok(new { message = "Sticker activated successfully." });
+                    var sticker = await _stickerService.GetStickerByIdAsync(id);
+                    var message = sticker.IsDelete ? "Sticker deactivated successfully." : "Sticker activated successfully.";
+                    return Ok(new { message });
                 }
                 else
                 {
-                    return BadRequest("Failed to activate the sticker.");
+                    return BadRequest("Failed to toggle the sticker.");
                 }
             }
             catch (Exception ex)
@@ -127,28 +129,8 @@ namespace GuYou.APIServices.Controllers
             }
         }
 
-        [HttpPut("{id}/deactivate")]
-        public async Task<IActionResult> DeactivateSticker(int id)
-        {
-            try
-            {
-                var result = await _stickerService.DeactivateStickerAsync(id);
-                if (result)
-                {
-                    return Ok(new { message = "Sticker deactivated successfully." });
-                }
-                else
-                {
-                    return BadRequest("Failed to deactivate the sticker.");
-                }
-            }
-            catch (Exception ex)
-            {
-                return StatusCode(500, ex.Message);
-            }
-        }
 
-        [HttpGet("count")]
+            [HttpGet("count")]
         public async Task<ActionResult<int>> CountStickers()
         {
             try

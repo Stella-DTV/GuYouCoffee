@@ -36,6 +36,7 @@ namespace GuYou.Repositories.Configure
 
             // CoffeeMixDetail
             CreateMap<CoffeeMixDetail, CoffeeMixDetailDTO>().ReverseMap();
+            CreateMap<CoffeeMixDetail, CreateCoffeeMixDetailRequest>().ReverseMap();
 
             // Discount
             CreateMap<Discount, DiscountDto>().ReverseMap();

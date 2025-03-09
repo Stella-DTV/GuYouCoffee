@@ -140,19 +140,21 @@ namespace GuYou.APIServices.Controllers
 
         // New endpoints for activating, deactivating, and counting categories
 
-        [HttpPut("{id}/activate")]
-        public async Task<IActionResult> ActivateCategory(int id)
+        [HttpPut("{id}/toggle")]
+        public async Task<IActionResult> ToggleCategory(int id)
         {
             try
             {
-                var result = await _categoryService.ActiveCategoriesAsync(id);
+                var result = await _categoryService.ToggleCategoryAsync(id);
                 if (result)
                 {
-                    return Ok(new { message = "Category activated successfully." });
+                    var category = await _categoryService.GetCategoryByIdAsync(id);
+                    var message = category.IsDelete ? "Category deactivated successfully." : "Category activated successfully.";
+                    return Ok(new { message });
                 }
                 else
                 {
-                    return BadRequest("Failed to activate the category.");
+                    return BadRequest("Failed to toggle the category.");
                 }
             }
             catch (Exception ex)
@@ -161,28 +163,7 @@ namespace GuYou.APIServices.Controllers
             }
         }
 
-        [HttpPut("{id}/deactivate")]
-        public async Task<IActionResult> DeactivateCategory(int id)
-        {
-            try
-            {
-                var result = await _categoryService.DeactiveCategoriesAsync(id);
-                if (result)
-                {
-                    return Ok(new { message = "Category deactivated successfully." });
-                }
-                else
-                {
-                    return BadRequest("Failed to deactivate the category.");
-                }
-            }
-            catch (Exception ex)
-            {
-                return StatusCode(500, ex.Message);
-            }
-        }
-
-        [HttpGet("count")]
+            [HttpGet("count")]
         public async Task<ActionResult<int>> CountCategories()
         {
             try

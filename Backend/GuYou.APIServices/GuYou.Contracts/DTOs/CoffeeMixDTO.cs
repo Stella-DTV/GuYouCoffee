@@ -1,9 +1,10 @@
-﻿using System;
+﻿using GuYou.Contracts.Base;
+using System;
 using System.Collections.Generic;
 
 namespace GuYou.Contracts.DTOs
 {
-    public class CoffeeMixDTO
+    public class CoffeeMixDTO : BaseEntity
     {
         public int CoffeeMixId { get; set; }
         public string? Name { get; set; }
