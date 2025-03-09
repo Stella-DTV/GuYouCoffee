@@ -81,7 +81,13 @@ function Header() {
         <span className="h-item" onClick={() => handleNavigate("/")}>
           Trang chủ
         </span>
-        <span className="h-item">Mix Cà Phê</span>
+        {userData ? (
+          <span className="h-item" onClick={() => handleNavigate("/custom")}>
+            Mix Cà Phê
+          </span>
+        ) : (
+          ""
+        )}
         <span className="h-item" onClick={() => handleNavigate("/products")}>
           Sản phẩm
         </span>

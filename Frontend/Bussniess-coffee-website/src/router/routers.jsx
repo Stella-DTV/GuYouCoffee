@@ -18,6 +18,8 @@ import CategoryManagement from "@/pages/admin/category/CategoryManagement";
 import CoffeeBeanManagement from "@/pages/admin/coffeeBean/CoffeeBeanManagement";
 import CoffeeMixManagement from "@/pages/admin/coffeeMix/CoffeeMixManagement";
 import CartPage from "@/pages/CartPage/CartPage";
+import ConfirmOrderPage from "@/pages/ConfirmOrderPage/ConfirmOrderPage";
+import CustomPage from "@/pages/CustomPage/CustomPage";
 
 export const router = createBrowserRouter([
   {
@@ -162,6 +164,20 @@ export const router = createBrowserRouter([
         path: "cart",
         element: <CartPage />,
       },
+      {
+        path: "custom",
+        element: <CustomPage />,
+      },
     ],
+  },
+  {
+    path: "order",
+    element: (
+      <ProtectedRoute allowedRoles={["customer", "admin"]}>
+        <ScrollToTop />
+        <ConfirmOrderPage />
+        <Footer />
+      </ProtectedRoute>
+    ),
   },
 ]);
