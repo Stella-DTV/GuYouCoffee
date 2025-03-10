@@ -111,12 +111,6 @@ namespace GuYou.Services.Implements
 
         var createdCoffeeMix = await _coffeeMixRepository.CreateAsync(newCoffeeMix);
 
-        // Create CoffeeMixDetails
-        foreach (var detail in newCoffeeMix.CoffeeMixDetails)
-        {
-            detail.CoffeeMixId = createdCoffeeMix.CoffeeMixId;
-            await _coffeeMixDetailRepository.CreateAsync(detail);
-        }
 
         return _mapper.Map<CoffeeMixDTO>(createdCoffeeMix);
     }

@@ -56,7 +56,7 @@ namespace GuYou.Services.Implements
         {
             try
             {
-                var existingCoffeeMixDetail = await _coffeeMixDetailRepository.GetByIdAsync(updatedCoffeeMixDetailDTO.CoffeeMixDetailId);
+                var existingCoffeeMixDetail = await _coffeeMixDetailRepository.GetByIdAsync((int)updatedCoffeeMixDetailDTO.CoffeeMixDetailId);
                 if (existingCoffeeMixDetail == null)
                 {
                     throw new Exception("Coffee mix detail not found");

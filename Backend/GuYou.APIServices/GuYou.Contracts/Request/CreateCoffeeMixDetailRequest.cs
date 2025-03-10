@@ -8,6 +8,7 @@ namespace GuYou.Contracts.Request
 {
     public class CreateCoffeeMixDetailRequest
     {
+        public int CoffeeMixId { get; set; }
         public int CoffeeBeanId { get; set; }
         public int Percentage { get; set; }
     }
