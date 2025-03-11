@@ -165,18 +165,39 @@ namespace GuYou.Services.Implements
         }
 
 
-        public async Task<bool> UpdateCoffeeMixAsync(CoffeeMixDTO updatedCoffeeMixDTO)
+        public async Task<bool> UpdateCoffeeMixAsync(CoffeeMixUpdateRequest request, IFormFile imageFile)
         {
             try
             {
-                var existingCoffeeMix = await _coffeeMixRepository.GetByIdAsync(updatedCoffeeMixDTO.CoffeeMixId);
+                var existingCoffeeMix = await _coffeeMixRepository.GetByIdAsync(request.CoffeeMixId);
                 if (existingCoffeeMix == null)
                 {
                     throw new Exception("Coffee mix not found");
                 }
-                _mapper.Map(updatedCoffeeMixDTO, existingCoffeeMix); // Map updated fields to existing entity
+
+                // Handle image upload to Azure Blob Storage
+                if (imageFile != null)
+                {
+                    existingCoffeeMix.ImagePath = await _azureBlobService.UploadImageAsync(imageFile);
+                }
+
+                // Update only the non-null properties
+                foreach (var property in request.GetType().GetProperties())
+                {
+                    var value = property.GetValue(request);
+                    if (value != null)
+                    {
+                        var existingProperty = existingCoffeeMix.GetType().GetProperty(property.Name);
+                        if (existingProperty != null)
+                        {
+                            existingProperty.SetValue(existingCoffeeMix, value);
+                        }
+                    }
+                }
+
                 existingCoffeeMix.LastUpdatedBy = _userContextService.GetCurrentUserId();
                 existingCoffeeMix.LastUpdatedTime = _timeService.SystemTimeNow;
+
                 return await _coffeeMixRepository.UpdateAsync(existingCoffeeMix);
             }
             catch (Exception ex)

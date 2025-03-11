@@ -213,17 +213,17 @@ namespace GuYou.APIServices.Controllers
                 Console.WriteLine($"Status: {responseData.Status}");
                 Console.WriteLine($"OrderCode: {responseData.OrderCode}");
 
-                if (responseData != null && responseData.Status != "PAID")
+                if (responseData != null && responseData.Status == "PAID")
                 {
                     var order = await _orderService.GetOrderByIdAsync((int) responseData.OrderCode);
-                    if (order != null)
+                    if (order != null && order.Status != "PAID")
                     {
                         order.Status = responseData.Status;
                         await _orderService.UpdateOrderAsync(order);
                     }
                     else
                     {
-                        return NotFound("Order not found.");
+                        return NotFound("Order not found or paid");
                     }
                 }
                 else

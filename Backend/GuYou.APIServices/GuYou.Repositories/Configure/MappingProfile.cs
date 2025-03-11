@@ -32,6 +32,9 @@ public class MappingProfile : Profile
         CreateMap<CoffeeMix, CreateCoffeeMixForCustomerRequest>().ReverseMap();
         CreateMap<CreateCoffeeMixRequest, CoffeeMix>()
             .ForMember(dest => dest.CoffeeMixDetails, opt => opt.MapFrom(src => src.CoffeeMixDetails));
+        CreateMap<CoffeeMixUpdateRequest, CoffeeMix>()
+            .ForMember(dest => dest.CoffeeMixDetails, opt => opt.Ignore())
+            .ForMember(dest => dest.Reviews, opt => opt.Ignore());
 
         // CoffeeMixDetail
         CreateMap<CoffeeMixDetail, CoffeeMixDetailDTO>()

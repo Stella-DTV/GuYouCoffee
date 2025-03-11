@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using GuYou.Contracts.Request;
+using Azure.Core;
 
 namespace GuYou.APIServices.Controllers
 {
@@ -144,12 +145,16 @@ namespace GuYou.APIServices.Controllers
         }
 
         [HttpPut]
-        public async Task<IActionResult> UpdateCoffeeMix([FromBody] CoffeeMixDTO updatedCoffeeMix)
+        public async Task<IActionResult> UpdateCoffeeMix([FromForm] CoffeeMixUpdateRequest updatedCoffeeMix, IFormFile? imageFile)
         {
             try
             {
-                await _coffeeMixService.UpdateCoffeeMixAsync(updatedCoffeeMix);
-                return Ok();
+                var result = await _coffeeMixService.UpdateCoffeeMixAsync(updatedCoffeeMix, imageFile);
+                if (result)
+                {
+                    return Ok(result);
+                }
+                return BadRequest("Update failed.");
             }
             catch (NullReferenceException ex)
             {
