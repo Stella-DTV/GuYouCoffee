@@ -21,7 +21,7 @@ namespace GuYou.Services.Interfaces
         Task<bool> UpdateCoffeeMixAsync(CoffeeMixDTO coffeeMixDto);
         Task<bool> DeleteCoffeeMixAsync(int id);
         Task<PagedResult<CoffeeMixDTO>> GetPagedCoffeeMixesAsync(PageRequest pageRequest);
-        Task<PagedResult<CoffeeMixDTO>> GetPagedCoffeeMixesbyCategoryAsync(PageRequest pageRequest, string categoryName);
+        Task<PagedResult<CoffeeMixDTO>> GetPagedCoffeeMixesWithFilterAsync(PageRequest pageRequest, string categoryName, double? weightInGrams = null, string? origin = null, string? roastType = null, string? recommendBrewingMethod = null, string? taste = null, double? caffeinePercent = null, double? bitterness = null, string? recommendFor = null, bool? isRecommend = null, int? categoryId = null);
         Task<IEnumerable<CoffeeMixDTO>> GetRecommendedCoffeeMixesAsync();
         Task<bool> ToggleCoffeeMixAsync(int id);
         Task<int> CountCoffeeMixesAsync();

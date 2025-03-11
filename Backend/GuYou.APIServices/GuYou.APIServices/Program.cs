@@ -245,10 +245,11 @@ if (app.Environment.IsDevelopment() || app.Environment.IsProduction())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+app.UseHttpsRedirection();
 app.UseCors("AllowAll");
 app.UseHttpsRedirection();
 
-app.UseRouting();
+
 app.Use(async (context, next) =>
 {
     context.Response.Headers.Append("Access-Control-Allow-Origin", "*");
@@ -262,12 +263,11 @@ app.Use(async (context, next) =>
     }
     await next();
 });
-
+app.UseRouting();
 
 app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
-
 
 app.Run();

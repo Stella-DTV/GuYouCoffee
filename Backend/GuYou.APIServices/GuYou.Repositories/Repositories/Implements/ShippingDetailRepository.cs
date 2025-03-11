@@ -24,7 +24,6 @@ namespace GuYou.Repositories.Repositories.Implements
         public async Task<PagedResult<ShippingDetail>> GetPagedShippingDetailsAsync(PageRequest pageRequest)
         {
             var query = _context.ShippingDetail
-                .Where(e => e.IsActive && !e.IsDelete)
                 .Include(sd => sd.Order);
 
             return await query.CreatePagingAsync(pageRequest.PageNumber, pageRequest.PageSize);

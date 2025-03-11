@@ -210,9 +210,9 @@ namespace GuYou.Services.Implements
             };
         }
 
-        public async Task<PagedResult<CoffeeMixDTO>> GetPagedCoffeeMixesbyCategoryAsync(PageRequest pageRequest, string categoryName)
+        public async Task<PagedResult<CoffeeMixDTO>> GetPagedCoffeeMixesWithFilterAsync(PageRequest pageRequest, string categoryName, double? weightInGrams = null, string? origin = null, string? roastType = null, string? recommendBrewingMethod = null, string? taste = null, double? caffeinePercent = null, double? bitterness = null, string? recommendFor = null, bool? isRecommend = null, int? categoryId = null)
         {
-            var pagedCoffeeMixes = await _coffeeMixRepository.GetPagedCoffeeMixesByCategoryAsync(pageRequest, categoryName);
+            var pagedCoffeeMixes = await _coffeeMixRepository.GetPagedCoffeeMixesWithFilterAsync(pageRequest, categoryName, weightInGrams, origin, roastType, recommendBrewingMethod, taste, caffeinePercent, bitterness, recommendFor, isRecommend, categoryId);
             return new PagedResult<CoffeeMixDTO>
             {
                 Items = _mapper.Map<List<CoffeeMixDTO>>(pagedCoffeeMixes.Items),
@@ -221,6 +221,7 @@ namespace GuYou.Services.Implements
                 PageNumber = pagedCoffeeMixes.PageNumber
             };
         }
+
 
         public async Task<IEnumerable<CoffeeMixDTO>> GetRecommendedCoffeeMixesAsync()
         {

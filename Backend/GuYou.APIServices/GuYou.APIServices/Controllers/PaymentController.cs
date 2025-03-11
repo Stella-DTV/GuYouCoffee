@@ -8,6 +8,7 @@ using Net.payOS;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using GuYou.Contracts.Request;
 
 namespace GuYou.APIServices.Controllers
 {
@@ -19,7 +20,7 @@ namespace GuYou.APIServices.Controllers
         private readonly IOrderService _orderService;
         private readonly IVnPayService _vnPayService;
 
-        public PaymentController(IOrderService orderService ,IPaymentService paymentService, IVnPayService vnPayService)
+        public PaymentController(IOrderService orderService, IPaymentService paymentService, IVnPayService vnPayService)
         {
             _orderService = orderService;
             _paymentService = paymentService;
@@ -109,7 +110,7 @@ namespace GuYou.APIServices.Controllers
             }
         }
 
-        [HttpPost("create-payment")]
+        [HttpPost("create-payment-payos")]
         public async Task<IActionResult> CreatePaymentPayOS([FromBody] PaymentDto model)
         {
             try
@@ -121,14 +122,21 @@ namespace GuYou.APIServices.Controllers
                 var order = await _orderService.GetOrderByIdAsync(model.OrderId);
                 var payOS = new PayOS(clientId, apiKey, checksumKey);
 
+                order = await _orderService.GetOrderByIdAsync(model.OrderId);
+
+                if (order == null || order.Status == "PAID")
+                {
+                    return BadRequest("Order not found or is paid.");
+                }
+
                 var domain = "https://localhost:7240/";
 
                 var paymentLinkRequest = new PaymentData(
-                    orderCode: int.Parse(DateTimeOffset.Now.ToString("ffffff")),
+                    orderCode: order.OrderId,
                     amount: (int)model.Amount, // Use the amount from the model
                     description: model.PaymentMethod, // Use the description from the model
-                    items: [new("Payment", 1, (int) model.Amount)], // Use the items from the model
-                    returnUrl: domain,
+                    items: [new("Payment", 1, (int)model.Amount)], // Use the items from the model
+                    returnUrl: "https://localhost:7240/api/callback-payos",
                     cancelUrl: domain
                 );
 
@@ -157,7 +165,7 @@ namespace GuYou.APIServices.Controllers
         }
 
 
-        [HttpPost("create-payment-url")]
+        [HttpPost("create-payment-vnpay")]
         public ActionResult<string> CreatePaymentUrl([FromBody] PaymentDto model)
         {
             try
@@ -181,6 +189,50 @@ namespace GuYou.APIServices.Controllers
             }
             catch (Exception ex)
             {
+                return StatusCode(500, ex.Message);
+            }
+        }
+        [HttpGet("callback-payos")]
+        public async Task<IActionResult> GetCallbackDetails([FromQuery] CallbackRequest request)
+        {
+            try
+            {
+                var responseData = new
+                {
+                    Code = request.Code,
+                    TransactionId = request.TransactionId,
+                    Cancel = request.Cancel,
+                    Status = request.Status,
+                    OrderCode = request.OrderCode
+                };
+
+                // Log the received parameters for debugging
+                Console.WriteLine($"Code: {responseData.Code}");
+                Console.WriteLine($"TransactionId: {responseData.TransactionId}");
+                Console.WriteLine($"Cancel: {responseData.Cancel}");
+                Console.WriteLine($"Status: {responseData.Status}");
+                Console.WriteLine($"OrderCode: {responseData.OrderCode}");
+
+                if (responseData != null && responseData.Status == "PAID")
+                {
+                    var order = await _orderService.GetOrderByIdAsync((int) responseData.OrderCode);
+                    if (order != null)
+                    {
+                        order.Status = responseData.Status;
+                        await _orderService.UpdateOrderAsync(order);
+                    }
+                    else
+                    {
+                        return NotFound("Order not found.");
+                    }
+                }
+
+                return Ok(responseData);
+            }
+            catch (Exception ex)
+            {
+                // Log the error for debugging
+                Console.WriteLine($"Exception: {ex.Message}");
                 return StatusCode(500, ex.Message);
             }
         }

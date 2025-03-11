@@ -44,10 +44,6 @@ namespace GuYou.Services.Implements
             try
             {
                 var newShippingDetail = _mapper.Map<ShippingDetail>(newShippingDetailDto);
-                newShippingDetail.CreatedBy = _userContextService.GetCurrentUserId();
-                newShippingDetail.LastUpdatedBy = newShippingDetail.CreatedBy;
-                newShippingDetail.CreatedTime = _timeService.SystemTimeNow;
-                newShippingDetail.LastUpdatedTime = _timeService.SystemTimeNow;
                 var createdShippingDetail = await _shippingDetailRepository.CreateAsync(newShippingDetail);
                 return _mapper.Map<ShippingDetailDto>(createdShippingDetail);
             }
@@ -67,8 +63,6 @@ namespace GuYou.Services.Implements
                     throw new Exception("Shipping detail not found");
                 }
                 _mapper.Map(updatedShippingDetailDto, existingShippingDetail); // Map updated fields to existing entity
-                existingShippingDetail.LastUpdatedBy = _userContextService.GetCurrentUserId();
-                existingShippingDetail.LastUpdatedTime = _timeService.SystemTimeNow;
                 return await _shippingDetailRepository.UpdateAsync(existingShippingDetail);
             }
             catch (Exception ex)

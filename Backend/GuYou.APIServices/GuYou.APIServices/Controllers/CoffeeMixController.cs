@@ -35,13 +35,27 @@ namespace GuYou.APIServices.Controllers
                 return StatusCode(500, ex.Message);
             }
         }
-        [HttpGet("ByCategory")]
-        public async Task<ActionResult<PagedResult<CoffeeMixDTO>>> GetPagedCoffeeMixesByCategory([FromQuery] string category, [FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 10)
+        [HttpGet("Filter")]
+        public async Task<ActionResult<PagedResult<CoffeeMixDTO>>> GetPagedCoffeeMixesWithFilter(
+            [FromQuery] string category,
+            [FromQuery] int pageNumber = 1,
+            [FromQuery] int pageSize = 10,
+            [FromQuery] double? weightInGrams = null,
+            [FromQuery] string? origin = null,
+            [FromQuery] string? roastType = null,
+            [FromQuery] string? recommendBrewingMethod = null,
+            [FromQuery] string? taste = null,
+            [FromQuery] double? caffeinePercent = null,
+            [FromQuery] double? bitterness = null,
+            [FromQuery] string? recommendFor = null,
+            [FromQuery] bool? isRecommend = null,
+            [FromQuery] int? categoryId = null)
         {
             try
             {
                 var pageRequest = new PageRequest { PageNumber = pageNumber, PageSize = pageSize };
-                var coffeeMixes = await _coffeeMixService.GetPagedCoffeeMixesbyCategoryAsync(pageRequest, category);
+                var coffeeMixes = await _coffeeMixService.GetPagedCoffeeMixesWithFilterAsync(
+                    pageRequest, category, weightInGrams, origin, roastType, recommendBrewingMethod, taste, caffeinePercent, bitterness, recommendFor, isRecommend, categoryId);
                 return Ok(coffeeMixes);
             }
             catch (Exception ex)
@@ -49,19 +63,7 @@ namespace GuYou.APIServices.Controllers
                 return StatusCode(500, ex.Message);
             }
         }
-        [HttpGet("Recommended")]
-        public async Task<ActionResult<IEnumerable<CoffeeMixDTO>>> GetRecommendedCoffeeMixes()
-        {
-            try
-            {
-                var recommendedCoffeeMixes = await _coffeeMixService.GetRecommendedCoffeeMixesAsync();
-                return Ok(recommendedCoffeeMixes);
-            }
-            catch (Exception ex)
-            {
-                return StatusCode(500, ex.Message);
-            }
-        }
+
         [HttpGet("GetAll")]
         public async Task<ActionResult<IEnumerable<CoffeeMixDTO>>> GetCoffeeMixes()
         {
