@@ -216,7 +216,7 @@ function CategoryManagement() {
   const getData = async () => {
     try {
       const res = await fetchAllCategory();
-      setData(res.$values);
+      setData(res);
     } catch (error) {
       console.error("Error fetching category data", error);
     }

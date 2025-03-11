@@ -371,27 +371,6 @@ function CoffeeMixManagement() {
         </p>
       ),
     },
-    // {
-    //   title: <p className="text-center text-base">Status</p>,
-    //   dataIndex: "isActive",
-    //   key: "isActive",
-    //   align: "center",
-    //   width: "15%",
-    //   render: (status, record) => (
-    //     <ConfigProvider
-    //       theme={{
-    //         token: {
-    //           colorPrimary: "#A27B5A",
-    //         },
-    //       }}
-    //     >
-    //       <Switch
-    //         checked={record.isActive}
-    //         onChange={() => confirmStatusChange(record)}
-    //       />
-    //     </ConfigProvider>
-    //   ),
-    // },
     {
       title: <p className="text-center text-base">Action</p>,
       key: "action",

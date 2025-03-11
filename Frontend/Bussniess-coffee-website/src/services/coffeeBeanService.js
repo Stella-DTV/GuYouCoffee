@@ -1,7 +1,7 @@
 import { api } from "@/untils/config";
 import Cookies from "js-cookie";
 
-const user = JSON.parse(Cookies.get("userData"));
+
 
 export const fetchAllCoffeeBean = async() =>{
     try{
@@ -14,6 +14,7 @@ export const fetchAllCoffeeBean = async() =>{
 }
 
 export const createCoffeeBean = async (coffeeBean)=>{
+    const user = JSON.parse(Cookies.get("userData"));
     const res = await api.post('/api/coffeebean', coffeeBean, {
         headers: {
             Authorization: `Bearer ${user.verificationToken}`
@@ -23,6 +24,7 @@ export const createCoffeeBean = async (coffeeBean)=>{
 }
 
 export const updateCoffeeBean = async(coffeeBean)=>{
+    const user = JSON.parse(Cookies.get("userData"));
     const res = await api.put(`/api/coffeebean`, coffeeBean, {
         headers: {
             Authorization: `Bearer ${user.verificationToken}`

@@ -240,7 +240,7 @@ function CoffeeBeanManagement() {
   const getData = async () => {
     try {
       const res = await fetchAllCoffeeBean();
-      setData(res.items.$values);
+      setData(res.items);
     } catch (error) {
       console.error("Error fetching data", error);
     }
