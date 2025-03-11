@@ -16,10 +16,12 @@ namespace GuYou.APIServices.Controllers
     public class PaymentController : ControllerBase
     {
         private readonly IPaymentService _paymentService;
+        private readonly IOrderService _orderService;
         private readonly IVnPayService _vnPayService;
 
-        public PaymentController(IPaymentService paymentService, IVnPayService vnPayService)
+        public PaymentController(IOrderService orderService ,IPaymentService paymentService, IVnPayService vnPayService)
         {
+            _orderService = orderService;
             _paymentService = paymentService;
             _vnPayService = vnPayService;
         }
@@ -116,7 +118,7 @@ namespace GuYou.APIServices.Controllers
                 var clientId = "223e769c-1356-489d-ba58-0b9944d6cd31";
                 var apiKey = "b076a725-ff75-4a1f-8d3f-5e31f4fe81bc";
                 var checksumKey = "efeceb158a864e06f0b44e34920d4c48369cf996284fdc4e2a7e0e040fe794ee";
-
+                var order = await _orderService.GetOrderByIdAsync(model.OrderId);
                 var payOS = new PayOS(clientId, apiKey, checksumKey);
 
                 var domain = "https://localhost:7240/";
@@ -125,7 +127,7 @@ namespace GuYou.APIServices.Controllers
                     orderCode: int.Parse(DateTimeOffset.Now.ToString("ffffff")),
                     amount: (int)model.Amount, // Use the amount from the model
                     description: model.PaymentMethod, // Use the description from the model
-                    items: [new("Mì tôm hảo hảo ly", 1, 2000)], // Use the items from the model
+                    items: [new("Payment", 1, (int) model.Amount)], // Use the items from the model
                     returnUrl: domain,
                     cancelUrl: domain
                 );

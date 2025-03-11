@@ -31,6 +31,7 @@ namespace GuYou.Repositories.Configure
             CreateMap<CoffeeMix, CoffeeMixDTO>()
                 .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.Category.Name))
                 .ForMember(dest => dest.CoffeeMixDetails, opt => opt.MapFrom(src => src.CoffeeMixDetails));
+            CreateMap<CoffeeMix, CreateCoffeeMixRequest>().ReverseMap();
 
             // CoffeeMixDetail - Combine into a single CreateMap
             CreateMap<CoffeeMixDetail, CoffeeMixDetailDTO>()
