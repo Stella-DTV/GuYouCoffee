@@ -136,7 +136,7 @@ namespace GuYou.APIServices.Controllers
                     amount: (int)model.Amount, // Use the amount from the model
                     description: model.PaymentMethod, // Use the description from the model
                     items: [new("Payment", 1, (int)model.Amount)], // Use the items from the model
-                    returnUrl: "https://localhost:7240/api/callback-payos",
+                    returnUrl: "https://localhost:7240/api/payment/callback-payos",
                     cancelUrl: domain
                 );
 
@@ -199,11 +199,11 @@ namespace GuYou.APIServices.Controllers
             {
                 var responseData = new
                 {
-                    Code = request.Code,
-                    TransactionId = request.TransactionId,
-                    Cancel = request.Cancel,
-                    Status = request.Status,
-                    OrderCode = request.OrderCode
+                    Code = request.code,
+                    TransactionId = request.id,
+                    Cancel = request.cancel,
+                    Status = request.status,
+                    OrderCode = request.orderCode
                 };
 
                 // Log the received parameters for debugging
@@ -213,7 +213,7 @@ namespace GuYou.APIServices.Controllers
                 Console.WriteLine($"Status: {responseData.Status}");
                 Console.WriteLine($"OrderCode: {responseData.OrderCode}");
 
-                if (responseData != null && responseData.Status == "PAID")
+                if (responseData != null && responseData.Status != "PAID")
                 {
                     var order = await _orderService.GetOrderByIdAsync((int) responseData.OrderCode);
                     if (order != null)
@@ -225,6 +225,10 @@ namespace GuYou.APIServices.Controllers
                     {
                         return NotFound("Order not found.");
                     }
+                }
+                else
+                {
+                    return BadRequest("Order already paid.");
                 }
 
                 return Ok(responseData);

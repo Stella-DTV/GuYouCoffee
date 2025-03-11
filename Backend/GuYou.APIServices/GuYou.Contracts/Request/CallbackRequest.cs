@@ -8,11 +8,11 @@ namespace GuYou.Contracts.Request
 {
     public class CallbackRequest
     {
-        public string Code { get; set; }
-        public string TransactionId { get; set; }
-        public bool Cancel { get; set; }
-        public string Status { get; set; }
-        public long OrderCode { get; set; }
+        public string code { get; set; }
+        public string id { get; set; }
+        public bool cancel { get; set; }
+        public string status { get; set; }
+        public long orderCode { get; set; }
 
     }
 }
