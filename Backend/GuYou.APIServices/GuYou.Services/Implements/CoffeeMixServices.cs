@@ -231,7 +231,7 @@ namespace GuYou.Services.Implements
             };
         }
 
-        public async Task<PagedResult<CoffeeMixDTO>> GetPagedCoffeeMixesWithFilterAsync(PageRequest pageRequest, string? categoryName, double? weightInGrams = null, string? origin = null, string? roastType = null, string? recommendBrewingMethod = null, string? taste = null, double? caffeinePercent = null, double? bitterness = null, string? recommendFor = null, bool? isRecommend = null, int? categoryId = null)
+        public async Task<PagedResult<CoffeeMixDTO>> GetPagedCoffeeMixesWithFilterAsync(PageRequest pageRequest, string categoryName, double? weightInGrams = null, string? origin = null, string? roastType = null, string? recommendBrewingMethod = null, string? taste = null, double? caffeinePercent = null, double? bitterness = null, string? recommendFor = null, bool? isRecommend = null, int? categoryId = null)
         {
             var pagedCoffeeMixes = await _coffeeMixRepository.GetPagedCoffeeMixesWithFilterAsync(pageRequest, categoryName, weightInGrams, origin, roastType, recommendBrewingMethod, taste, caffeinePercent, bitterness, recommendFor, isRecommend, categoryId);
             return new PagedResult<CoffeeMixDTO>

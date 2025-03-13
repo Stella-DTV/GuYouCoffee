@@ -160,7 +160,7 @@ namespace GuYou.APIServices.Controllers
                 {
                     Console.WriteLine($"Inner Exception: {ex.InnerException.Message}");
                 }
-                return StatusCode(500, ex);
+                return StatusCode(500, "An error occurred while creating the payment link.");
             }
         }
 
