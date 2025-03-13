@@ -58,9 +58,11 @@ function CategoryManagement() {
 
   const [data, setData] = useState([]);
 
-  const filteredData = data.filter((item) =>
-    item.name.toLowerCase().includes(searchText.toLowerCase())
-  );
+  const filteredData = Array.isArray(data) 
+  ? data.filter((item) =>
+      item.name.toLowerCase().includes(searchText.toLowerCase())
+    )
+  : [];
 
   // Xử lý sự kiện tìm kiếm
   const handleSearch = (e) => {

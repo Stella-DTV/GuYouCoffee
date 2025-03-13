@@ -56,7 +56,7 @@ function ProductDetailPage() {
             <div className="pdp-item">
               <div className="pi-img">
                 <img
-                  src="https://s3-alpha-sig.figma.com/img/f6dc/ee05/9a80ca85c2cec51003b507e6a3084357?Expires=1740960000&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=f5RTTb~kFxs23qUkdHI3HsSDO1tFoJxrtebFDYPWutSaG1ZEa~Bj0lB5Vqhy5qukBlDahmjOKr-GDAOSTCIbNVE2UWPxLZEhsI8FVZs4wPqhcE~09XqrtpZX4Yi8NI~nrAGTBgGL-6W0b4I8m0QMKkv1NNgFi8xCBKtk5XgOvgh2AdgEKGvAbJ~k4LBn4voqDHkNIiYzg~JlmKpjuR2~I-tSBTM0IBRB6BIrTWiulZ-Q4IhJaCAlB-elIPcdq0wtqs8g9s1aEtqq0Bm~oiDhNk8xJFVQSGB18~nCRKQPyZo~XfsyngV~bE0sktpJgDnjUTqwc5mBD6EYi0CGpgXrAA__"
+                  src="https://s3-alpha-sig.figma.com/img/2193/75f4/e9b3e902086ee47cc075a10bbeadffec?Expires=1742774400&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=b1Xo5TBAL7CBagGRGz5mneZFRbY7LCormUnl3DN7-i3Gs2VPMZaH28ABfinJS5tXlQS5Cf0IlMLTPH33wD6MWrMOl3kPHN03QBODvemPF70tX7SryFcfZF7s6edPNxzNAPga8yvL9lhZBk7EHfXIT7H23L0Ha1DoKmkxAkQ8xQmfxN0xZ9nEDE0d-kOKfmzK69qjP1~v-2sCp6QDTFMc-eHIlC-vOzDo5WnA3ukXC6syQI~hRqkHr877kI5DsWUM88aH30aXb4gSIrfDXNPfSzC-G8fkjodRVGQfxAxNCR93DYmg1FdRaa2T7dP6HSmmmg5KqtbatFkg-riMpKfEKw__"
                   alt="coffee img"
                 />
               </div>

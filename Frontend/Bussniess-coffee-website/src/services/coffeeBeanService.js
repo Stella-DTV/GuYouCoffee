@@ -1,8 +1,6 @@
 import { api } from "@/untils/config";
 import Cookies from "js-cookie";
 
-
-
 export const fetchAllCoffeeBean = async() =>{
     try{
         const res = await api.get(`/api/coffeebean?pageNumber=1&pageSize=100`);
