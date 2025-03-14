@@ -38,7 +38,7 @@ namespace GuYou.APIServices.Controllers
         }
         [HttpGet("Filter")]
         public async Task<ActionResult<PagedResult<CoffeeMixDTO>>> GetPagedCoffeeMixesWithFilter(
-            [FromQuery] string? category,
+            [FromQuery] string category,
             [FromQuery] int pageNumber = 1,
             [FromQuery] int pageSize = 10,
             [FromQuery] double? weightInGrams = null,

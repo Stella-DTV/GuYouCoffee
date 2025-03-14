@@ -43,13 +43,12 @@ namespace GuYou.Repositories.Repositories.Implements
 
             return await query.CreatePagingAsync(pageRequest.PageNumber, pageRequest.PageSize);
         }
-        public async Task<PagedResult<CoffeeMix>> GetPagedCoffeeMixesWithFilterAsync(PageRequest pageRequest, string? category, double? weightInGrams = null, string? origin = null, string? roastType = null, string? recommendBrewingMethod = null, string? taste = null, double? caffeinePercent = null, double? bitterness = null, string? recommendFor = null, bool? isRecommend = null, int? categoryId = null)
+        public async Task<PagedResult<CoffeeMix>> GetPagedCoffeeMixesWithFilterAsync(PageRequest pageRequest, string category, double? weightInGrams = null, string? origin = null, string? roastType = null, string? recommendBrewingMethod = null, string? taste = null, double? caffeinePercent = null, double? bitterness = null, string? recommendFor = null, bool? isRecommend = null, int? categoryId = null)
         {
             var query = _context.CoffeeMix
                 .Include(cm => cm.CoffeeMixDetails)
                 .Include(cm => cm.Reviews)
-                .Include(cm => cm.Category)
-                .Where(c => c.IsDelete != true && c.IsActive != false);
+                .Where(c => c.Category.Name == category && c.IsDelete != true && c.IsActive != false);
 
             if (weightInGrams.HasValue)
             {
@@ -58,10 +57,6 @@ namespace GuYou.Repositories.Repositories.Implements
             if (!string.IsNullOrEmpty(origin))
             {
                 query = query.Where(c => c.Origin == origin);
-            }
-            if (!string.IsNullOrEmpty(category))
-            {
-                query = query.Where(c => c.Category.Name == category);
             }
             if (!string.IsNullOrEmpty(roastType))
             {
