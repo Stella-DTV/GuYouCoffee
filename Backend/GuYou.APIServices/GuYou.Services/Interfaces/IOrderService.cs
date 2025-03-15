@@ -1,6 +1,7 @@
 ﻿using GuYou.Contracts.DTOs;
 using GuYou.Contracts.DTOs.Paging;
 using GuYou.Contracts.DTOs.UserDTO;
+using GuYou.Contracts.Request;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,7 +14,7 @@ namespace GuYou.Services.Interfaces
     {
         Task<IEnumerable<OrderDto>> GetAllOrdersAsync();
         Task<OrderDto> GetOrderByIdAsync(int id);
-        Task<OrderDto> CreateOrderAsync(OrderDto orderDto);
+        Task<OrderDto> CreateOrderAsync(CreateOrderRequest orderDto);
         Task<bool> UpdateOrderAsync(OrderDto orderDto);
         Task<bool> DeleteOrderAsync(int id);
         Task<PagedResult<OrderDto>> GetPagedOrdersAsync(PageRequest pageRequest);

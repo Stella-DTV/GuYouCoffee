@@ -111,7 +111,7 @@ namespace GuYou.APIServices.Controllers
         }
 
         [HttpPost("create-payment-payos")]
-        public async Task<IActionResult> CreatePaymentPayOS([FromBody] PaymentDto model)
+        public async Task<IActionResult> CreatePaymentPayOS([FromBody] CreatePaymentRequest model)
         {
             try
             {
@@ -124,19 +124,24 @@ namespace GuYou.APIServices.Controllers
 
                 order = await _orderService.GetOrderByIdAsync(model.OrderId);
 
-                if (order == null || order.Status == "PAID")
+                if (order == null)
                 {
-                    return BadRequest("Order not found or is paid.");
+                    return BadRequest("Order not found.");
                 }
 
-                var domain = "https://localhost:7240/";
+                if (order.Status == "PAID" || order.Status == "CANCELLED")
+                {
+                    return BadRequest("Order is either paid or cancelled.");
+                }
+
+                var domain = "https://localhost:7240/api/payment/callback-payos";
 
                 var paymentLinkRequest = new PaymentData(
                     orderCode: order.OrderId,
                     amount: (int)model.Amount, // Use the amount from the model
                     description: model.PaymentMethod, // Use the description from the model
-                    items: [new("Payment", 1, (int)model.Amount)], // Use the items from the model
-                    returnUrl: "https://localhost:7240/api/payment/callback-payos",
+                    items: [new("Payment for GuYouCoffee", 1, (int)model.Amount)], // Use the items from the model
+                    returnUrl: domain,
                     cancelUrl: domain
                 );
 
@@ -153,14 +158,7 @@ namespace GuYou.APIServices.Controllers
             }
             catch (Exception ex)
             {
-                // Log detailed exception information for debugging
-                Console.WriteLine($"Exception Message: {ex.Message}");
-                Console.WriteLine($"Stack Trace: {ex.StackTrace}");
-                if (ex.InnerException != null)
-                {
-                    Console.WriteLine($"Inner Exception: {ex.InnerException.Message}");
-                }
-                return StatusCode(500, "An error occurred while creating the payment link.");
+                return StatusCode(500, "An error occurred while creating the payment link." + ex.ToString());
             }
         }
 
@@ -213,25 +211,32 @@ namespace GuYou.APIServices.Controllers
                 Console.WriteLine($"Status: {responseData.Status}");
                 Console.WriteLine($"OrderCode: {responseData.OrderCode}");
 
-                if (responseData != null && responseData.Status == "PAID")
+                if (responseData != null)
                 {
-                    var order = await _orderService.GetOrderByIdAsync((int) responseData.OrderCode);
-                    if (order != null && order.Status != "PAID")
+                    var order = await _orderService.GetOrderByIdAsync((int)responseData.OrderCode);
+
+                    if (order == null)
+                    {
+                        return NotFound("Order not found.");
+                    }
+
+                    if ((responseData.Status == "PAID" && order.Status != "PAID") ||
+                        (responseData.Status == "CANCELLED" && order.Status != "CANCELLED"))
                     {
                         order.Status = responseData.Status;
                         await _orderService.UpdateOrderAsync(order);
+                        return Ok(responseData);
                     }
-                    else
+                    else if (responseData.Status == "PAID" || responseData.Status == "CANCELLED")
                     {
-                        return NotFound("Order not found or paid");
+                        return NotFound($"Order already {responseData.Status.ToLower()}.");
                     }
-                }
-                else
-                {
-                    return BadRequest("Order already paid.");
                 }
 
-                return Ok(responseData);
+                return BadRequest("Invalid payment status or order already processed.");
+
+
+
             }
             catch (Exception ex)
             {

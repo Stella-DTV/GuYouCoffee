@@ -49,7 +49,8 @@ public class MappingProfile : Profile
 
         // Order
         CreateMap<Order, OrderDto>().ReverseMap();
-
+        CreateMap<Order, CreateOrderRequest>().ReverseMap();
+        CreateMap<OrderDto, CreateOrderRequest>().ReverseMap();
         // OrderDetail
         CreateMap<OrderDetail, OrderDetailDto>().ReverseMap();
 

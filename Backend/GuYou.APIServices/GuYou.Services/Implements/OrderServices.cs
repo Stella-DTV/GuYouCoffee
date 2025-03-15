@@ -2,6 +2,7 @@
 using GuYou.Contracts.DTOs;
 using GuYou.Contracts.DTOs.Paging;
 using GuYou.Contracts.DTOs.UserDTO;
+using GuYou.Contracts.Request;
 using GuYou.Repositories.Models;
 using GuYou.Repositories.Repositories.Implements;
 using GuYou.Repositories.Repositories.Interfaces;
@@ -39,11 +40,12 @@ namespace GuYou.Services.Implements
             return _mapper.Map<OrderDto>(orderEntity);
         }
 
-        public async Task<OrderDto> CreateOrderAsync(OrderDto newOrderDto)
+        public async Task<OrderDto> CreateOrderAsync(CreateOrderRequest newOrderDto)
         {
             try
             {
                 var newOrder = _mapper.Map<Order>(newOrderDto);
+                newOrder.OrderDate = _timeService.SystemTimeNow.DateTime;
                 newOrder.CreatedBy = _userContextService.GetCurrentUserId();
                 newOrder.UserId = newOrder.CreatedBy; 
                 newOrder.LastUpdatedBy = newOrder.CreatedBy;

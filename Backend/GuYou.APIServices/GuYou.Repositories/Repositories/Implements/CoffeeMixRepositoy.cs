@@ -38,6 +38,8 @@ namespace GuYou.Repositories.Repositories.Implements
         {
             var query = _context.CoffeeMix
                 .Include(cm => cm.CoffeeMixDetails)
+                .ThenInclude(cmd => cmd.CoffeeBean)
+                .Include(cm => cm.Category)
                 .Include(cm => cm.Reviews)
                 .Where(c =>c.IsDelete != true && c.IsActive != false);
 
@@ -47,6 +49,8 @@ namespace GuYou.Repositories.Repositories.Implements
         {
             var query = _context.CoffeeMix
                 .Include(cm => cm.CoffeeMixDetails)
+                .ThenInclude(cmd => cmd.CoffeeBean)
+                .Include(cm => cm.Category)
                 .Include(cm => cm.Reviews)
                 .Where(c => c.Category.Name == category && c.IsDelete != true && c.IsActive != false);
 
@@ -98,6 +102,8 @@ namespace GuYou.Repositories.Repositories.Implements
         {
             return await _context.CoffeeMix
                 .Include(cm => cm.CoffeeMixDetails)
+                .ThenInclude(cmd => cmd.CoffeeBean)
+                .Include(cm => cm.Category)
                 .Include(cm => cm.Reviews)
                 .Where(cm => cm.IsRecommend == true && cm.IsDelete != true && cm.IsActive != false)
                 .ToListAsync();
