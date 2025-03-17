@@ -10,10 +10,10 @@ namespace GuYou.Repositories.Models
     {
         public int CoffeeMixDetailId { get; set; }
         public int CoffeeMixId { get; set; }
-        public int CoffeeBeanId { get; set; }
+        public int? CoffeeBeanId { get; set; }
         public int Percentage { get; set; }
         public virtual CoffeeMix CoffeeMix { get; set; }
-        public virtual CoffeeBean CoffeeBean { get; set; }
+        public virtual CoffeeBean? CoffeeBean { get; set; }
     }   
 }
     

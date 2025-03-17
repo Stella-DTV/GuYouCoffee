@@ -10,6 +10,7 @@ namespace GuYou.Contracts.Request
     {
         public int CoffeeMixId { get; set; }
         public string? Name { get; set; }
+        public string? ImagePath { get; set; }
         public string? Description { get; set; }
         public decimal? Price { get; set; }
         public double? WeightInGrams { get; set; }
@@ -22,6 +23,7 @@ namespace GuYou.Contracts.Request
         public string? RecommendFor { get; set; }
         public bool? IsRecommend { get; set; }
         public int? CategoryId { get; set; }
+        public ICollection<CoffeeMixDetailUpdateRequest>? CoffeeMixDetails { get; set; }
     }
 
 }

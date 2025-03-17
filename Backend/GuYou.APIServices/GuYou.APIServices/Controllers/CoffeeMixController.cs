@@ -38,7 +38,7 @@ namespace GuYou.APIServices.Controllers
         }
         [HttpGet("Filter")]
         public async Task<ActionResult<PagedResult<CoffeeMixDTO>>> GetPagedCoffeeMixesWithFilter(
-            [FromQuery] string category,
+            [FromQuery] string? category,
             [FromQuery] int pageNumber = 1,
             [FromQuery] int pageSize = 10,
             [FromQuery] double? weightInGrams = null,
@@ -145,11 +145,11 @@ namespace GuYou.APIServices.Controllers
         }
 
         [HttpPut]
-        public async Task<IActionResult> UpdateCoffeeMix([FromForm] CoffeeMixUpdateRequest updatedCoffeeMix, IFormFile? imageFile)
+        public async Task<IActionResult> UpdateCoffeeMix([FromForm] CoffeeMixUpdateRequest updatedCoffeeMix, IFormFile? image)
         {
             try
             {
-                var result = await _coffeeMixService.UpdateCoffeeMixAsync(updatedCoffeeMix, imageFile);
+                var result = await _coffeeMixService.UpdateCoffeeMixAsync(updatedCoffeeMix, image);
                 if (result)
                 {
                     return Ok(result);

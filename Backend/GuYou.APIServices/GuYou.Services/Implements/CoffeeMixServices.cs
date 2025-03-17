@@ -87,7 +87,7 @@ namespace GuYou.Services.Implements
         // Check if all CoffeeBeanIds in CoffeeMixDetails exist
         foreach (var detail in newCoffeeMix.CoffeeMixDetails)
         {
-            var coffeeBeanExists = await _coffeeBeanRepository.GetByIdAsync(detail.CoffeeBeanId);
+            var coffeeBeanExists = await _coffeeBeanRepository.GetByIdAsync((int)detail.CoffeeBeanId);
             if (coffeeBeanExists == null)
             {
                 throw new Exception($"CoffeeBean with ID {detail.CoffeeBeanId} not found.");
@@ -169,7 +169,7 @@ namespace GuYou.Services.Implements
         {
             try
             {
-                var existingCoffeeMix = await _coffeeMixRepository.GetByIdAsync(request.CoffeeMixId);
+                var existingCoffeeMix = await _coffeeMixRepository.GetByCoffeeMixIdAsync(request.CoffeeMixId);
                 if (existingCoffeeMix == null)
                 {
                     throw new Exception("Coffee mix not found");
@@ -181,23 +181,68 @@ namespace GuYou.Services.Implements
                     existingCoffeeMix.ImagePath = await _azureBlobService.UploadImageAsync(imageFile);
                 }
 
-                // Update only the non-null properties
+                // Update non-null properties of the CoffeeMix
                 foreach (var property in request.GetType().GetProperties())
                 {
                     var value = property.GetValue(request);
                     if (value != null)
                     {
                         var existingProperty = existingCoffeeMix.GetType().GetProperty(property.Name);
-                        if (existingProperty != null)
+                        if (existingProperty != null && existingProperty.Name != nameof(existingCoffeeMix.CoffeeMixDetails)) // Exclude CoffeeMixDetails
                         {
                             existingProperty.SetValue(existingCoffeeMix, value);
                         }
                     }
                 }
+                // Ensure existingCoffeeMix.CoffeeMixDetails is initialized
+                if (existingCoffeeMix.CoffeeMixDetails == null)
+                {
+                    existingCoffeeMix.CoffeeMixDetails = new List<CoffeeMixDetail>();
+                }
 
+                // Handle CoffeeMixDetails manually
+                if (request.CoffeeMixDetails != null && request.CoffeeMixDetails.Any())
+                {
+                    foreach (var detailRequest in request.CoffeeMixDetails)
+                    {
+                        // Find the matching detail in the existing collection
+                        var existingDetail = existingCoffeeMix.CoffeeMixDetails.FirstOrDefault(cmd => cmd.CoffeeMixDetailId == (int)detailRequest.CoffeeMixDetailId);
+
+                        if (existingDetail != null)
+                        {
+                            // Check for changes and update the existing detail
+                            bool hasChanges = existingDetail.CoffeeBeanId != detailRequest.CoffeeBeanId ||
+                                              existingDetail.Percentage != detailRequest.Percentage;
+
+                            if (hasChanges)
+                            {
+                                existingDetail.CoffeeBeanId = detailRequest.CoffeeBeanId;
+                                existingDetail.Percentage = detailRequest.Percentage;
+
+                                // Save changes for the individual detail
+                                await _coffeeMixDetailRepository.UpdateAsync(existingDetail);
+                            }
+                        }
+                        else
+                        {
+                            // Add a new detail if it doesn't exist
+                            var newDetail = new CoffeeMixDetail
+                            {
+                                CoffeeBeanId = detailRequest.CoffeeBeanId,
+                                Percentage = detailRequest.Percentage
+                            };
+                            existingCoffeeMix.CoffeeMixDetails.Add(newDetail);
+                        }
+                    }
+                }
+
+
+
+                // Update metadata
                 existingCoffeeMix.LastUpdatedBy = _userContextService.GetCurrentUserId();
                 existingCoffeeMix.LastUpdatedTime = _timeService.SystemTimeNow;
 
+                // Save changes for the CoffeeMix
                 return await _coffeeMixRepository.UpdateAsync(existingCoffeeMix);
             }
             catch (Exception ex)
@@ -205,6 +250,10 @@ namespace GuYou.Services.Implements
                 throw new Exception("An error occurred while updating the coffee mix", ex);
             }
         }
+
+
+
+
 
         public async Task<bool> DeleteCoffeeMixAsync(int id)
         {

@@ -211,7 +211,7 @@ namespace GuYou.Repositories.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CoffeeMixDetailId"));
 
-                    b.Property<int>("CoffeeBeanId")
+                    b.Property<int?>("CoffeeBeanId")
                         .HasColumnType("int");
 
                     b.Property<int>("CoffeeMixId")
@@ -975,8 +975,7 @@ namespace GuYou.Repositories.Migrations
                     b.HasOne("GuYou.Repositories.Models.CoffeeBean", "CoffeeBean")
                         .WithMany("CoffeeMixDetails")
                         .HasForeignKey("CoffeeBeanId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Cascade);
 
                     b.HasOne("CoffeeMix", "CoffeeMix")
                         .WithMany("CoffeeMixDetails")

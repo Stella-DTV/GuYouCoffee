@@ -23,9 +23,10 @@ namespace GuYou.Repositories.Repositories.Implements
                 .Include(cm => cm.Reviews)
                 .ToListAsync();
         }
+        
         public async Task<CoffeeMix> GetByCoffeeMixIdAsync(int id)
         {
-            return await _context.CoffeeMix
+            return await _context.CoffeeMix.AsNoTracking()
                 .Include(cm => cm.CoffeeMixDetails)
                     .ThenInclude(cmd => cmd.CoffeeBean) // Include CoffeeBean within CoffeeMixDetails
                 .Include(cm => cm.Category)
@@ -52,8 +53,13 @@ namespace GuYou.Repositories.Repositories.Implements
                 .ThenInclude(cmd => cmd.CoffeeBean)
                 .Include(cm => cm.Category)
                 .Include(cm => cm.Reviews)
-                .Where(c => c.Category.Name == category && c.IsDelete != true && c.IsActive != false);
+                .Where(c => c.IsDelete != true && c.IsActive != false);
 
+
+            if (!string.IsNullOrEmpty(category))
+            {
+                query = query.Where(c => c.Category.Name == category);
+            }
             if (weightInGrams.HasValue)
             {
                 query = query.Where(c => c.WeightInGrams == weightInGrams.Value);

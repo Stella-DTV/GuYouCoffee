@@ -87,6 +87,12 @@ namespace GuYou.Repositories.DbContext
                 .WithOne(i => i.CoffeeBean)
                 .OnDelete(DeleteBehavior.NoAction);
 
+            builder.Entity<CoffeeMixDetail>()
+                .HasOne(cmd => cmd.CoffeeBean)
+                .WithMany(cb => cb.CoffeeMixDetails)
+                .HasForeignKey(cmd => cmd.CoffeeBeanId)
+                .OnDelete(DeleteBehavior.Cascade);
+
 
             // Configuration for Order entity relationships
             builder.Entity<Order>()

@@ -166,7 +166,10 @@ builder.Services.Configure<RouteOptions>(options =>
     options.LowercaseUrls = true;
 });
 builder.Services.AddDbContext<CoffeShopManagementContext>(options =>
-    options.UseSqlServer("server=localhost;database=CoffeShopManagement;uid=sa;pwd=12345;Integrated Security=true;Trusted_Connection=false;TrustServerCertificate=True"));
+    {
+        options.UseSqlServer("server=localhost;database=CoffeShopManagement;uid=sa;pwd=12345;Integrated Security=true;Trusted_Connection=false;TrustServerCertificate=True");
+        options.UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking);
+    });
 
 
 builder.Services.AddIdentity<User, IdentityRole>()

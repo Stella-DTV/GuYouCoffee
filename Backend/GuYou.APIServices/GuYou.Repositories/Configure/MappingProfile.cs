@@ -33,13 +33,14 @@ public class MappingProfile : Profile
         CreateMap<CreateCoffeeMixRequest, CoffeeMix>()
             .ForMember(dest => dest.CoffeeMixDetails, opt => opt.MapFrom(src => src.CoffeeMixDetails));
         CreateMap<CoffeeMixUpdateRequest, CoffeeMix>()
-            .ForMember(dest => dest.CoffeeMixDetails, opt => opt.Ignore())
+            .ForMember(dest => dest.CoffeeMixDetails, opt => opt.MapFrom(src => src.CoffeeMixDetails))
             .ForMember(dest => dest.Reviews, opt => opt.Ignore());
 
         // CoffeeMixDetail
         CreateMap<CoffeeMixDetail, CoffeeMixDetailDTO>()
             .ForMember(dest => dest.CoffeBeanName, opt => opt.MapFrom(src => src.CoffeeBean.Name));
         CreateMap<CreateCoffeeMixDetailRequest, CoffeeMixDetail>().ReverseMap();
+        CreateMap<CoffeeMixDetailUpdateRequest, CoffeeMixDetail>().ReverseMap();
 
         // Discount
         CreateMap<Discount, DiscountDto>().ReverseMap();
