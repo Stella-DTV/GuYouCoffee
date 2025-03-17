@@ -302,29 +302,6 @@ function CustomPage() {
     drawImages();
   }, [selectedImages, text]);
 
-  // useEffect(() => {
-  //   const canvas = canvasRef.current;
-  //   if (!canvas) return;
-
-  //   const ctx = canvas.getContext("2d");
-  //   const dpr = window.devicePixelRatio || 1; // Lấy tỷ lệ pixel thực tế
-
-  //   // Lưu lại kích thước gốc để tránh ảnh bị co dãn khi vẽ
-  //   const originalWidth = canvas.width;
-  //   const originalHeight = canvas.height;
-
-  //   // Cập nhật kích thước theo DPR
-  //   canvas.width = originalWidth / dpr;
-  //   canvas.height = originalHeight / dpr;
-
-  //   // Scale context để đảm bảo vẽ đúng kích thước mong muốn
-  //   ctx.scale(dpr, dpr);
-
-  //   console.log("Updated Canvas Width:", canvas.width);
-  //   console.log("Updated Canvas Height:", canvas.height);
-  //   console.log("Device Pixel Ratio:", dpr);
-  // }, []);
-
   // Hàm vẽ ảnh lên canvas theo thứ tự layout
   const drawImages = () => {
     const canvas = canvasRef.current;
@@ -389,43 +366,7 @@ function CustomPage() {
       // Add text to the image, centered
       addTextToImage(ctx, canvas, text);
     }
-    // function addTextToImage(ctx, canvas, text) {
-    //   ctx.font = "30px Arial";
-    //   ctx.fillStyle = "white";
-    //   ctx.textAlign = "center";
 
-    //   // const maxWidth = canvas.width - 20; // Maximum width for the text, with some padding
-    //   const maxWidth = 250;
-    //   const lineHeight = 40; // Line height for the text
-
-    //   const lines = wrapText(ctx, text, maxWidth);
-
-    //   const x = canvas.width / 2;
-    //   const y = (canvas.height - lines.length * lineHeight) / 2;
-
-    //   lines.forEach((line, index) => {
-    //     ctx.fillText(line, x, y + index * lineHeight);
-    //   });
-    // }
-
-    // function wrapText(ctx, text, maxWidth) {
-    //   const words = text.split(" ");
-    //   let lines = [];
-    //   let currentLine = words[0];
-
-    //   for (let i = 1; i < words.length; i++) {
-    //     const word = words[i];
-    //     const width = ctx.measureText(currentLine + " " + word).width;
-    //     if (width < maxWidth) {
-    //       currentLine += " " + word;
-    //     } else {
-    //       lines.push(currentLine);
-    //       currentLine = word;
-    //     }
-    //   }
-    //   lines.push(currentLine);
-    //   return lines;
-    // }
     function addTextToImage(ctx, canvas, text) {
       ctx.font = "30px Arial";
       ctx.fillStyle = "white";
@@ -488,8 +429,6 @@ function CustomPage() {
   useEffect(() => {
     getAllCoffeeBean();
   }, []);
-
-  console.log("coffee bean", coffeeBeanLs);
 
   // console.log("Device Pixel Ratio:", window.devicePixelRatio);
 
@@ -624,13 +563,7 @@ function CustomPage() {
                       </div>
                     </div>
                   ))}
-                <h1 className="percent-result">
-                  Tổng:{" "}
-                  {/* {coffeePercents.length > 0
-                ? coffeePercents.reduce((sum, p) => sum + p, 0)
-                : 0} */}
-                  {totalPercent}%
-                </h1>
+                <h1 className="percent-result">Tổng: {totalPercent}%</h1>
               </div>
 
               <button
