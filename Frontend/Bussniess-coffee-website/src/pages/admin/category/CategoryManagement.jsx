@@ -15,6 +15,7 @@ import "./CategoryManagement.scss";
 import {
   createCategory,
   fetchAllCategory,
+  toggleCategory,
   updateCategory,
 } from "@/services/CategoryService";
 
@@ -26,43 +27,13 @@ function CategoryManagement() {
   const [searchText, setSearchText] = useState("");
   const [form] = Form.useForm();
   const [pagination, setPagination] = useState({ current: 1, pageSize: 10 });
-  // const [data, setData] = useState([
-  //   { key: 1, no: 1, name: "TRUYỀN THỐNG", status: true, type: "CoffeeMix" },
-  //   {
-  //     key: 2,
-  //     no: 2,
-  //     name: "NHẸ NHÀNG & THANH LỊCH",
-  //     status: false,
-  //     type: "Sticker",
-  //   },
-  //   {
-  //     key: 3,
-  //     no: 3,
-  //     name: "CÂN BẰNG & HÀI HÒA",
-  //     status: true,
-  //     type: "Sticker",
-  //   },
-  //   { key: 4, no: 4, name: "CÀ PHÊ ĐEN", status: false, type: "Sticker" },
-  //   { key: 5, no: 5, name: "CÀ PHÊ SỮA", status: true, type: "CoffeeMix" },
-  //   { key: 6, no: 6, name: "ESPRESSO", status: false, type: "Sticker" },
-  //   { key: 7, no: 7, name: "CAPPUCCINO", status: true, type: "CoffeeMix" },
-  //   { key: 8, no: 8, name: "LATTE", status: false, type: "Packaging" },
-  //   { key: 9, no: 9, name: "MOCHA", status: true, type: "Packaging" },
-  //   { key: 10, no: 10, name: "MACCHIATO", status: false, type: "Sticker" },
-  //   { key: 11, no: 11, name: "COLD BREW", status: true, type: "CoffeeMix" },
-  //   { key: 12, no: 12, name: "CÀ PHÊ TRỨNG", status: false, type: "CoffeeMix" },
-  //   { key: 13, no: 13, name: "CÀ PHÊ PHIN", status: true, type: "Packaging" },
-  // ]);
-
-  // Lọc danh sách dựa trên từ khóa tìm kiếm
-
   const [data, setData] = useState([]);
 
-  const filteredData = Array.isArray(data) 
-  ? data.filter((item) =>
-      item.name.toLowerCase().includes(searchText.toLowerCase())
-    )
-  : [];
+  const filteredData = Array.isArray(data)
+    ? data.filter((item) =>
+        item.name.toLowerCase().includes(searchText.toLowerCase())
+      )
+    : [];
 
   // Xử lý sự kiện tìm kiếm
   const handleSearch = (e) => {
@@ -81,14 +52,20 @@ function CategoryManagement() {
     setIsConfirmModalOpen(true);
   };
 
-  const handleConfirmChange = () => {
+  const handleConfirmChange = async () => {
     if (selectedCategory) {
-      const newData = data.map((item) =>
-        item.key === selectedCategory.key
-          ? { ...item, status: !item.status }
-          : item
-      );
-      setData(newData);
+      try {
+        await toggleCategory(selectedCategory.categoryId);
+
+        const newData = data.map((item) =>
+          item.categoryId === selectedCategory.categoryId
+            ? { ...item, isActive: !item.isActive }
+            : item
+        );
+        setData(newData);
+      } catch (error) {
+        console.error("Lỗi khi cập nhật trạng thái Category", error);
+      }
     }
     setIsConfirmModalOpen(false);
     setSelectedCategory(null);

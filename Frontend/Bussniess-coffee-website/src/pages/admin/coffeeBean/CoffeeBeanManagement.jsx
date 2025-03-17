@@ -18,51 +18,6 @@ import { FaPlus } from "react-icons/fa";
 import { IoSearch } from "react-icons/io5";
 
 function CoffeeBeanManagement() {
-  // const [data, setData] = useState([
-  //   {
-  //     isActive: true,
-  //     coffeeBeanId: 1,
-  //     name: "Arabica",
-  //     description: "Thơm quyến rũ, chua thanh tao.",
-  //     price: 450000,
-  //   },
-  //   {
-  //     isActive: true,
-  //     coffeeBeanId: 2,
-  //     name: "Robusta",
-  //     description: "Đậm đà, hậu vị mạnh, caffeine cao.",
-  //     price: 250000,
-  //   },
-  //   {
-  //     isActive: true,
-  //     coffeeBeanId: 3,
-  //     name: "Culi Robusta",
-  //     description: "Đắng đậm, bùng nổ năng lượng.",
-  //     price: 300000,
-  //   },
-  //   {
-  //     isActive: true,
-  //     coffeeBeanId: 4,
-  //     name: "Culi Arabica",
-  //     description: "Đắng nhẹ, thơm nồng nàn.",
-  //     price: 500000,
-  //   },
-  //   {
-  //     isActive: false,
-  //     coffeeBeanId: 5,
-  //     name: "Moka",
-  //     description: "Thơm ngọt, chua thanh sang trọng.",
-  //     price: 600000,
-  //   },
-  //   {
-  //     isActive: false,
-  //     coffeeBeanId: 6,
-  //     name: "Cherry",
-  //     description: "Chua nhẹ, hậu vị ngọt dịu.",
-  //     price: 350000,
-  //   },
-  // ]);
-
   const [data, setData] = useState([]);
 
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -201,27 +156,27 @@ function CoffeeBeanManagement() {
         </p>
       ),
     },
-    {
-      title: <p className="text-center text-base">Status</p>,
-      dataIndex: "isActive",
-      key: "isActive",
-      align: "center",
-      width: "15%",
-      render: (status, record) => (
-        <ConfigProvider
-          theme={{
-            token: {
-              colorPrimary: "#A27B5A",
-            },
-          }}
-        >
-          <Switch
-            checked={record.isActive}
-            onChange={() => confirmStatusChange(record)}
-          />
-        </ConfigProvider>
-      ),
-    },
+    // {
+    //   title: <p className="text-center text-base">Status</p>,
+    //   dataIndex: "isActive",
+    //   key: "isActive",
+    //   align: "center",
+    //   width: "15%",
+    //   render: (status, record) => (
+    //     <ConfigProvider
+    //       theme={{
+    //         token: {
+    //           colorPrimary: "#A27B5A",
+    //         },
+    //       }}
+    //     >
+    //       <Switch
+    //         checked={record.isActive}
+    //         onChange={() => confirmStatusChange(record)}
+    //       />
+    //     </ConfigProvider>
+    //   ),
+    // },
     {
       title: <p className="text-center text-base">Action</p>,
       key: "action",
