@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "./FlipCard.scss";
 
-function FlipCard() {
+function FlipCard({ coffee }) {
   const [flipped, setFlipped] = useState(false);
 
   return (
@@ -45,15 +45,18 @@ function FlipCard() {
               alt="deco6"
             />
             <img
-              src="https://s3-alpha-sig.figma.com/img/6f5b/8cee/499defeee493dd67c2344236b1b0fb2c?Expires=1739750400&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=hjSRfgFc4GDUBlAV8VFzSsc6RK2asuRtonqKPMd~vCSxO8yyLyRBFRj~4URy4UcRdtdMSTSKAEyOEut7wD2zqoXn-IZxncgJatlNM3L2f89V2vwTPBD73zoMTNfAj2yxEUoyomhjQ7x4vvrqDdYcqBjSCvAv6a5yBqNiY6-X2Py4-szj8N9aioFe3ixvWSB-s1~kJ4TincFXqKHp~SbZVsMFYgr696L6pCEjc2s7wbQsfS-~hXh0IaOehgWML1Q0Db1aJw4YOJIQSn5SujkEXXlP-tPRxyhZtfPxlFMIHhumVDNHCDg2lBS3J2lwjmldemLt-73mLCD6DiUV8yyI9A__"
+              src={coffee?.imagePath || "/imgs/coffee3.png"}
               alt="coffee img"
               className="coffee-img"
             />
           </div>
-          <h3>Hương vị nhẹ nhàng</h3>
+          <h3>{coffee?.name || "Đang tải ..."}</h3>
           <span>
-            <p>70% Arabica</p>
-            <p>30% Robusta</p>
+            {/* <p>70% Arabica</p>
+            <p>30% Robusta</p> */}
+            {coffee?.coffeeMixDetails
+              .map((coffee) => `${coffee.percentage}% ${coffee.coffeBeanName}`)
+              .join("/n")}
             {/* <p>30% Robusta</p> */}
           </span>
         </div>
@@ -61,14 +64,21 @@ function FlipCard() {
         <div className="flip-card-back">
           <span>
             <p>
-              Đậm đà, mạnh mẽ và tràn đầy năng lượng với hương vị chocolate đen
-              và chút đắng đặc trưng. Sự hoà trộn này mang đậm phong cách cà phê
-              truyền thống Việt Nam, hoàn hảo để bắt đầu một ngày làm việc hiệu
-              quả.
+              {(() => {
+                if (coffee.description.includes("Hương vị:")) {
+                  return (
+                    coffee.description.split("Hương vị: ")[1].split(".")[0] +
+                    "."
+                  );
+                } else if (coffee.description.includes("Kết quả:")) {
+                  return coffee.description.split("Kết quả: ")[1];
+                }
+                return "";
+              })()}
             </p>
           </span>
 
-          <h2>Hương vị nhẹ nhàng</h2>
+          <h2>{coffee?.name || "Đang tải ..."}</h2>
 
           <button>Thử ngay</button>
         </div>
