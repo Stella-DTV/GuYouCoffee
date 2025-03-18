@@ -41,6 +41,14 @@ namespace GuYou.Repositories.Repositories.Implements
                 .Where(od => od.Packaging.isDefault == true)
                 .CountAsync();
         }
+        public async Task<int> GetTotalPackagingSoldAsync()
+        {
+            return await _context.OrderDetail
+                .Include(od => od.Order)
+                .Include(od => od.Packaging)
+                .Include(od => od.CoffeeMix)
+                .CountAsync();
+        }
 
     }
 }

@@ -19,7 +19,8 @@ namespace GuYou.Contracts
     {
         Complete = 1,
         Cancelled = 2,
-        Processing = 3
+        Processing = 3,
+        Pending = 4
     }
 
     public static class OrderStatusExtensions
@@ -34,6 +35,8 @@ namespace GuYou.Contracts
                     return "Cancelled";
                 case OrderStatus.Processing:
                     return "Processing";
+                case OrderStatus.Pending:
+                    return "Pending";
                 default:
                     throw new ArgumentOutOfRangeException();
             }

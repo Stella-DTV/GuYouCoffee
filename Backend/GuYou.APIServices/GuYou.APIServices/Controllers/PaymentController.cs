@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using GuYou.Contracts.Request;
+using GuYou.Contracts;
 
 namespace GuYou.APIServices.Controllers
 {
@@ -220,10 +221,15 @@ namespace GuYou.APIServices.Controllers
                         return NotFound("Order not found.");
                     }
 
-                    if ((responseData.Status == "PAID" && order.Status != "PAID") ||
-                        (responseData.Status == "CANCELLED" && order.Status != "CANCELLED"))
+                    if ((responseData.Status == "PAID" && order.Status != OrderStatus.Complete.GetName()))
                     {
-                        order.Status = responseData.Status;
+                        order.Status = OrderStatus.Complete.GetName();
+                        await _orderService.UpdateOrderAsync(order);
+                        return Ok(responseData);
+                    }
+                    else if ((responseData.Status == "CANCELLED" && order.Status != OrderStatus.Cancelled.GetName()))
+                    {
+                        order.Status = OrderStatus.Cancelled.GetName();
                         await _orderService.UpdateOrderAsync(order);
                         return Ok(responseData);
                     }

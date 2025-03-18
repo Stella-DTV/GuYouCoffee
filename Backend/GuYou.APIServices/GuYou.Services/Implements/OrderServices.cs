@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using GuYou.Contracts;
 using GuYou.Contracts.DTOs;
 using GuYou.Contracts.DTOs.Paging;
 using GuYou.Contracts.DTOs.UserDTO;
@@ -51,6 +52,7 @@ namespace GuYou.Services.Implements
                 newOrder.LastUpdatedBy = newOrder.CreatedBy;
                 newOrder.CreatedTime = _timeService.SystemTimeNow;
                 newOrder.LastUpdatedTime = _timeService.SystemTimeNow;
+                newOrder.Status = OrderStatus.Pending.GetName();
                 var createdOrder = await _orderRepository.CreateAsync(newOrder);
                 return _mapper.Map<OrderDto>(createdOrder);
             }
