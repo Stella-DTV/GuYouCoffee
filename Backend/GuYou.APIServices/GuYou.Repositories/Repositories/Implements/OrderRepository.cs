@@ -25,6 +25,17 @@ namespace GuYou.Repositories.Repositories.Implements
                 .Include(o => o.ShippingDetail)
                 .ToListAsync();
         }
+        public async Task<Order> GetOrderByIdAsync(int orderId)
+        {
+            return await _context.Order
+                .Include(o => o.User)
+                .Include(o => o.Discount)
+                .Include(o => o.OrderDetails)
+                .Include(o => o.Payments)
+                .Include(o => o.ShippingDetail)
+                .FirstOrDefaultAsync(o => o.OrderId == orderId);
+        }
+
 
         public async Task<PagedResult<Order>> GetPagedOrdersAsync(PageRequest pageRequest)
         {

@@ -39,7 +39,7 @@ namespace GuYou.Services.Implements
 
         public async Task<OrderDto> GetOrderByIdAsync(int id)
         {
-            var orderEntity = await _orderRepository.GetByIdAsync(id);
+            var orderEntity = await _orderRepository.GetOrderByIdAsync(id);
             return _mapper.Map<OrderDto>(orderEntity);
         }
 
