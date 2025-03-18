@@ -38,7 +38,7 @@ function ProductPage() {
   useEffect(() => {
     const getCoffeeList = async () => {
       try {
-        const res = await getCoffeeMixByCategory(selectedCategory);
+        const res = await getCoffeeMixByCategory(selectedCategory, 100);
         setCoffeeList(res);
       } catch (e) {
         console.error("Lỗi lấy danh sách Coffee", e);
