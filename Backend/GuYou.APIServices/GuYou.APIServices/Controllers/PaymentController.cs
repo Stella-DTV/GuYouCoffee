@@ -135,7 +135,7 @@ namespace GuYou.APIServices.Controllers
                     return BadRequest("Order is either paid or cancelled.");
                 }
 
-                var domain = "https://localhost:7240/api/payment/callback-payos";
+                var domain = "http://localhost:5175/payment";
 
                 var paymentLinkRequest = new PaymentData(
                     orderCode: order.OrderId,
