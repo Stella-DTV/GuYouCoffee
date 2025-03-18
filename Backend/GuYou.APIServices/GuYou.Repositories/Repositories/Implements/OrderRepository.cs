@@ -71,7 +71,7 @@ namespace GuYou.Repositories.Repositories.Implements
             // Default to the current year if no year is provided
             year ??= DateTime.Now.Year;
 
-            IQueryable<Order> query = _context.Order.Where(o => o.IsActive && !o.IsDelete);
+            IQueryable<Order> query = _context.Order.Where(o => o.IsActive && !o.IsDelete && o.Status == OrderStatus.Complete.GetName());
 
             // Filter by Year
             query = query.Where(o => o.OrderDate.Year == year.Value);

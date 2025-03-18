@@ -10,6 +10,7 @@ namespace GuYou.Contracts.DTOs
     public class ShippingDetailDto
     {
         public int ShippingDetailId { get; set; }
+        public int OrderId { get; set; }
         public string Address { get; set; }
         public string City { get; set; }
         public string PhoneNumber { get; set; }
@@ -18,6 +19,7 @@ namespace GuYou.Contracts.DTOs
     }
     public class CreateShippingDetailRequest
     {
+        public int OrderId { get; set; }
         public string Address { get; set; }
         public string City { get; set; }
         public string PhoneNumber { get; set; }
