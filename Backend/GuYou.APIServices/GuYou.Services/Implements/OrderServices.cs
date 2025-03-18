@@ -143,5 +143,22 @@ namespace GuYou.Services.Implements
                 };
             }
         }
+        public async Task<List<OrderDto>> GetUserOrdersAsync()
+        {
+            // Get the online user's ID from _userService
+            var userId = _userContextService.GetCurrentUserId(); // Ensure _userService has this implemented
+            if (string.IsNullOrEmpty(userId))
+            {
+                throw new Exception("User not found or not logged in");
+            }
+
+            // Retrieve orders from the repository
+            var orders = await _orderRepository.GetOrdersByUserIdAsync(userId);
+
+            // Map to DTOs
+            return orders.Select(order => _mapper.Map<OrderDto>(order)).ToList();
+        }
+
+
     }
 }

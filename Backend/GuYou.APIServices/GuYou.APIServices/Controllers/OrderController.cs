@@ -159,5 +159,19 @@ namespace GuYou.APIServices.Controllers
             // Check for success and return appropriate response
             return Ok(result);
         }
+        [HttpGet("user-orders")]
+        public async Task<IActionResult> GetUserOrders()
+        {
+            try
+            {
+                // Call the service to get the user's orders
+                var userOrders = await _orderService.GetUserOrdersAsync();
+                return Ok(userOrders); // Return the orders as a successful response
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { message = ex.Message });
+            }
+        }
     }
 }

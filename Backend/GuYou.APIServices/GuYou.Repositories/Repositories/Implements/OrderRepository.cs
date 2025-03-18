@@ -102,6 +102,19 @@ namespace GuYou.Repositories.Repositories.Implements
                 TotalOrders = totalOrders
             };
         }
+        public async Task<List<Order>> GetOrdersByUserIdAsync(string userId)
+        {
+            return await _context.Order
+                .Where(o => o.UserId == userId && o.IsActive && !o.IsDelete) // Filter by UserId and Active orders
+                .Include(o => o.OrderDetails) // Include OrderDetails
+                    .ThenInclude(od => od.CoffeeMix) // Include CoffeeMix in OrderDetails
+                .Include(o => o.OrderDetails)
+                    .ThenInclude(od => od.Packaging) // Include Packaging in OrderDetails
+                .Include(o => o.Discount) // Include Discount
+                .Include(o => o.Payments) // Include Payments
+                .Include(o => o.ShippingDetail) // Include ShippingDetail
+                .ToListAsync();
+        }
 
     }
 }
