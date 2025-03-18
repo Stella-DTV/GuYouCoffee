@@ -17,12 +17,14 @@ namespace GuYou.Services.Implements
     public class OrderServices : IOrderService
     {
         private readonly OrderRepository _orderRepository;
+        private readonly DiscountRepository _discountRepository;
         private readonly IMapper _mapper;
         private readonly IUserContextService _userContextService;
         private readonly ITimeService _timeService;
 
-        public OrderServices( OrderRepository orderRepository, IMapper mapper, IUserContextService userContextService, ITimeService timeService)
+        public OrderServices(DiscountRepository discountRepository, OrderRepository orderRepository, IMapper mapper, IUserContextService userContextService, ITimeService timeService)
         {
+            _discountRepository = discountRepository;
             _orderRepository = orderRepository;
             _mapper = mapper;
             _userContextService = userContextService;

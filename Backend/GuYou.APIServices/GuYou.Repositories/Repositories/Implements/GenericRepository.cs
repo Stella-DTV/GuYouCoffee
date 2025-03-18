@@ -102,7 +102,6 @@ namespace GuYou.Repositories.Repositories.Implements
         public async Task<T> GetByIdAsyncWithTracking(int id)
         {
             var entity = await _context.Set<T>().FindAsync(id);
-            _context.Attach(entity);
             return entity;
         }
 

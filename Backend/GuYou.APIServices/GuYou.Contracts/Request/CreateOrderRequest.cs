@@ -10,8 +10,6 @@ namespace GuYou.Contracts.Request
     public class CreateOrderRequest
     {
         public string PaymentMethod { get; set; }
-        public decimal TotalAmount { get; set; }
-        public decimal? DiscountAmount { get; set; }
         public int? DiscountId { get; set; }
     }
 }

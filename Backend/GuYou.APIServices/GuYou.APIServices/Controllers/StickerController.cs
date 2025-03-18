@@ -55,7 +55,7 @@ namespace GuYou.APIServices.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<StickerDTO>> CreateSticker([FromForm] StickerDTO stickerDto, IFormFile image)
+        public async Task<ActionResult<StickerDTO>> CreateSticker([FromForm] CreateStickerRequest stickerDto, IFormFile image)
         {
             try
             {

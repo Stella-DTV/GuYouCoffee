@@ -73,6 +73,7 @@ public class MappingProfile : Profile
         // Sticker
         CreateMap<Sticker, StickerDTO>()
             .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.Category.Name));
-        CreateMap<Sticker, StickerDTO>().ReverseMap();
+        CreateMap<StickerDTO, Sticker>().ReverseMap();
+        CreateMap<Sticker, CreateStickerRequest>().ReverseMap();
     }
 }

@@ -25,7 +25,6 @@ namespace GuYou.Contracts.DTOs
         public int? CoffeeMixId { get; set; }
         public int? PackagingId { get; set; }
         public int Quantity { get; set; }
-        public decimal UnitPrice { get; set; }
     }
 
 }

@@ -39,7 +39,7 @@ namespace GuYou.Services.Implements
             return _mapper.Map<StickerDTO>(stickerEntity);
         }
 
-        public async Task<StickerDTO> CreateStickerAsync(StickerDTO stickerDto, IFormFile image)
+        public async Task<StickerDTO> CreateStickerAsync(CreateStickerRequest stickerDto, IFormFile image)
         {
             try
             {

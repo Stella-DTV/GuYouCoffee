@@ -15,13 +15,17 @@ namespace GuYou.Services.Implements
     public class OrderDetailServices : IOrderDetailService
     {
         private readonly OrderDetailRepository _orderDetailRepository;
-        private readonly PackagingRepository _packagingRepository;  
+        private readonly OrderRepository _orderRepository;
+        private readonly PackagingRepository _packagingRepository;
+        private readonly CoffeeMixRepository _coffeeMixRepository;
         private readonly IMapper _mapper;
         private readonly IUserContextService _userContextService;
         private readonly ITimeService _timeService;
 
-        public OrderDetailServices(PackagingRepository packagingRepository, OrderDetailRepository orderDetailRepository, IMapper mapper, IUserContextService userContextService, ITimeService timeService)
+        public OrderDetailServices(OrderRepository orderRepository, CoffeeMixRepository coffeeMixRepository,PackagingRepository packagingRepository, OrderDetailRepository orderDetailRepository, IMapper mapper, IUserContextService userContextService, ITimeService timeService)
         {
+            _orderRepository = orderRepository;
+            _orderDetailRepository = orderDetailRepository;
             _packagingRepository = packagingRepository;
             _orderDetailRepository = orderDetailRepository;
             _mapper = mapper;
@@ -41,17 +45,39 @@ namespace GuYou.Services.Implements
             return _mapper.Map<OrderDetailDTO>(orderDetailEntity);
         }
 
-        public async Task<OrderDetailDTO> CreateOrderDetailAsync(CreateOrderDetailRequest  newOrderDetailDto)
+
+        public async Task<OrderDetailDTO> CreateOrderDetailAsync(CreateOrderDetailRequest newOrderDetailDto)
         {
             try
             {
+                // Fetch Packaging details
+                Packaging packaging;
                 if (newOrderDetailDto.PackagingId == null)
                 {
-                    var defaultPack = await _packagingRepository.GetDefaultAsync();
-                    newOrderDetailDto.PackagingId = defaultPack.PackagingId;
+                    packaging = await _packagingRepository.GetDefaultAsync();
+                    newOrderDetailDto.PackagingId = packaging.PackagingId;
                 }
+                else
+                {
+                    packaging = await _packagingRepository.GetByIdAsyncWithTracking((int)newOrderDetailDto.PackagingId);
+                }
+                if (newOrderDetailDto.CoffeeMixId == null)
+                {
+                    throw new Exception("CoffeeMixId cannot be null. Please provide a valid CoffeeMixId.");
+                }
+
+                // Fetch CoffeeMix details
+                var coffeeMix = await _coffeeMixRepository.GetByIdAsyncWithTracking((int)newOrderDetailDto.CoffeeMixId);
+
+                // Map and calculate price
                 var newOrderDetail = _mapper.Map<OrderDetail>(newOrderDetailDto);
+                newOrderDetail.UnitPrice = Math.Floor(((decimal)coffeeMix.Price * (int)newOrderDetail.Quantity) + (decimal)packaging.Price);
+                
+                // Create and save the order detail
                 var createdOrderDetail = await _orderDetailRepository.CreateAsync(newOrderDetail);
+                var order = await _orderRepository.GetByIdAsyncWithTracking(createdOrderDetail.OrderId);
+                order.TotalAmount += newOrderDetail.UnitPrice;
+                await _orderRepository.UpdateAsync(order);
                 return _mapper.Map<OrderDetailDTO>(createdOrderDetail);
             }
             catch (Exception ex)
@@ -59,6 +85,7 @@ namespace GuYou.Services.Implements
                 throw new Exception("An error occurred while creating the order detail", ex);
             }
         }
+
 
         public async Task<bool> UpdateOrderDetailAsync(OrderDetailDTO updatedOrderDetailDto)
         {
