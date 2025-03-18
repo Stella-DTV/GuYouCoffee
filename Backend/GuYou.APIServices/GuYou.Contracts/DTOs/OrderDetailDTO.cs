@@ -22,7 +22,7 @@ namespace GuYou.Contracts.DTOs
     public class CreateOrderDetailRequest
     {
         public int OrderId { get; set; }
-        public int? CoffeeMixId { get; set; }
+        public int CoffeeMixId { get; set; }
         public int? PackagingId { get; set; }
         public int Quantity { get; set; }
     }

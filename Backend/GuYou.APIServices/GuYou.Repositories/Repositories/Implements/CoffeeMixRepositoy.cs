@@ -26,12 +26,13 @@ namespace GuYou.Repositories.Repositories.Implements
         
         public async Task<CoffeeMix> GetByCoffeeMixIdAsync(int id)
         {
-            return await _context.CoffeeMix.AsNoTracking()
+            var coffemix = await _context.CoffeeMix
                 .Include(cm => cm.CoffeeMixDetails)
                     .ThenInclude(cmd => cmd.CoffeeBean) // Include CoffeeBean within CoffeeMixDetails
                 .Include(cm => cm.Category)
                 .Include(cm => cm.Reviews)
                 .FirstOrDefaultAsync(cm => cm.CoffeeMixId == id);
+            return coffemix;
         }
 
 

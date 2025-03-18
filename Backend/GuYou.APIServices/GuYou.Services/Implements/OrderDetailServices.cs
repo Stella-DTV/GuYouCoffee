@@ -24,6 +24,7 @@ namespace GuYou.Services.Implements
 
         public OrderDetailServices(OrderRepository orderRepository, CoffeeMixRepository coffeeMixRepository,PackagingRepository packagingRepository, OrderDetailRepository orderDetailRepository, IMapper mapper, IUserContextService userContextService, ITimeService timeService)
         {
+            _coffeeMixRepository = coffeeMixRepository;
             _orderRepository = orderRepository;
             _orderDetailRepository = orderDetailRepository;
             _packagingRepository = packagingRepository;
@@ -50,6 +51,7 @@ namespace GuYou.Services.Implements
         {
             try
             {
+                var coffeeMix = await _coffeeMixRepository.GetByCoffeeMixIdAsync(newOrderDetailDto.CoffeeMixId);
                 // Fetch Packaging details
                 Packaging packaging;
                 if (newOrderDetailDto.PackagingId == null)
@@ -67,11 +69,11 @@ namespace GuYou.Services.Implements
                 }
 
                 // Fetch CoffeeMix details
-                var coffeeMix = await _coffeeMixRepository.GetByIdAsyncWithTracking((int)newOrderDetailDto.CoffeeMixId);
+                
 
                 // Map and calculate price
                 var newOrderDetail = _mapper.Map<OrderDetail>(newOrderDetailDto);
-                newOrderDetail.UnitPrice = Math.Floor(((decimal)coffeeMix.Price * (int)newOrderDetail.Quantity) + (decimal)packaging.Price);
+                newOrderDetail.UnitPrice = Math.Floor(((decimal)coffeeMix.Price * (int)newOrderDetail.Quantity) + ((decimal)packaging.Price)*(int)newOrderDetail.Quantity);
                 
                 // Create and save the order detail
                 var createdOrderDetail = await _orderDetailRepository.CreateAsync(newOrderDetail);
