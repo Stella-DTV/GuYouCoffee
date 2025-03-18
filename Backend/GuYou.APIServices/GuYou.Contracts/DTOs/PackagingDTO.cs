@@ -18,6 +18,7 @@ namespace GuYou.Contracts.DTOs
         public string Pattern { get; set; }
         public string? TextMessage { get; set; }
         public string? FinalImagePath { get; set; }
+        public bool isDefault { get; set; }
         public string CategoryName {  get; set; }
     }
 
