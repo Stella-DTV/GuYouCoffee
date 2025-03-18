@@ -17,9 +17,9 @@ function CartPage() {
         <h1 className="title">Giỏ hàng (3 sản phẩm)</h1>
         <div className="main">
           <div className="product-list">
-            <CartItem />
-            <CartItem />
-            <CartItem />
+            <CartItem type={"cart"} />
+            <CartItem type={"cart"} />
+            <CartItem type={"cart"} />
           </div>
           <div className="order-info">
             <div className="info">
@@ -86,7 +86,9 @@ function CartPage() {
   );
 }
 
-const CartItem = () => {
+export default CartPage;
+
+export const CartItem = ({ type }) => {
   return (
     <div className="cart-item-container">
       <div className="item-img">
@@ -100,12 +102,18 @@ const CartItem = () => {
           <h2>Espresso Blend</h2>
           <p>250g</p>
           <p>Bao bì custom</p>
-          <span>
-            <button>-</button>
-            <p>1</p>
-            <button>+</button>
-          </span>
-          <h3>Xoá</h3>
+          {type === "cart" ? (
+            <div>
+              <span>
+                <button>-</button>
+                <p>1</p>
+                <button>+</button>
+              </span>
+              <h3>Xoá</h3>
+            </div>
+          ) : (
+            ""
+          )}
         </div>
         <div className="price">
           <h1>00,000đ</h1>
@@ -114,5 +122,3 @@ const CartItem = () => {
     </div>
   );
 };
-
-export default CartPage;

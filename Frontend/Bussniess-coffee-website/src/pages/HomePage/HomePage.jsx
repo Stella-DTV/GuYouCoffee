@@ -1,10 +1,29 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./HomePage.scss";
 import { IoIosArrowDroprightCircle } from "react-icons/io";
 import FlipCard from "@/components/FlipCard/FlipCard";
 import TestimonialCarousel from "@/components/TestimonialCarousel/TestimonialCarousel";
+import { useNavigate } from "react-router-dom";
+import { getCoffeeMixByCategory } from "@/services/CoffeeMixService";
 
 function HomePage() {
+  const [coffeeList, setCoffeeList] = useState([]);
+  const navigate = useNavigate();
+
+  const getCoffeeList = async () => {
+    try {
+      const res = await getCoffeeMixByCategory("", 6);
+      setCoffeeList(res);
+    } catch (e) {
+      console.error("Lỗi lấy danh sách Coffee", e);
+      throw e;
+    }
+  };
+
+  useEffect(() => {
+    getCoffeeList();
+  }, []);
+
   return (
     <div className="mt-[82px] home-container">
       <div className="h-banner">
@@ -121,9 +140,11 @@ function HomePage() {
         <h3>Gợi ý những hương vị yêu thích dành riêng cho bạn</h3>
         <div className="coffee-list-items">
           {/* <div className="coffee-item"> */}
-          {[...Array(6)].map((_, index) => (
-            <FlipCard key={index} />
-          ))}
+          {coffeeList.map((coffee) =>
+            coffee ? (
+              <FlipCard key={coffee.coffeeMixId} coffee={coffee} />
+            ) : null
+          )}
           {/* </div> */}
         </div>
 
