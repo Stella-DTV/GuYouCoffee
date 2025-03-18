@@ -9,6 +9,7 @@ public class MappingProfile : Profile
 {
     public MappingProfile()
     {
+        // IdentityUser and User Mappings
         CreateMap<IdentityUser, UserDTO>().ReverseMap();
         CreateMap<User, UserDTO>().ReverseMap();
         CreateMap<User, UserResponse>().ReverseMap();
@@ -51,9 +52,14 @@ public class MappingProfile : Profile
         CreateMap<Order, OrderDto>().ReverseMap();
         CreateMap<Order, CreateOrderRequest>().ReverseMap();
         CreateMap<OrderDto, CreateOrderRequest>().ReverseMap();
+
         // OrderDetail
-        CreateMap<OrderDetail, OrderDetailDTO>().ReverseMap();
-        CreateMap<OrderDetail,CreateOrderDetailRequest>().ReverseMap();
+        CreateMap<OrderDetail, OrderDetailDTO>()
+            .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.CoffeeMix != null ? src.CoffeeMix.Name : null)) // Map Name from CoffeeMix
+            .ForMember(dest => dest.FinalImagePath, opt => opt.MapFrom(src => src.Packaging != null ? src.Packaging.FinalImagePath : null)) // Map FinalImagePath from Packaging
+            .ReverseMap();
+        CreateMap<OrderDetail, CreateOrderDetailRequest>().ReverseMap();
+
         // Packaging
         CreateMap<Packaging, PackagingDto>()
             .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.Category.Name))

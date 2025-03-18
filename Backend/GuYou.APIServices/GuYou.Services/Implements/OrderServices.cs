@@ -119,5 +119,29 @@ namespace GuYou.Services.Implements
         {
             return await _orderRepository.GetTotalSoldOrdersAsync();
         }
+        public async Task<object> GetOrderStatisticsAsync(int? day, int? month, int? year)
+        {
+            try
+            {
+                // Call the repository method
+                var statistics = await _orderRepository.GetOrderStatisticsAsync(day, month, year);
+
+                // Optionally, add some extra business logic or formatting if needed
+                return new
+                {
+                    Message = "Order statistics retrieved successfully",
+                    Data = statistics
+                };
+            }
+            catch (Exception ex)
+            {
+                // Handle any exceptions that occur
+                return new
+                {
+                    Message = "An error occurred while retrieving order statistics",
+                    Error = ex.Message
+                };
+            }
+        }
     }
 }

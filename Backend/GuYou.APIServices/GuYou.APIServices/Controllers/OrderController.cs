@@ -151,5 +151,13 @@ namespace GuYou.APIServices.Controllers
                 return StatusCode(500, ex.Message);
             }
         }
+        [HttpGet("statistics")]
+        public async Task<IActionResult> GetOrderStatistics([FromQuery] int? day, [FromQuery] int? month, [FromQuery] int? year)
+        {
+            var result = await _orderService.GetOrderStatisticsAsync(day, month, year);
+
+            // Check for success and return appropriate response
+            return Ok(result);
         }
     }
+}

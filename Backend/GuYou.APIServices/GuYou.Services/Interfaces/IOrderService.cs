@@ -20,6 +20,7 @@ namespace GuYou.Services.Interfaces
         Task<PagedResult<OrderDto>> GetPagedOrdersAsync(PageRequest pageRequest);
         Task<List<OrderDto>> GetNearbyDayOrdersAsync(); // New method
         Task<int> GetTotalSoldOrdersAsync(); // New method
+        Task<object> GetOrderStatisticsAsync(int? day, int? month, int? year);
     }
 
 }
