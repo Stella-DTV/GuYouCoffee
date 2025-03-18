@@ -16,5 +16,12 @@ namespace GuYou.Contracts.DTOs
         public string? Name { get; set; }
         public string? Note { get; set; }
     }
-
+    public class CreateShippingDetailRequest
+    {
+        public string Address { get; set; }
+        public string City { get; set; }
+        public string PhoneNumber { get; set; }
+        public string? Name { get; set; }
+        public string? Note { get; set; }
+    }
 }

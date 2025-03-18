@@ -39,7 +39,7 @@ namespace GuYou.Services.Implements
             return _mapper.Map<ShippingDetailDto>(shippingDetailEntity);
         }
 
-        public async Task<ShippingDetailDto> CreateShippingDetailAsync(ShippingDetailDto newShippingDetailDto)
+        public async Task<ShippingDetailDto> CreateShippingDetailAsync(CreateShippingDetailRequest newShippingDetailDto)
         {
             try
             {

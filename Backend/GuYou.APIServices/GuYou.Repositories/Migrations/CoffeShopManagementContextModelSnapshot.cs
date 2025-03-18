@@ -481,9 +481,7 @@ namespace GuYou.Repositories.Migrations
 
                     b.HasIndex("CategoryId");
 
-                    b.HasIndex("StickerId")
-                        .IsUnique()
-                        .HasFilter("[StickerId] IS NOT NULL");
+                    b.HasIndex("StickerId");
 
                     b.ToTable("Packaging");
                 });
@@ -1048,8 +1046,8 @@ namespace GuYou.Repositories.Migrations
                         .OnDelete(DeleteBehavior.Cascade);
 
                     b.HasOne("Sticker", "Sticker")
-                        .WithOne("Packaging")
-                        .HasForeignKey("GuYou.Repositories.Models.Packaging", "StickerId")
+                        .WithMany("Packagings")
+                        .HasForeignKey("StickerId")
                         .OnDelete(DeleteBehavior.NoAction);
 
                     b.Navigation("Category");
@@ -1231,8 +1229,7 @@ namespace GuYou.Repositories.Migrations
 
             modelBuilder.Entity("Sticker", b =>
                 {
-                    b.Navigation("Packaging")
-                        .IsRequired();
+                    b.Navigation("Packagings");
                 });
 #pragma warning restore 612, 618
         }

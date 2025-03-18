@@ -194,49 +194,6 @@ namespace GuYou.Services.Implements
                         }
                     }
                 }
-                // Ensure existingCoffeeMix.CoffeeMixDetails is initialized
-                if (existingCoffeeMix.CoffeeMixDetails == null)
-                {
-                    existingCoffeeMix.CoffeeMixDetails = new List<CoffeeMixDetail>();
-                }
-
-                // Handle CoffeeMixDetails manually
-                if (request.CoffeeMixDetails != null && request.CoffeeMixDetails.Any())
-                {
-                    foreach (var detailRequest in request.CoffeeMixDetails)
-                    {
-                        // Find the matching detail in the existing collection
-                        var existingDetail = existingCoffeeMix.CoffeeMixDetails.FirstOrDefault(cmd => cmd.CoffeeMixDetailId == (int)detailRequest.CoffeeMixDetailId);
-
-                        if (existingDetail != null)
-                        {
-                            // Check for changes and update the existing detail
-                            bool hasChanges = existingDetail.CoffeeBeanId != detailRequest.CoffeeBeanId ||
-                                              existingDetail.Percentage != detailRequest.Percentage;
-
-                            if (hasChanges)
-                            {
-                                existingDetail.CoffeeBeanId = detailRequest.CoffeeBeanId;
-                                existingDetail.Percentage = detailRequest.Percentage;
-
-                                // Save changes for the individual detail
-                                await _coffeeMixDetailRepository.UpdateAsync(existingDetail);
-                            }
-                        }
-                        else
-                        {
-                            // Add a new detail if it doesn't exist
-                            var newDetail = new CoffeeMixDetail
-                            {
-                                CoffeeBeanId = detailRequest.CoffeeBeanId,
-                                Percentage = detailRequest.Percentage
-                            };
-                            existingCoffeeMix.CoffeeMixDetails.Add(newDetail);
-                        }
-                    }
-                }
-
-
 
                 // Update metadata
                 existingCoffeeMix.LastUpdatedBy = _userContextService.GetCurrentUserId();

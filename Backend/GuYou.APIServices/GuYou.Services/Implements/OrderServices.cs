@@ -20,7 +20,7 @@ namespace GuYou.Services.Implements
         private readonly IUserContextService _userContextService;
         private readonly ITimeService _timeService;
 
-        public OrderServices(OrderRepository orderRepository, IMapper mapper, IUserContextService userContextService, ITimeService timeService)
+        public OrderServices( OrderRepository orderRepository, IMapper mapper, IUserContextService userContextService, ITimeService timeService)
         {
             _orderRepository = orderRepository;
             _mapper = mapper;

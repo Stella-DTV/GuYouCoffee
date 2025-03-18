@@ -145,9 +145,9 @@ namespace GuYou.Repositories.DbContext
 
             builder.Entity<Packaging>()
                 .HasOne(p => p.Sticker)
-                .WithOne(s => s.Packaging)
-                .HasForeignKey<Packaging>(p => p.StickerId)
-                .OnDelete(DeleteBehavior.NoAction);  // Adjust as needed to avoid multiple cascade paths
+                .WithMany(s => s.Packagings) // Sticker can have many Packagings
+                .HasForeignKey(p => p.StickerId) // Packaging references Sticker by StickerId
+                .OnDelete(DeleteBehavior.NoAction); // Avoid cascade delete to protect related data
 
             builder.Entity<Packaging>()
                 .HasOne(p => p.Category)
@@ -158,6 +158,7 @@ namespace GuYou.Repositories.DbContext
                 .HasOne(s => s.Category)
                 .WithMany(c => c.Stickers)
                 .HasForeignKey(s => s.CategoryId);
+
 
 
             // Configuration for Category entity relationships

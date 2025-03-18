@@ -20,7 +20,7 @@ namespace GuYou.APIServices.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<PagedResult<OrderDetailDto>>> GetPagedOrderDetails([FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 10)
+        public async Task<ActionResult<PagedResult<OrderDetailDTO>>> GetPagedOrderDetails([FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 10)
         {
             try
             {
@@ -35,7 +35,7 @@ namespace GuYou.APIServices.Controllers
         }
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<OrderDetailDto>> GetOrderDetailById(int id)
+        public async Task<ActionResult<OrderDetailDTO>> GetOrderDetailById(int id)
         {
             try
             {
@@ -53,7 +53,7 @@ namespace GuYou.APIServices.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<OrderDetailDto>> CreateOrderDetail([FromBody] OrderDetailDto newOrderDetail)
+        public async Task<ActionResult<OrderDetailDTO>> CreateOrderDetail([FromBody] CreateOrderDetailRequest newOrderDetail)
         {
             try
             {
@@ -67,7 +67,7 @@ namespace GuYou.APIServices.Controllers
         }
 
         [HttpPut]
-        public async Task<IActionResult> UpdateOrderDetail([FromBody] OrderDetailDto updatedOrderDetail)
+        public async Task<IActionResult> UpdateOrderDetail([FromBody] OrderDetailDTO updatedOrderDetail)
         {
             try
             {

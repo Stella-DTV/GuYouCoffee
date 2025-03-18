@@ -44,6 +44,11 @@ namespace GuYou.Services.Implements
             var packagingEntity = await _packagingRepository.GetByIdAsync(id);
             return _mapper.Map<PackagingDto>(packagingEntity);
         }
+        public async Task<PackagingDto> GetDefaultPackaging()
+        {
+            var packagingEntity = await _packagingRepository.GetDefaultAsync();
+            return _mapper.Map<PackagingDto>(packagingEntity);
+        }
 
         public async Task<PackagingDto> CreatePackagingAsync(CreatePackagingRequest newPackagingDto, IFormFile finalImage)
         {
@@ -51,7 +56,7 @@ namespace GuYou.Services.Implements
             {
                 var newPackaging = _mapper.Map<Packaging>(newPackagingDto);
 
-                var sticker = await _stickerRepository.GetByIdAsync((int)newPackaging.StickerId);
+                var sticker = await _stickerRepository.GetByIdAsyncWithTracking((int)newPackaging.StickerId);
                 if (sticker == null)
                 {
                     throw new Exception("Sticker not found");
@@ -63,8 +68,6 @@ namespace GuYou.Services.Implements
                     var imagePath = await _azureBlobService.UploadImageAsync(finalImage);
                     newPackaging.FinalImagePath = imagePath;
                 }
-
-                newPackaging.Sticker = sticker;
                 newPackaging.isDefault = false;
                 var createdPackaging = await _packagingRepository.CreateAsync(newPackaging);
                 return _mapper.Map<PackagingDto>(createdPackaging);

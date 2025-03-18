@@ -59,6 +59,7 @@ namespace GuYou.Repositories.Repositories.Implements
 
         public async Task<bool> UpdateAsync(T entity)
         {
+           
             var tracker = _context.Attach(entity);
             tracker.State = EntityState.Modified;
             return await _context.SaveChangesAsync() > 0? true : false;
@@ -95,6 +96,13 @@ namespace GuYou.Repositories.Repositories.Implements
             {
                 _context.Entry(entity).State = EntityState.Detached;
             }
+            return entity;
+        }
+
+        public async Task<T> GetByIdAsyncWithTracking(int id)
+        {
+            var entity = await _context.Set<T>().FindAsync(id);
+            _context.Attach(entity);
             return entity;
         }
 

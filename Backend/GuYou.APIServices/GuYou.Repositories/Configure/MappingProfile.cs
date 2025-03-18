@@ -33,7 +33,6 @@ public class MappingProfile : Profile
         CreateMap<CreateCoffeeMixRequest, CoffeeMix>()
             .ForMember(dest => dest.CoffeeMixDetails, opt => opt.MapFrom(src => src.CoffeeMixDetails));
         CreateMap<CoffeeMixUpdateRequest, CoffeeMix>()
-            .ForMember(dest => dest.CoffeeMixDetails, opt => opt.MapFrom(src => src.CoffeeMixDetails))
             .ForMember(dest => dest.Reviews, opt => opt.Ignore());
 
         // CoffeeMixDetail
@@ -53,8 +52,8 @@ public class MappingProfile : Profile
         CreateMap<Order, CreateOrderRequest>().ReverseMap();
         CreateMap<OrderDto, CreateOrderRequest>().ReverseMap();
         // OrderDetail
-        CreateMap<OrderDetail, OrderDetailDto>().ReverseMap();
-
+        CreateMap<OrderDetail, OrderDetailDTO>().ReverseMap();
+        CreateMap<OrderDetail,CreateOrderDetailRequest>().ReverseMap();
         // Packaging
         CreateMap<Packaging, PackagingDto>()
             .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.Category.Name))
@@ -69,6 +68,7 @@ public class MappingProfile : Profile
 
         // ShippingDetail
         CreateMap<ShippingDetail, ShippingDetailDto>().ReverseMap();
+        CreateMap<ShippingDetail, CreateShippingDetailRequest>().ReverseMap();
 
         // Sticker
         CreateMap<Sticker, StickerDTO>()

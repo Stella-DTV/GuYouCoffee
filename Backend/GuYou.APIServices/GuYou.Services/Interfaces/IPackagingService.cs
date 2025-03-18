@@ -17,6 +17,7 @@ namespace GuYou.Services.Interfaces
         Task<PackagingDto> GetPackagingByIdAsync(int id);
         Task<PackagingDto> CreatePackagingAsync(CreatePackagingRequest packagingDto, IFormFile finalImage);
         Task<bool> UpdatePackagingAsync(PackagingDto packagingDto);
+        Task<PackagingDto> GetDefaultPackaging();
         Task<bool> DeletePackagingAsync(int id);
         Task<PagedResult<PackagingDto>> GetPagedPackagingsAsync(PageRequest pageRequest);
     }

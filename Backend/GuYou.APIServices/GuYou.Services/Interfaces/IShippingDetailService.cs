@@ -13,7 +13,7 @@ namespace GuYou.Services.Interfaces
     {
         Task<IEnumerable<ShippingDetailDto>> GetAllShippingDetailsAsync();
         Task<ShippingDetailDto> GetShippingDetailByIdAsync(int id);
-        Task<ShippingDetailDto> CreateShippingDetailAsync(ShippingDetailDto shippingDetailDto);
+        Task<ShippingDetailDto> CreateShippingDetailAsync(CreateShippingDetailRequest shippingDetailDto);
         Task<bool> UpdateShippingDetailAsync(ShippingDetailDto shippingDetailDto);
         Task<bool> DeleteShippingDetailAsync(int id);
         Task<PagedResult<ShippingDetailDto>> GetPagedShippingDetailsAsync(PageRequest pageRequest);

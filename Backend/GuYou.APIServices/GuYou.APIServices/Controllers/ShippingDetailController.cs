@@ -53,7 +53,7 @@ namespace GuYou.APIServices.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<ShippingDetailDto>> CreateShippingDetail([FromBody] ShippingDetailDto newShippingDetail)
+        public async Task<ActionResult<ShippingDetailDto>> CreateShippingDetail([FromBody] CreateShippingDetailRequest newShippingDetail)
         {
             try
             {
