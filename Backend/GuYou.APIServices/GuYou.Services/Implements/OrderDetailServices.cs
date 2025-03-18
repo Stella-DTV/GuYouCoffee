@@ -111,7 +111,10 @@ namespace GuYou.Services.Implements
         {
             try
             {
-                var entity = await _orderDetailRepository.GetByIdAsync(id);
+                var entity = await _orderDetailRepository.GetByIdAsyncWithTracking(id);
+                var order = await _orderRepository.GetByIdAsyncWithTracking(entity.OrderId);
+                order.TotalAmount -= entity.UnitPrice;
+                await _orderRepository.UpdateAsync(order);
                 return await _orderDetailRepository.RemoveAsync(entity);
             }
             catch (Exception ex)
