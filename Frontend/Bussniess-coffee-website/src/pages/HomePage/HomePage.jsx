@@ -148,7 +148,9 @@ function HomePage() {
           {/* </div> */}
         </div>
 
-        <button className="h-btn-try">THỬ NGAY</button>
+        <button className="h-btn-try" onClick={(pre) => navigate("/products")}>
+          THỬ NGAY
+        </button>
       </div>
 
       <div className="h-customer-experience">

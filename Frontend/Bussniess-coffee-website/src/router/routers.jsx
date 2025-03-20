@@ -20,6 +20,7 @@ import CoffeeMixManagement from "@/pages/admin/coffeeMix/CoffeeMixManagement";
 import CartPage from "@/pages/CartPage/CartPage";
 import ConfirmOrderPage from "@/pages/ConfirmOrderPage/ConfirmOrderPage";
 import CustomPage from "@/pages/CustomPage/CustomPage";
+import PaymentCallbackPage from "@/pages/PaymentCallbackPage/PaymentCallbackPage";
 
 export const router = createBrowserRouter([
   {
@@ -167,6 +168,10 @@ export const router = createBrowserRouter([
       {
         path: "custom",
         element: <CustomPage />,
+      },
+      {
+        path: "payment",
+        element: <PaymentCallbackPage />,
       },
     ],
   },

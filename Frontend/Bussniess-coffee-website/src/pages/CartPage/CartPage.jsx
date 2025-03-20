@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "./CartPage.scss";
 import { GiCheckedShield } from "react-icons/gi";
 import { RiDiscountPercentFill } from "react-icons/ri";
@@ -6,20 +6,38 @@ import { FaFacebookSquare, FaInstagramSquare, FaPhone } from "react-icons/fa";
 import { IoMail } from "react-icons/io5";
 import { BiSolidDiscount } from "react-icons/bi";
 import { useNavigate } from "react-router-dom";
+import { getOrderById } from "@/services/OrderService";
 
 function CartPage() {
   const navigate = useNavigate();
+  const [order, setOrder] = useState([]);
+  const [orderDetail, setOrderDetail] = useState([]);
+  let OrderId = localStorage.getItem("orderId");
+
+  const getOrder = async () => {
+    try {
+      const res = await getOrderById(OrderId);
+      setOrder(res);
+      setOrderDetail(res.orderDetails);
+    } catch (error) {
+      console.error("Error fetching Order", error);
+    }
+  };
+
+  useEffect(() => {
+    getOrder();
+  }, []);
   return (
     <div className="mt-[82px] cart-container">
       <img src="/imgs/coffee2.jpeg" alt="img banner" className="banner" />
 
       <div className="cart-main">
-        <h1 className="title">Giỏ hàng (3 sản phẩm)</h1>
+        <h1 className="title">Giỏ hàng ({orderDetail?.length} sản phẩm)</h1>
         <div className="main">
           <div className="product-list">
-            <CartItem type={"cart"} />
-            <CartItem type={"cart"} />
-            <CartItem type={"cart"} />
+            {orderDetail.map((item) => (
+              <CartItem type={"cart"} orderItem={item} />
+            ))}
           </div>
           <div className="order-info">
             <div className="info">
@@ -71,11 +89,25 @@ function CartPage() {
           </div>
           <div className="item">
             <p>Tạm tính:</p>
-            <h3>00,00đ</h3>
+            <h3>
+              {order.totalAmount
+                ? order.totalAmount.toLocaleString("vi-VN", {
+                    style: "currency",
+                    currency: "VND",
+                  })
+                : "Đang cập nhật..."}
+            </h3>
           </div>
           <div className="item">
             <p>Thành tiền:</p>
-            <h2>00,00đ</h2>
+            <h2>
+              {order.totalAmount
+                ? order.totalAmount.toLocaleString("vi-VN", {
+                    style: "currency",
+                    currency: "VND",
+                  })
+                : "Đang cập nhật..."}
+            </h2>
           </div>
         </div>
         <div className="payment-btn" onClick={() => navigate("/order")}>
@@ -88,25 +120,25 @@ function CartPage() {
 
 export default CartPage;
 
-export const CartItem = ({ type }) => {
+export const CartItem = ({ type, orderItem }) => {
+  if (!orderItem) {
+    return null; // Không render nếu không có dữ liệu
+  }
   return (
     <div className="cart-item-container">
       <div className="item-img">
-        <img
-          src="https://thewoods.net.in/wp-content/uploads/2021/02/hotcofee.jpg"
-          alt="item img"
-        />
+        <img src={orderItem?.finalImagePath} alt="item img" />
       </div>
       <div className="item-info">
         <div className="info">
-          <h2>Espresso Blend</h2>
-          <p>250g</p>
-          <p>Bao bì custom</p>
+          <h2>{orderItem?.name}</h2>
+          <p>500g</p>
+          {/* <p>Bao bì custom</p> */}
           {type === "cart" ? (
             <div>
               <span>
                 <button>-</button>
-                <p>1</p>
+                <p>{orderItem.quantity}</p>
                 <button>+</button>
               </span>
               <h3>Xoá</h3>
@@ -116,7 +148,14 @@ export const CartItem = ({ type }) => {
           )}
         </div>
         <div className="price">
-          <h1>00,000đ</h1>
+          <h1>
+            {orderItem.unitPrice
+              ? orderItem.unitPrice.toLocaleString("vi-VN", {
+                  style: "currency",
+                  currency: "VND",
+                })
+              : "Đang cập nhật..."}
+          </h1>
         </div>
       </div>
     </div>

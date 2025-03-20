@@ -47,7 +47,7 @@ export const toggleCoffeeMix = async(coffeeMixId) => {
 
 export const getCoffeeMixByCategory = async (category,pageNumber) => {
     try {
-        const res = await api.get(`/api/coffeemix/filter?category=${encodeURIComponent(category)}&pageNumber=1&pageSize=${pageNumber}`);
+        const res = await api.get(`/api/coffeemix/filter?category=${encodeURIComponent(category)}&pageNumber=1&pageSize=${pageNumber}&isRecommend=true`);
         return res.data.items;
     } catch (error) {
         console.error(`Error fetching Coffee Mix by Category: ${category}`, error);

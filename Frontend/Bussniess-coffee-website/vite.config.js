@@ -10,4 +10,9 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  server: {
+    host: "localhost", // Cố định localhost
+    port: 5175, // Bạn có thể thay đổi cổng nếu cần
+    open: true, // Tùy chọn để tự động mở trình duyệt
+  },
 });
