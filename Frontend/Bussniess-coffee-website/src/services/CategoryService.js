@@ -62,3 +62,13 @@ export const getCategories = async()=>{
         throw e;
      }
 }
+
+export const getCategoriesByType = async(type)=>{
+    try{
+        const res = await api.get(`/api/category/get-by-type-name/${type}`);
+        return res.data;
+     }catch(e){
+        console.error('Lỗi lấy danh sách Category by Type:',e);
+        throw e;
+     }
+}

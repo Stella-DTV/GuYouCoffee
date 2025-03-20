@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import "./FlipCard.scss";
+import { useNavigate } from "react-router-dom";
 
 function FlipCard({ coffee }) {
   const [flipped, setFlipped] = useState(false);
+  const navigate = useNavigate();
 
   return (
     <div
@@ -80,7 +82,11 @@ function FlipCard({ coffee }) {
 
           <h2>{coffee?.name || "Đang tải ..."}</h2>
 
-          <button>Thử ngay</button>
+          <button
+            onClick={(pre) => navigate(`/products/${coffee.coffeeMixId}`)}
+          >
+            Thử ngay
+          </button>
         </div>
       </div>
     </div>

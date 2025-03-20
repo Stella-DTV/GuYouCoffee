@@ -21,10 +21,12 @@ export const CoffeeCard = ({ coffee }) => {
       </p>
       <h3>
         Từ{" "}
-        {coffee.price.toLocaleString("vi-VN", {
-          style: "currency",
-          currency: "VND",
-        })}
+        {coffee.price
+          ? coffee.price.toLocaleString("vi-VN", {
+              style: "currency",
+              currency: "VND",
+            })
+          : "Đang cập nhật"}
       </h3>
     </div>
   );
