@@ -1,13 +1,13 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import "./ProductDetailPage.scss";
 import { useNavigate, useParams } from "react-router-dom";
-import { Avatar, Modal, Rate } from "antd";
+import { Modal, Rate } from "antd";
 import { CoffeeCard } from "@/components/CoffeeCard/CoffeeCard";
 import {
   getCoffeeMixByCategory,
   getCoffeeMixById,
 } from "@/services/CoffeeMixService";
-import { getCategories } from "@/services/CategoryService";
+import { getCategoriesByType } from "@/services/CategoryService";
 import Cookies from "js-cookie";
 import { createOrder, createOrderDetail } from "@/services/OrderService";
 
@@ -21,9 +21,7 @@ function ProductDetailPage() {
   const [quantity, setQuantity] = useState(1);
   const [coffeeList, setCoffeeList] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [order, setOrder] = useState({
-    paymentMethod: "Online Banking",
-  });
+  const order = { paymentMethod: "Online Banking" };
 
   const handleCategoryClick = (category) => {
     if (category === "All") {
@@ -48,7 +46,7 @@ function ProductDetailPage() {
 
   const getfilterList = async () => {
     try {
-      const res = await getCategories();
+      const res = await getCategoriesByType("coffeeMix");
       setFilterList(res);
     } catch (e) {
       console.error("Lỗi lấy danh sách Filter", e);
@@ -73,7 +71,7 @@ function ProductDetailPage() {
         Modal.warning({
           title: "Yêu cầu đăng nhập",
           content: "Vui lòng đăng nhập để thêm sản phẩm vào giỏ hàng.",
-          onOk: () => nav("/sign-in"),
+          onOk: () => navigate("/sign-in"),
         });
         return;
       }
@@ -105,7 +103,7 @@ function ProductDetailPage() {
       console.error("Error adding to cart", e);
       Modal.error({
         title: "Lỗi thêm vào giỏ hàng",
-        content: error.message || "Không thể thêm sản phẩm vào đơn hàng.",
+        content: e.message || "Không thể thêm sản phẩm vào đơn hàng.",
       });
     }
   };
