@@ -643,6 +643,7 @@ const CustomPage = () => {
                 { value: "valentine", label: "Valentine" },
                 { value: "birthday", label: "Birthday" },
                 { value: "thanks", label: "Thanks Giving" },
+                { value: "halloween", label: "Halloween" },
               ]}
             />
           </ConfigProvider>
