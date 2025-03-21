@@ -238,7 +238,7 @@ export const layout4 = {
       id: 2,
       name: "valentine 2",
       imgPath: "/Sticker/valentine_2.png",
-      icon: "/Sticker/icons/valentine_icon_1.png",
+      icon: "/Sticker/icons/valentine_icon_2.png",
     },
     {
       id: 3,
@@ -278,13 +278,33 @@ export const layout4 = {
       id: 2,
       name: "thanks giving 2",
       imgPath: "/Sticker/thanks_2.png",
-      icon: "/Sticker/icons/thanks_icon_1.png",
+      icon: "/Sticker/icons/thanks_icon_2.png",
     },
     {
       id: 3,
       name: "thanks giving 3",
       imgPath: "/Sticker/thanks_3.png",
-      icon: "/Sticker/icons/thanks_icon_1.png",
+      icon: "/Sticker/icons/thanks_icon_3.png",
+    },
+  ],
+  halloween: [
+    {
+      id: 1,
+      name: "halloween 1",
+      imgPath: "/Sticker/halloween_1.png",
+      icon: "/Sticker/icons/halloween_icon_1.png",
+    },
+    {
+      id: 2,
+      name: "halloween 2",
+      imgPath: "/Sticker/halloween_2.png",
+      icon: "/Sticker/icons/halloween_icon_2.png",
+    },
+    {
+      id: 3,
+      name: "halloween 3",
+      imgPath: "/Sticker/halloween_3.png",
+      icon: "/Sticker/icons/halloween_icon_3.png",
     },
   ],
 };
