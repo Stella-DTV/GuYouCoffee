@@ -8,20 +8,43 @@ import { getCoffeeMixByCategory } from "@/services/CoffeeMixService";
 
 function HomePage() {
   const [coffeeList, setCoffeeList] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
   const navigate = useNavigate();
 
   const getCoffeeList = async () => {
+    setIsLoading(true);
     try {
       const res = await getCoffeeMixByCategory("", 6);
       setCoffeeList(res);
     } catch (e) {
       console.error("Lỗi lấy danh sách Coffee", e);
-      throw e;
+    } finally {
+      setIsLoading(false);
     }
   };
 
   useEffect(() => {
     getCoffeeList();
+  }, []);
+
+  // Preload images
+  useEffect(() => {
+    const preloadImages = () => {
+      const imageUrls = [
+        "/icons/coffee.png",
+        "/icons/box.png",
+        "/icons/quality.png",
+        "./imgs/story1.png",
+        "./imgs/story2.png",
+      ];
+
+      imageUrls.forEach((url) => {
+        const img = new Image();
+        img.src = url;
+      });
+    };
+
+    preloadImages();
   }, []);
 
   return (
@@ -41,7 +64,15 @@ function HomePage() {
         <h1>Vì sao bạn sẽ yêu thích chúng tôi?</h1>
         <div>
           <span>
-            <img src="/icons/coffee.png" alt="coffee" />
+            <img
+              src="/icons/coffee.png"
+              alt="coffee"
+              loading="eager"
+              onError={(e) => {
+                e.target.onerror = null;
+                e.target.src = "/icons/coffee.png"; // Retry loading with same path
+              }}
+            />
             <h3>Tự chọn tỉ lệ hạt</h3>
             <p>
               Thỏa sức sáng tạo blend cà phê với những loại hạt rang xay cao cấp
@@ -50,7 +81,15 @@ function HomePage() {
             </p>
           </span>
           <span>
-            <img src="/icons/box.png" alt="box" />
+            <img
+              src="/icons/box.png"
+              alt="box"
+              loading="eager"
+              onError={(e) => {
+                e.target.onerror = null;
+                e.target.src = "/icons/box.png"; // Retry loading with same path
+              }}
+            />
             <h3>Bao Bì Cá Nhân Hoá</h3>
             <p>
               Không chỉ là cà phê, mà còn là câu chuyện của bạn. Chúng tôi cung
@@ -59,7 +98,15 @@ function HomePage() {
             </p>
           </span>
           <span>
-            <img src="/icons/quality.png" alt="quality" />
+            <img
+              src="/icons/quality.png"
+              alt="quality"
+              loading="eager"
+              onError={(e) => {
+                e.target.onerror = null;
+                e.target.src = "/icons/quality.png"; // Retry loading with same path
+              }}
+            />
             <h3>Chất Lượng Thượng Hạng</h3>
             <p>
               Chúng tôi cam kết sử dụng những hạt cà phê chất lượng nhất, được
@@ -83,11 +130,11 @@ function HomePage() {
               Tây Nguyên, một giấc mơ lớn bắt đầu chớm nở. GuYou không chỉ là
               một thương hiệu cà phê, mà là sự kết tinh từ tình yêu và niềm đam
               mê dành cho từng hạt cà phê nguyên chất của người sáng lập. Với
-              mong muốn mang đến cho mọi người những tách cà phê thực sự “sạch”
+              mong muốn mang đến cho mọi người những tách cà phê thực sự "sạch"
               nguyên bản và đậm đà hương vị của tự nhiên, GuYou ra đời như một
               hành trình kết nối giữa thiên nhiên, con người và niềm tự hào về
               những giá trị truyền thống. Năm 2024, GuYou quyết định làm điều mà
-              không nhiều thương hiệu dám làm: Cho phép khách hàng tự “mix” cà
+              không nhiều thương hiệu dám làm: Cho phép khách hàng tự "mix" cà
               phê theo tỉ lệ mong muốn, để mỗi tách cà phê mang đậm dấu ấn cá
               nhân. Từ những bước đi nhỏ bé, GuYou không ngừng lớn mạnh. Đó là
               hành trình dài từ tình yêu với cà phê, với đất mẹ Tây Nguyên và
@@ -99,10 +146,26 @@ function HomePage() {
               Xem thêm
             </span>
           </div>
-          <img src="./imgs/story1.png" alt="story1" />
+          <img
+            src="./imgs/story1.png"
+            alt="story1"
+            loading="eager"
+            onError={(e) => {
+              e.target.onerror = null;
+              e.target.src = "./imgs/story1.png"; // Retry loading with same path
+            }}
+          />
         </div>
         <div className="h-story">
-          <img src="./imgs/story2.png" alt="story2" />
+          <img
+            src="./imgs/story2.png"
+            alt="story2"
+            loading="eager"
+            onError={(e) => {
+              e.target.onerror = null;
+              e.target.src = "./imgs/story2.png"; // Retry loading with same path
+            }}
+          />
           <div>
             <div>
               <h2>Sứ mệnh</h2>
@@ -129,7 +192,7 @@ function HomePage() {
       <div className="h-title h-title-2">LỰU CHỌN Ở BẠN</div>
 
       <div className="h-intro-coffee">
-        <h2>“Mix” Cà phê theo sở thích</h2>
+        <h2>"Mix" Cà phê theo sở thích</h2>
         <p>
           Tính năng mix cà phê theo sở thích cho phép khách hàng tuỳ chỉnh tỉ lệ
           giữa các loại hạt cà phê như robusta, arabica và culi . Khách hàng có
@@ -139,16 +202,18 @@ function HomePage() {
         </p>
         <h3>Gợi ý những hương vị yêu thích dành riêng cho bạn</h3>
         <div className="coffee-list-items">
-          {/* <div className="coffee-item"> */}
-          {coffeeList.map((coffee) =>
-            coffee ? (
-              <FlipCard key={coffee.coffeeMixId} coffee={coffee} />
-            ) : null
+          {isLoading ? (
+            <div className="loading-container">Đang tải dữ liệu...</div>
+          ) : (
+            coffeeList.map((coffee) =>
+              coffee ? (
+                <FlipCard key={coffee.coffeeMixId} coffee={coffee} />
+              ) : null
+            )
           )}
-          {/* </div> */}
         </div>
 
-        <button className="h-btn-try" onClick={(pre) => navigate("/products")}>
+        <button className="h-btn-try" onClick={() => navigate("/products")}>
           THỬ NGAY
         </button>
       </div>

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import "./AdminDashboard.scss";
 import {
   Bar,
@@ -9,7 +9,7 @@ import {
   Pie,
   PieChart,
   Rectangle,
-  ResponsiveContainer,
+  // ResponsiveContainer,
   Tooltip as ChartTooltip,
   XAxis,
   YAxis,
@@ -66,13 +66,36 @@ function AdminDashboard() {
   const [selectedItem, setSelectedItem] = useState("week1");
 
   const [barChartData, setBarChartData] = useState([
-    { name: "Thứ 2", "Số giao dịch": 3, "Doanh thu": 31200000 },
-    { name: "Thứ 3", "Số giao dịch": 5, "Doanh thu": 4500000 },
-    { name: "Thứ 4", "Số giao dịch": 2, "Doanh thu": 2100000 },
-    { name: "Thứ 5", "Số giao dịch": 4, "Doanh thu": 3800000 },
-    { name: "Thứ 6", "Số giao dịch": 6, "Doanh thu": 5200000 },
-    { name: "Thứ 7", "Số giao dịch": 8, "Doanh thu": 6300000 },
-    { name: "Chủ nhật", "Số giao dịch": 7, "Doanh thu": 5800000 },
+    { name: "01", "Số giao dịch": 12, "Doanh thu": 15000000 },
+    { name: "02", "Số giao dịch": 8, "Doanh thu": 9800000 },
+    { name: "03", "Số giao dịch": 15, "Doanh thu": 17500000 },
+    { name: "04", "Số giao dịch": 7, "Doanh thu": 8000000 },
+    { name: "05", "Số giao dịch": 10, "Doanh thu": 12000000 },
+    { name: "06", "Số giao dịch": 9, "Doanh thu": 11000000 },
+    { name: "07", "Số giao dịch": 11, "Doanh thu": 14000000 },
+    { name: "08", "Số giao dịch": 14, "Doanh thu": 16000000 },
+    { name: "09", "Số giao dịch": 6, "Doanh thu": 7500000 },
+    { name: "10", "Số giao dịch": 13, "Doanh thu": 15500000 },
+    { name: "11", "Số giao dịch": 5, "Doanh thu": 6900000 },
+    { name: "12", "Số giao dịch": 8, "Doanh thu": 9300000 },
+    { name: "13", "Số giao dịch": 16, "Doanh thu": 19000000 },
+    { name: "14", "Số giao dịch": 9, "Doanh thu": 11200000 },
+    { name: "15", "Số giao dịch": 12, "Doanh thu": 14800000 },
+    { name: "16", "Số giao dịch": 10, "Doanh thu": 13000000 },
+    { name: "17", "Số giao dịch": 7, "Doanh thu": 8200000 },
+    { name: "18", "Số giao dịch": 14, "Doanh thu": 16500000 },
+    { name: "19", "Số giao dịch": 11, "Doanh thu": 13800000 },
+    { name: "20", "Số giao dịch": 9, "Doanh thu": 11000000 },
+    { name: "21", "Số giao dịch": 13, "Doanh thu": 15700000 },
+    { name: "22", "Số giao dịch": 10, "Doanh thu": 12900000 },
+    { name: "23", "Số giao dịch": 8, "Doanh thu": 9500000 },
+    { name: "24", "Số giao dịch": 14, "Doanh thu": 16200000 },
+    { name: "25", "Số giao dịch": 12, "Doanh thu": 14500000 },
+    { name: "26", "Số giao dịch": 10, "Doanh thu": 12700000 },
+    { name: "27", "Số giao dịch": 15, "Doanh thu": 17600000 },
+    { name: "28", "Số giao dịch": 9, "Doanh thu": 11300000 },
+    { name: "29", "Số giao dịch": 11, "Doanh thu": 13600000 },
+    { name: "30", "Số giao dịch": 13, "Doanh thu": 15500000 },
   ]);
 
   const [topSellProduct, setTopSellProduct] = useState([

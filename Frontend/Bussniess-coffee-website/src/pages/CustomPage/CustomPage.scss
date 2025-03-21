@@ -31,6 +31,8 @@
                 // overflow-y: scroll;
                 .custom-p{
                     font-size: 16px;
+                    color: black;
+                    padding: 0 15px;
                 }
                 
             }
@@ -53,6 +55,114 @@
                 opacity: .6;
             }
         }
+                .type-custom {
+                    display: flex;
+                    margin-top: 1rem;
+                    gap: 1rem;
+                    justify-content: center;
+                    // background-color: lightblue;
+        
+                    .type-item {
+                        padding-bottom: 1rem;
+                        padding-top: .2rem;
+                        width: 30%;
+                        height: 200px;
+                        border: 2px solid #B9B9B9;
+                        border-radius: 5px;
+                        display: flex;
+                        flex-direction: column;
+                        color: black;
+                        justify-content: space-between;
+                        cursor: pointer;
+                        span{
+                            height: 80%;
+                            width: 100%;
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+
+                            img{
+                                height: 100%;
+                            }
+                            
+                        }
+                        h1{
+                            font-weight: 700;
+                            font-size: 16px;
+                            text-align: center;
+                            // margin-top: 1rem;
+                        }
+                        
+                    }
+                    .selected {
+                        border-color: base.$primary-color;
+                        color: base.$primary-color;
+                    }
+                }
+                .color-grid{
+                    display: flex;
+                    gap: .7rem;
+                }
+                .pattern-stylels-ls{
+                    display: flex;
+                    gap: .7rem;
+                    margin-top: .5rem;
+                    .pattern-style-item{
+                        border-radius: 50%;
+                        width: 50px;
+                        height: 50px;
+                        border: 1px #666666 solid;
+                        cursor: pointer;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                    }
+                }
+                .sticker-grid{
+                    display: flex;
+                    .sticker-item{
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        border-radius: 50%;
+                        border: 1px solid #666666;
+                    }
+                }
+        .customm-price{
+            color: black;
+            // background-color: lightblue;
+            width: 50%;
+            display: flex;
+            gap: 5px;
+            flex-direction: column;
+            margin-left: 1rem;
+            span{
+                display: flex;
+                justify-content: space-between;
+                p{
+                    font-weight: 700;
+                    font-size: 18px;
+                }
+                h2{
+                    font-size: 18px;
+                    font-weight: 600;
+                }
+
+                .item{
+                    display: flex;
+                    gap: 12px;
+                }
+                
+            }
+            .total{
+                margin-top: 10px;
+                color: base.$primary-color;
+                p,h2{
+                    font-weight: 800;
+                    font-size: 23px;
+                }
+            }
+        }
     }
 }
 
@@ -62,6 +172,7 @@
     gap: 1rem;
     align-items: center;
     margin-top: 1rem;
+    color: black;
 
     .coffee-bean-wrapper {
         // background-color: lightblue;
