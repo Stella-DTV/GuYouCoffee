@@ -8,7 +8,7 @@
   background-color: base.$color-primary-2;
 
   .h-banner {
-    background-image: url("public/imgs/banner.png");
+    background-image: url("/imgs/banner.png");
     height: 615px;
     width: 100%;
     background-size: cover;
@@ -134,14 +134,14 @@
     align-items: center;
 
     text-align: center;
-    background-image: url("/public/imgs/coffee1.png");
+    background-image: url("/imgs/coffee1.png");
     background-position: bottom;
     background-size: cover;
   }
 
   .h-title-2 {
     background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.3)),
-      url("/public/imgs/coffee2.png");
+      url("/imgs/coffee2.png");
     background-position: center;
     // background-color: lawngreen;
   }
