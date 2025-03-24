@@ -21,6 +21,7 @@ import CartPage from "@/pages/CartPage/CartPage";
 import ConfirmOrderPage from "@/pages/ConfirmOrderPage/ConfirmOrderPage";
 import CustomPage from "@/pages/CustomPage/CustomPage";
 import PaymentCallbackPage from "@/pages/PaymentCallbackPage/PaymentCallbackPage";
+import JourneyPage from "@/pages/JourneyPage/JourneyPage";
 
 export const router = createBrowserRouter([
   {
@@ -57,6 +58,10 @@ export const router = createBrowserRouter([
       {
         path: "products/:productID",
         element: <ProductDetailPage />,
+      },
+      {
+        path: "journey",
+        element: <JourneyPage />,
       },
     ],
   },

@@ -129,6 +129,11 @@
             opacity: .6;
         }
     }
+        .payment-btn.disabled {
+            background-color: gray;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
 }
 }
 

@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import "./CartPage.scss";
 import { GiCheckedShield } from "react-icons/gi";
-import { RiDiscountPercentFill } from "react-icons/ri";
+// import { RiDiscountPercentFill } from "react-icons/ri";
 import { FaFacebookSquare, FaInstagramSquare, FaPhone } from "react-icons/fa";
 import { IoMail } from "react-icons/io5";
 import { BiSolidDiscount } from "react-icons/bi";
@@ -10,15 +10,15 @@ import { getOrderById } from "@/services/OrderService";
 
 function CartPage() {
   const navigate = useNavigate();
-  const [order, setOrder] = useState([]);
+  const [order, setOrder] = useState({});
   const [orderDetail, setOrderDetail] = useState([]);
   let OrderId = localStorage.getItem("orderId");
 
   const getOrder = async () => {
     try {
       const res = await getOrderById(OrderId);
-      setOrder(res);
-      setOrderDetail(res.orderDetails);
+      setOrder(res || {});
+      setOrderDetail(res?.orderDetails || []);
     } catch (error) {
       console.error("Error fetching Order", error);
     }
@@ -27,19 +27,26 @@ function CartPage() {
   useEffect(() => {
     getOrder();
   }, []);
+
   return (
     <div className="mt-[82px] cart-container">
-      <img src="/imgs/coffee2.jpeg" alt="img banner" className="banner" />
+      <img src="/imgs/coffee2.png" alt="img banner" className="banner" />
 
       <div className="cart-main">
-        <h1 className="title">Giỏ hàng ({orderDetail?.length} sản phẩm)</h1>
+        <h1 className="title">
+          Giỏ hàng ({orderDetail?.length || 0} sản phẩm)
+        </h1>
         <div className="main">
           <div className="product-list">
-            {orderDetail.map((item) => (
-              <CartItem type={"cart"} orderItem={item} />
-            ))}
+            {orderDetail && orderDetail.length > 0 ? (
+              orderDetail.map((item, index) => (
+                <CartItem key={index} type={"cart"} orderItem={item} />
+              ))
+            ) : (
+              <p>Không có sản phẩm trong giỏ hàng</p>
+            )}
           </div>
-          <div className="order-info">
+          <div className="order-info" style={{ marginTop: "-4rem" }}>
             <div className="info">
               <h2>GuYou xin cam kết</h2>
               <span>
@@ -90,27 +97,34 @@ function CartPage() {
           <div className="item">
             <p>Tạm tính:</p>
             <h3>
-              {order.totalAmount
+              {order?.totalAmount
                 ? order.totalAmount.toLocaleString("vi-VN", {
                     style: "currency",
                     currency: "VND",
                   })
-                : "Đang cập nhật..."}
+                : "0 ₫"}
             </h3>
           </div>
           <div className="item">
             <p>Thành tiền:</p>
             <h2>
-              {order.totalAmount
+              {order?.totalAmount
                 ? order.totalAmount.toLocaleString("vi-VN", {
                     style: "currency",
                     currency: "VND",
                   })
-                : "Đang cập nhật..."}
+                : "0 ₫"}
             </h2>
           </div>
         </div>
-        <div className="payment-btn" onClick={() => navigate("/order")}>
+        <div
+          className={`payment-btn ${
+            orderDetail.length === 0 ? "disabled" : ""
+          }`}
+          onClick={() => {
+            if (orderDetail.length > 0) navigate("/order");
+          }}
+        >
           THANH TOÁN NGAY
         </div>
       </div>

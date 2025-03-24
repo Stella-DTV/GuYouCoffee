@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Cookies from "js-cookie";
 import { FaRegUserCircle } from "react-icons/fa";
@@ -7,42 +7,12 @@ import { MdOutlineSpaceDashboard, MdLogout } from "react-icons/md";
 import { BiPurchaseTagAlt } from "react-icons/bi";
 import { IoSettingsOutline } from "react-icons/io5";
 import "./Header.scss";
-import { getOrderById } from "@/services/OrderService";
-import { Badge } from "antd";
 
 function Header() {
   const navigate = useNavigate();
   const [userData, setUserData] = useState(null);
   const [showDropdown, setShowDropdown] = useState(false);
   const user = Cookies.get("userData");
-
-  // const [orderDetail, setOrderDetail] = useState([]);
-  // const OrderId = localStorage.getItem("orderId");
-
-  // const getOrder = async () => {
-  //   try {
-  //     const res = await getOrderById(OrderId);
-  //     setOrderDetail(res.orderDetails);
-  //   } catch (error) {
-  //     console.error("Error fetching Order", error);
-  //   }
-  // };
-  const getOrder = async () => {
-    if (!OrderId) {
-      console.warn("No orderId found in localStorage");
-      return;
-    }
-    try {
-      const res = await getOrderById(OrderId);
-      setOrderDetail(res.orderDetails);
-    } catch (error) {
-      console.error("Error fetching Order", error);
-    }
-  };
-
-  // useEffect(() => {
-  //   getOrder();
-  // }, []);
 
   useEffect(() => {
     setUserData(user ? JSON.parse(user) : null);
@@ -121,7 +91,9 @@ function Header() {
         <span className="h-item" onClick={() => handleNavigate("/products")}>
           Sản phẩm
         </span>
-        <span className="h-item">Hành trình</span>
+        <span className="h-item" onClick={() => handleNavigate("/journey")}>
+          Hành trình
+        </span>
         {/* <span className="h-item">Liên Hệ</span> */}
       </div>
 
