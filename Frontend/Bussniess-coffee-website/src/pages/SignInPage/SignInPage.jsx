@@ -1,26 +1,22 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import "./SignInPage.scss";
-import { Button, Form, Input, message, Modal } from "antd";
+import { Form, Input, message, Modal } from "antd";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
 import Cookies from "js-cookie";
-import { CheckCircleOutlined } from "@ant-design/icons";
+// import { CheckCircleOutlined } from "@ant-design/icons";
 import { RiVerifiedBadgeFill } from "react-icons/ri";
+import { api } from "@/untils/config";
 
 function SignInPage() {
   const navigate = useNavigate();
-  const [messageApi, contextHolder] = message.useMessage();
+  // const [messageApi, contextHolder] = message.useMessage();
   const [isModalVisible, setIsModalVisible] = useState(false);
 
   const onFinish = async (values) => {
     try {
-      const response = await axios.post(
-        "https://localhost:7240/api/authenticate/login",
-        values,
-        {
-          headers: { "Content-Type": "application/json" },
-        }
-      );
+      const response = await api.post("api/authenticate/login", values, {
+        headers: { "Content-Type": "application/json" },
+      });
 
       if (response.data) {
         // Lưu thông tin vào cookie (thời gian hết hạn 30 ngày)
@@ -35,7 +31,10 @@ function SignInPage() {
         }, 2000);
       }
     } catch (error) {
-      message.error("Đăng nhập thất bại! Vui lòng kiểm tra lại thông tin.");
+      message.error(
+        "Đăng nhập thất bại! Vui lòng kiểm tra lại thông tin.",
+        error
+      );
     }
   };
 

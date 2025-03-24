@@ -22,6 +22,8 @@ import ConfirmOrderPage from "@/pages/ConfirmOrderPage/ConfirmOrderPage";
 import CustomPage from "@/pages/CustomPage/CustomPage";
 import PaymentCallbackPage from "@/pages/PaymentCallbackPage/PaymentCallbackPage";
 import JourneyPage from "@/pages/JourneyPage/JourneyPage";
+import CustomerLayout from "@/pages/customer/CustomerLayout/CustomerLayout";
+import CustomerOrder from "@/pages/customer/CustomerOrder/CustomerOrder";
 
 export const router = createBrowserRouter([
   {
@@ -137,13 +139,17 @@ export const router = createBrowserRouter([
     element: (
       <ProtectedRoute allowedRoles={"customer"}>
         <ScrollToTop />
-        <Outlet />
+        <CustomerLayout />
       </ProtectedRoute>
     ),
     children: [
       {
         path: "dashboard",
         element: <CustomerDashboard />,
+      },
+      {
+        path: "order",
+        element: <CustomerOrder />,
       },
     ],
   },

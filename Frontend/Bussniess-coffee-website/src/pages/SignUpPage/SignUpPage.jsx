@@ -1,8 +1,9 @@
-import React, { useCallback } from "react";
+import { useCallback } from "react";
 import "./SignUpPage.scss";
 import { Form, Input, message } from "antd";
-import axios from "axios";
+// import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { api } from "@/untils/config";
 
 function SignUpPage() {
   const navigate = useNavigate();
@@ -19,16 +20,12 @@ function SignUpPage() {
           roleID: "341fee53-8118-46c4-be25-1eb2b67d536a", // Role mặc định
         };
 
-        const response = await axios.post(
-          "https://localhost:7240/api/authenticate/register",
-          payload,
-          {
-            headers: {
-              "Content-Type": "application/json",
-              Accept: "text/plain",
-            },
-          }
-        );
+        const response = await api.post("/api/authenticate/register", payload, {
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "text/plain",
+          },
+        });
 
         if (response.status === 200) {
           message.success("Đăng ký thành công!");
