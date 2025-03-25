@@ -64,3 +64,13 @@ export const getCoffeeMixById = async (coffeeMixId) => {
         throw error;    
     }
 };
+
+export const createCustomCoffeeMix = async (coffeeMix)=>{
+    const user = JSON.parse(Cookies.get("userData"));
+    const res = await api.post('/api/coffeemix/for-customer', coffeeMix, {
+        headers: {
+            Authorization: `Bearer ${user.verificationToken}`,
+        }
+    });
+    return res.data;
+}

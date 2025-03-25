@@ -1,12 +1,15 @@
 import { useEffect, useState } from "react";
 import "./CartPage.scss";
 import { GiCheckedShield } from "react-icons/gi";
-// import { RiDiscountPercentFill } from "react-icons/ri";
 import { FaFacebookSquare, FaInstagramSquare, FaPhone } from "react-icons/fa";
 import { IoMail } from "react-icons/io5";
 import { BiSolidDiscount } from "react-icons/bi";
 import { useNavigate } from "react-router-dom";
-import { getOrderById } from "@/services/OrderService";
+import {
+  getOrderById,
+  updateOrderDetail,
+  deleteOrderDetail,
+} from "@/services/OrderService";
 
 function CartPage() {
   const navigate = useNavigate();
@@ -21,6 +24,26 @@ function CartPage() {
       setOrderDetail(res?.orderDetails || []);
     } catch (error) {
       console.error("Error fetching Order", error);
+    }
+  };
+
+  const handleUpdateQuantity = async (orderDetailId, newQuantity) => {
+    try {
+      await updateOrderDetail(orderDetailId, newQuantity);
+      // Refresh the order details after update
+      await getOrder();
+    } catch (error) {
+      console.error("Error updating quantity", error);
+    }
+  };
+
+  const handleDeleteOrderDetail = async (orderDetailId) => {
+    try {
+      await deleteOrderDetail(orderDetailId);
+      // Refresh the order details after deletion
+      await getOrder();
+    } catch (error) {
+      console.error("Error deleting order detail", error);
     }
   };
 
@@ -40,7 +63,13 @@ function CartPage() {
           <div className="product-list">
             {orderDetail && orderDetail.length > 0 ? (
               orderDetail.map((item, index) => (
-                <CartItem key={index} type={"cart"} orderItem={item} />
+                <CartItem
+                  key={index}
+                  type={"cart"}
+                  orderItem={item}
+                  onUpdateQuantity={handleUpdateQuantity}
+                  onDeleteOrderDetail={handleDeleteOrderDetail}
+                />
               ))
             ) : (
               <p>Không có sản phẩm trong giỏ hàng</p>
@@ -134,10 +163,23 @@ function CartPage() {
 
 export default CartPage;
 
-export const CartItem = ({ type, orderItem }) => {
+export const CartItem = ({
+  type,
+  orderItem,
+  onUpdateQuantity,
+  onDeleteOrderDetail,
+}) => {
   if (!orderItem) {
     return null; // Không render nếu không có dữ liệu
   }
+
+  const handleQuantityChange = (change) => {
+    const newQuantity = orderItem.quantity + change;
+    if (newQuantity > 0) {
+      onUpdateQuantity(orderItem.orderDetailId, newQuantity);
+    }
+  };
+
   return (
     <div className="cart-item-container">
       <div className="item-img">
@@ -147,15 +189,16 @@ export const CartItem = ({ type, orderItem }) => {
         <div className="info">
           <h2>{orderItem?.name}</h2>
           <p>500g</p>
-          {/* <p>Bao bì custom</p> */}
           {type === "cart" ? (
             <div>
               <span>
-                <button>-</button>
+                <button onClick={() => handleQuantityChange(-1)}>-</button>
                 <p>{orderItem.quantity}</p>
-                <button>+</button>
+                <button onClick={() => handleQuantityChange(1)}>+</button>
               </span>
-              <h3>Xoá</h3>
+              <h3 onClick={() => onDeleteOrderDetail(orderItem.orderDetailId)}>
+                Xoá
+              </h3>
             </div>
           ) : (
             ""

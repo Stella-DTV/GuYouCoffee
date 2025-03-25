@@ -4,13 +4,17 @@ import { fetchAllCoffeeBean } from "@/services/coffeeBeanService";
 import { TiMinus, TiPlus } from "react-icons/ti";
 import { CgCloseO } from "react-icons/cg";
 import { LuLayoutDashboard, LuSticker } from "react-icons/lu";
-import { ConfigProvider, Select } from "antd";
+import { ConfigProvider, Modal, Select } from "antd";
 import { layout1, layout2, layout3, layout4 } from "./CustomLayout";
 import { FaRegCheckCircle } from "react-icons/fa";
 import piedmontFontUrl from "../../assets/font/DFVN ED Piedmont.otf";
 import lavoniaFontUrl from "../../assets/font/DFVN ED Lavonia.otf";
+import { api } from "@/untils/config";
+import { createCustomCoffeeMix } from "@/services/CoffeeMixService";
+import { createOrder, createOrderDetail } from "@/services/OrderService";
 
 const CustomPage = () => {
+  const order = { paymentMethod: "Online Banking" };
   // Canvas and UI state
   const canvasRef = useRef(null);
   const [openDropdown, setOpenDropdown] = useState(1);
@@ -40,6 +44,9 @@ const CustomPage = () => {
   const [textColor, setTextColor] = useState("#FFFFFF");
   const [textSize, setTextSize] = useState(30);
   const [textFont, setTextFont] = useState("Arial, sans-serif");
+
+  const [coffeeCustomData, setCoffeeCustomData] = useState({});
+  const [packagingData, setPackagingData] = useState({});
 
   // Image selection state
   const [selectedImages, setSelectedImages] = useState({
@@ -135,13 +142,179 @@ const CustomPage = () => {
     });
   };
 
-  const handleComplete = () => {
+  // const handleComplete = () => {
+  //   // Make sure step 1 is marked as completed if totalPercent is 100%
+  //   if (totalPercent === 100) {
+  //     setStepsCompleted((prev) => ({ ...prev, 1: true }));
+  //   }
+  //   setIsCompleted(true);
+  //   toggleDropdown(6);
+  // };
+
+  const handleAddToCart = async () => {
+    try {
+      let currentOrderId = localStorage.getItem("orderId");
+
+      if (!currentOrderId) {
+        const res = await createOrder(order);
+        currentOrderId = res.orderId;
+        localStorage.setItem("orderId", currentOrderId);
+        console.log("Order created:", res);
+      }
+
+      let orderDetail = {
+        orderId: currentOrderId,
+        coffeeMixId: coffeeCustomData.coffeeMixId,
+        quantity: quantity,
+        packagingId:
+          selectedPackage === "default" ? 1 : packagingData.packagingId,
+      };
+
+      const createOrderItem = await createOrderDetail(orderDetail);
+      console.log("Order Item created:", createOrderItem);
+
+      Modal.success({
+        title: "Thêm vào giỏ hàng thành công",
+        content: "Sản phẩm đã được thêm vào đơn hàng của bạn.",
+      });
+    } catch (e) {
+      console.error("Error adding to cart", e);
+      Modal.error({
+        title: "Lỗi thêm vào giỏ hàng",
+        content: e.message || "Không thể thêm sản phẩm vào đơn hàng.",
+      });
+    }
+  };
+
+  const handleComplete = async () => {
     // Make sure step 1 is marked as completed if totalPercent is 100%
     if (totalPercent === 100) {
       setStepsCompleted((prev) => ({ ...prev, 1: true }));
     }
     setIsCompleted(true);
     toggleDropdown(6);
+
+    try {
+      // First API call - Create CoffeeMix
+      const coffeeMixFormData = new FormData();
+      coffeeMixFormData.append("WeightInGrams", "500");
+
+      // Add coffee bean selections
+      coffeeBeanLs.forEach((coffeeBean, index) => {
+        if (coffeePercents[index] > 0) {
+          coffeeMixFormData.append(
+            `CoffeeMixDetails[${index}].coffeeBeanId`,
+            coffeeBean.coffeeBeanId
+          );
+          coffeeMixFormData.append(
+            `CoffeeMixDetails[${index}].percentage`,
+            coffeePercents[index]
+          );
+        }
+      });
+
+      const res = await createCustomCoffeeMix(coffeeMixFormData);
+
+      console.log("CoffeeMix created successfully:", res);
+      setCoffeeCustomData(res);
+
+      // If custom packaging is selected (not default), make the second API call
+      if (selectedPackage !== "default") {
+        // Create image from canvas
+        const canvas = canvasRef.current;
+        const blob = await new Promise((resolve) =>
+          canvas.toBlob(resolve, "image/png")
+        );
+        const imageFile = new File([blob], "custom-coffee-package.png", {
+          type: "image/png",
+        });
+
+        const packagingFormData = new FormData();
+
+        // Add form data based on selections
+        packagingFormData.append(
+          "Shape",
+          selectedPackage === "box" ? "Box" : "Zip"
+        );
+
+        // Add color if selected
+        if (selectedImages.layout2.length > 0) {
+          // Find the color name from layout2 data
+          const colorPath = selectedImages.layout2[0];
+          const colorObj =
+            selectedPackage === "box"
+              ? layout2.box.find((item) => item.imgPath === colorPath)
+              : layout2.zip.find((item) => item.imgPath === colorPath);
+
+          if (colorObj) {
+            packagingFormData.append("Color", colorObj.name);
+          }
+        }
+
+        // Add pattern if selected
+        if (selectedImages.layout3.length > 0) {
+          const patternPath = selectedImages.layout3[0];
+          // Find the pattern name by searching through layout3
+          let patternName = "";
+          Object.keys(layout3).forEach((patternStyle) => {
+            const pattern = layout3[patternStyle].find(
+              (item) => item.imgPath === patternPath
+            );
+            if (pattern) {
+              patternName = pattern.name;
+            }
+          });
+
+          if (patternName) {
+            packagingFormData.append("Pattern", patternName);
+          }
+        }
+
+        // Add sticker if selected
+        if (selectedImages.layout4.length > 0) {
+          const stickerPath = selectedImages.layout4[0];
+          // Find the sticker name
+          let stickerName = "";
+          Object.keys(layout4).forEach((category) => {
+            const sticker = layout4[category].find(
+              (item) => item.imgPath === stickerPath
+            );
+            if (sticker) {
+              stickerName = sticker.name;
+            }
+          });
+
+          if (stickerName) {
+            packagingFormData.append("StickerName", stickerName);
+          }
+        }
+
+        // Add price based on package type
+        packagingFormData.append(
+          "Price",
+          selectedPackage === "box" ? "70000" : "50000"
+        );
+
+        // Add text message if any
+        if (text) {
+          packagingFormData.append("TextMessage", text);
+        }
+
+        // Add the image from canvas
+        packagingFormData.append("image", imageFile);
+
+        const packagingResponse = await api.post(
+          "/api/packaging",
+          packagingFormData
+        );
+
+        console.log("Packaging created successfully:", packagingResponse.data);
+        setPackagingData(packagingResponse.data);
+      }
+    } catch (error) {
+      console.error("Error creating custom coffee:", error);
+      // Handle error - you could set an error state here to show to the user
+    }
   };
 
   // Cập nhật function toggleDropdown để xử lý trạng thái hoàn thiện
@@ -167,6 +340,33 @@ const CustomPage = () => {
         setStepsCompleted((prev) => ({ ...prev, 1: true }));
       }
     }
+  };
+
+  const getPriceCustom = (selectedPackage) => {
+    switch (selectedPackage) {
+      case "default":
+        return "0đ";
+      case "box":
+        return "70.000đ";
+      case "zip":
+        return "50.000đ";
+      default:
+        return "Không xác định";
+    }
+  };
+
+  const getTotalPrice = () => {
+    const coffeePrice = coffeeCustomData.price || 0;
+    const extraPrice =
+      selectedPackage === "default"
+        ? 0
+        : selectedPackage === "box"
+        ? 70000
+        : selectedPackage === "zip"
+        ? 50000
+        : 0;
+
+    return (coffeePrice + extraPrice) * quantity;
   };
 
   const updatePercent = (index, change) => {
@@ -344,17 +544,6 @@ const CustomPage = () => {
     }
   };
 
-  const downloadImage = () => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const image = canvas.toDataURL("image/png");
-    const link = document.createElement("a");
-    link.href = image;
-    link.download = "custom-coffee-package.png";
-    link.click();
-  };
-
   const isCustomizationDisabled = selectedPackage === "default";
 
   // Component rendering helpers
@@ -488,6 +677,7 @@ const CustomPage = () => {
           if (selectedPackage === "default") {
             setIsCompleted(true);
             toggleDropdown(6);
+            handleComplete();
           } else {
             toggleDropdown(3);
           }
@@ -887,11 +1077,19 @@ const CustomPage = () => {
         {/* <div className="price-item"> */}
         <span>
           <p>GIÁ CÀ PHÊ</p>
-          <h2>0đ/hộp</h2>
+          <h2>
+            {coffeeCustomData.price
+              ? coffeeCustomData.price.toLocaleString("vi-VN", {
+                  style: "currency",
+                  currency: "VND",
+                })
+              : "..."}
+            /hộp
+          </h2>
         </span>
         <span>
           <p>TỔNG PHỤ</p>
-          <h2>0đ/hộp</h2>
+          <h2>{getPriceCustom(selectedPackage)}/hộp</h2>
         </span>
         <span>
           <p>SỐ LƯỢNG</p>
@@ -908,7 +1106,12 @@ const CustomPage = () => {
         </span>
         <span className="total">
           <p>TỔNG CỘNG</p>
-          <h2>100000đ</h2>
+          <h2>
+            {getTotalPrice().toLocaleString("vi-VN", {
+              style: "currency",
+              currency: "VND",
+            })}
+          </h2>
         </span>
         {/* </div> */}
       </div>
@@ -925,9 +1128,9 @@ const CustomPage = () => {
           cursor: "pointer",
           transition: "all 0.3s ease",
         }}
-        onClick={downloadImage}
+        onClick={handleAddToCart}
       >
-        TẢI XUỐNG BAO BÌ CÀ PHÊ
+        THÊM VÀO GIỎ HÀNG
       </button>
     </div>
   );

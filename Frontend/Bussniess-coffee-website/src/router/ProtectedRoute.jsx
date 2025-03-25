@@ -3,13 +3,13 @@ import { Navigate } from "react-router-dom";
 
 const ProtectedRoute = ({ children, allowedRoles }) => {
   const userData = Cookies.get("userData");
-  const parsedUserData = JSON.parse(userData);
-  const userRole = parsedUserData.roleName;
+  const parsedUserData = userData ? JSON.parse(userData) : null;
+  const userRole = parsedUserData?.roleName;
   // const userRole = JSON.parse(localStorage.getItem("roles")); // Lấy role người dùng từ localStorage
 
   // Kiểm tra xem người dùng đã đăng nhập hay chưa
   if (!userRole) {
-    return <Navigate to="/login" replace />; // Nếu chưa đăng nhập, chuyển đến trang login
+    return <Navigate to="/sign-in" replace />; // Nếu chưa đăng nhập, chuyển đến trang login
   }
 
   // Kiểm tra xem người dùng có vai trò phù hợp với route này không

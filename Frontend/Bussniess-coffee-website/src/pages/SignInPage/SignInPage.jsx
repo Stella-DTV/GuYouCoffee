@@ -12,6 +12,33 @@ function SignInPage() {
   // const [messageApi, contextHolder] = message.useMessage();
   const [isModalVisible, setIsModalVisible] = useState(false);
 
+  // const onFinish = async (values) => {
+  //   try {
+  //     const response = await api.post("api/authenticate/login", values, {
+  //       headers: { "Content-Type": "application/json" },
+  //     });
+
+  //     if (response.data) {
+  //       // Lưu thông tin vào cookie (thời gian hết hạn 30 ngày)
+  //       Cookies.set("userData", JSON.stringify(response.data), { expires: 30 });
+
+  //       // Hiển thị thông báo thành công
+  //       setIsModalVisible(true);
+
+  //       setTimeout(() => {
+  //         setIsModalVisible(false);
+  //         navigate("/");
+  //       }, 2000);
+  //     }
+  //   } catch (error) {
+  //     message.open({
+  //       type: "error",
+  //       content: "Đăng nhập thất bại! Vui lòng kiểm tra lại thông tin.",
+  //       duration: 3, // Hiển thị trong 3 giây
+  //     });
+  //   }
+  // };
+
   const onFinish = async (values) => {
     try {
       const response = await api.post("api/authenticate/login", values, {
@@ -27,14 +54,22 @@ function SignInPage() {
 
         setTimeout(() => {
           setIsModalVisible(false);
-          navigate("/");
+
+          // Kiểm tra roleName để điều hướng
+          if (response.data.roleName === "admin") {
+            navigate("/admin/dashboard");
+          } else {
+            navigate("/");
+          }
         }, 2000);
       }
     } catch (error) {
-      message.error(
-        "Đăng nhập thất bại! Vui lòng kiểm tra lại thông tin.",
-        error
-      );
+      message.open({
+        type: "error",
+        content: "Đăng nhập thất bại! Vui lòng kiểm tra lại thông tin.",
+        duration: 3, // Hiển thị trong 3 giây
+      });
+      console.log(error);
     }
   };
 
@@ -52,20 +87,20 @@ function SignInPage() {
           </a>
         </p>
 
-        <div className="btn-login-with">
+        {/* <div className="btn-login-with">
           <img src="icons/google.png" alt="google icon" />
           <p>Tiếp tục với Google</p>
         </div>
         <div className="btn-login-with">
           <img src="icons/facebook.png" alt="facebook icon" />
           <p>Tiếp tục với Facebook</p>
-        </div>
+        </div> */}
 
-        <div className="flex items-center my-4">
+        {/* <div className="flex items-center my-4">
           <div className="flex-1 border-t border-white"></div>
           <span className="px-4 text-white">Hoặc</span>
           <div className="flex-1 border-t border-white"></div>
-        </div>
+        </div> */}
 
         <Form name="login" layout="vertical" onFinish={onFinish}>
           <Form.Item

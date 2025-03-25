@@ -54,3 +54,40 @@ export const getAllOrders = async (pageNumber = 1, pageSize = 10) => {
     });
     return res.data;
 };
+
+export const updateOrderDetail = async (orderDetailId, quantity) => {
+  try {
+    const token = localStorage.getItem('token'); // Assuming token is stored in localStorage
+    const response = await api.put(
+      '/api/orderdetail',
+      { orderDetailId, quantity },
+      {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+        }
+      }
+    );
+    return response.data;
+  } catch (error) {
+    console.error('Error updating order detail:', error);
+    throw error;
+  }
+};
+
+export const deleteOrderDetail = async (orderDetailId) => {
+  try {
+    const token = localStorage.getItem('token'); // Assuming token is stored in localStorage
+    const response = await api.delete(
+      `/api/orderdetail/${orderDetailId}`,
+      {
+        headers: {
+          'Authorization': `Bearer ${token}`
+        }
+      }
+    );
+    return response.data;
+  } catch (error) {
+    console.error('Error deleting order detail:', error);
+    throw error;
+  }
+};

@@ -1,5 +1,79 @@
-.customer-layout-container{
-    padding: 4rem;
-    display: flex;
+@use '../../../untils/base';
 
+.customer-layout-container{
+    padding: 0 4rem;
+    padding-top: 3rem;
+    display: flex;
+    // background-color: lightblue;
+    justify-content: center;
+    width: 100%;
+    .layout-container{
+        width: 85%;
+        // background-color: lightcoral;
+        display: flex;
+        .sidebar{
+            width: 25%;
+            // background-color: lightcyan;
+            padding: 2rem;
+            padding-top: 0;
+            .user-account{
+                width: 100%;
+                padding: 1rem 0;
+                // background-color: lightgreen;
+                display: flex;
+                align-items: center;
+                flex-direction: column;
+                border-bottom:2px solid black ;
+                img{
+                    width: 45%;
+                    aspect-ratio: 1/1;
+                    border-radius: 50%;
+                    margin-bottom: 1rem;
+                }
+                h2{
+                    font-weight: 700;
+                }
+            }
+            .sidebar-item{
+                display: flex;
+                margin-top: .8rem;
+                align-items: center;
+                gap: .5rem;
+                cursor: pointer;
+                padding: .5rem 1rem;
+                border-radius: 8px;
+                transition: all .3s;
+                font-weight: 600;
+                &:hover{
+                    background-color: rgb(255, 135, 135);
+                }
+                &:active{
+                    background-color: base.$primary-color;
+                    color: white;
+                    
+                }
+            }
+            .sidebar-item-active{
+                background-color: base.$primary-color;
+                color: white;
+                    
+            }
+        }
+        .wrapper{
+            width: 75%;
+            .h1-title{
+                font-weight: 700;
+                font-size: 24px;
+                color: base.$primary-color;
+                margin-bottom: 1rem;
+            }
+            .bg-outlet{
+                background-color: base.$color-primary-2;
+                width: 100%;
+                max-height: max-content;
+                padding: 1.5rem;
+                border-radius: 10px;
+            }
+        }
+    }
 }

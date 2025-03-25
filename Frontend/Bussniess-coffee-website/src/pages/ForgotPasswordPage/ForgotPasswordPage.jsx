@@ -4,6 +4,7 @@ import { Form, Input, message, Modal } from "antd";
 import "./ForgotPasswordPage.scss";
 import { RiVerifiedBadgeFill } from "react-icons/ri";
 import { useNavigate } from "react-router-dom";
+import { api } from "@/untils/config";
 
 function ForgotPasswordPage() {
   const navigate = useNavigate();
@@ -15,12 +16,9 @@ function ForgotPasswordPage() {
   // 🔹 Gửi email để nhận OTP
   const handleSendEmail = async (values) => {
     try {
-      const response = await axios.post(
-        "https://localhost:7240/api/authenticate/forgot-password",
-        {
-          email: values.email,
-        }
-      );
+      const response = await api.post("/api/authenticate/forgot-password", {
+        email: values.email,
+      });
       if (response.status === 200) {
         message.success("Đã gửi OTP đến email của bạn!");
         setEmail(values.email);

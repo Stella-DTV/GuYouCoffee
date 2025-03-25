@@ -1,18 +1,19 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import "./AdminLayout.scss";
 import { BsBoxSeam, BsDot } from "react-icons/bs";
 import { RiDiscountPercentLine } from "react-icons/ri";
-import { IoBarChartOutline, IoSettingsOutline } from "react-icons/io5";
+import { IoBarChartOutline } from "react-icons/io5";
 import {
   FaAngleDown,
   FaAngleUp,
-  FaRegBell,
-  FaRegUserCircle,
+  // FaRegBell,
+  // FaRegUserCircle,
 } from "react-icons/fa";
 import { CiShoppingBasket } from "react-icons/ci";
-import { GrDocumentUser, GrLogout } from "react-icons/gr";
+import { GrLogout } from "react-icons/gr";
 import { Breadcrumb } from "antd";
+import Cookies from "js-cookie";
 
 function AdminLayout() {
   const { pathname } = useLocation();
@@ -52,11 +53,11 @@ function AdminLayout() {
     //   label: "Account",
     //   icon: <FaRegUserCircle size={18} />,
     // },
-    {
-      path: "/admin/setting",
-      label: "Setting",
-      icon: <IoSettingsOutline size={18} />,
-    },
+    // {
+    //   path: "/admin/setting",
+    //   label: "Setting",
+    //   icon: <IoSettingsOutline size={18} />,
+    // },
   ];
 
   const MenuList = [
@@ -70,11 +71,11 @@ function AdminLayout() {
       label: "Orders",
       icon: <CiShoppingBasket size={18} />,
     },
-    {
-      path: "/admin/customers",
-      label: "Customers",
-      icon: <GrDocumentUser size={18} />,
-    },
+    // {
+    //   path: "/admin/customers",
+    //   label: "Customers",
+    //   icon: <GrDocumentUser size={18} />,
+    // },
   ];
 
   const itemLast = [
@@ -131,6 +132,11 @@ function AdminLayout() {
     setOpenDropdown(openDropdown === index ? null : index);
   };
 
+  const handleLogout = () => {
+    Cookies.remove("userData");
+    localStorage.removeItem("orderId"); // Xóa orderId khỏi localStorage
+    navigate("/");
+  };
   // console.log(currentMenuItem);
 
   return (
@@ -217,10 +223,7 @@ function AdminLayout() {
           <ul className="menu">
             {itemLast.map((item, index) => (
               <li key={index} className="menu-item">
-                <div
-                  className="menu-link"
-                  onClick={() => handleNavigate(item.path, index)}
-                >
+                <div className="menu-link" onClick={handleLogout}>
                   <span className="menu-icon">{item.icon}</span>
                   <span className="menu-label">{item.label}</span>
                 </div>
@@ -248,9 +251,9 @@ function AdminLayout() {
               }))}
             />
           </div>
-          <div className="notice-btn">
+          {/* <div className="notice-btn">
             <FaRegBell size={22} />
-          </div>
+          </div> */}
         </div>
         {/* <div style={{ marginTop: 107 }}> */}
         <Outlet />

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./ProductDetailPage.scss";
 import { useNavigate, useParams } from "react-router-dom";
-import { Modal, Rate } from "antd";
+import { Modal } from "antd";
 import { CoffeeCard } from "@/components/CoffeeCard/CoffeeCard";
 import {
   getCoffeeMixByCategory,
@@ -277,12 +277,12 @@ function ProductDetailPage() {
                   </span>
                 </div>
 
-                <h2 className="pdp-h2">Đánh giá của khách hàng</h2>
+                {/* <h2 className="pdp-h2">Đánh giá của khách hàng</h2>
                 <div className="pdp-review-list">
                   <ReviewCard />
                   <ReviewCard />
                   <ReviewCard />
-                </div>
+                </div> */}
 
                 <h2 className="pdp-h2">Sản phẩm liên quan</h2>
                 <div className="pdp-coffee-ls">
@@ -299,22 +299,22 @@ function ProductDetailPage() {
   );
 }
 
-const ReviewCard = () => {
-  // const urlImg = 'https://image-2.uhdpaper.com/wallpaper/anime-girl-flower-4k-wallpaper-uhdpaper.com-732@2@b.jpg';
-  return (
-    <div className="review-container">
-      <img
-        src="https://laban.edu.vn/wp-content/uploads/2024/02/11.2_Emma_Watson-768x960.jpg?x87650"
-        className="avatar-img"
-      />
-      <div className="review-info">
-        <p>Stella Melanie</p>
-        <Rate allowHalf disabled defaultValue={4.5} style={{ fontSize: 13 }} />
-        <p>10/22/2024 9:30</p>
-        <p>Cafe thật sự rất thơm, bao bì rất đẹp. Sẽ quay lại nhiều lần</p>
-      </div>
-    </div>
-  );
-};
+// const ReviewCard = () => {
+//   // const urlImg = 'https://image-2.uhdpaper.com/wallpaper/anime-girl-flower-4k-wallpaper-uhdpaper.com-732@2@b.jpg';
+//   return (
+//     <div className="review-container">
+//       <img
+//         src="https://laban.edu.vn/wp-content/uploads/2024/02/11.2_Emma_Watson-768x960.jpg?x87650"
+//         className="avatar-img"
+//       />
+//       <div className="review-info">
+//         <p>Stella Melanie</p>
+//         <Rate allowHalf disabled defaultValue={4.5} style={{ fontSize: 13 }} />
+//         <p>10/22/2024 9:30</p>
+//         <p>Cafe thật sự rất thơm, bao bì rất đẹp. Sẽ quay lại nhiều lần</p>
+//       </div>
+//     </div>
+//   );
+// };
 
 export default ProductDetailPage;
