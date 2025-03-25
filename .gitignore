@@ -690,3 +690,4 @@ FodyWeavers.xsd
 Backend/GuYou.APIServices/GuYou.Repositories/appsettings.json
 Backend/GuYou.APIServices/GuYou.APIServices/appsettings.json
 *.json
+!vercel.json
