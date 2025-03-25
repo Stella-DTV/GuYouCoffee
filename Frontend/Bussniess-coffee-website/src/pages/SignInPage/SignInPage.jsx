@@ -80,7 +80,7 @@ function SignInPage() {
         <p className="font-medium text-lg text-center mb-6 text-white">
           Bạn chưa có tài khoản? &nbsp;
           <a
-            href="/sign-up"
+            onClick={() => navigate("/sign-up")}
             className="underline text-white hover:text-[#ba0000]"
           >
             Đăng Kí
@@ -130,7 +130,7 @@ function SignInPage() {
 
           <div className="text-white mb-4">
             <a
-              href="/forgot-password"
+              onClick={() => navigate("/forgot-password")}
               className="block text-right underline hover:text-[#ba0000] mt-[-18px]"
             >
               Quên mật khẩu

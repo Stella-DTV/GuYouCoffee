@@ -103,7 +103,7 @@ function ProductDetailPage() {
       console.error("Error adding to cart", e);
       Modal.error({
         title: "Lỗi thêm vào giỏ hàng",
-        content: e.message || "Không thể thêm sản phẩm vào đơn hàng.",
+        content: "Không thể thêm sản phẩm vào đơn hàng. Vui lòng đăng nhập!",
       });
     }
   };
