@@ -11,6 +11,16 @@ export const fetchCoffeeMix = async()=>{
     }
 }
 
+export const getCoffeeMixAdmin = async()=>{
+    try{
+        const res = await api.get('/api/coffeemix/filter?isRecommend=true');
+        return res.data.items;
+    }catch(error){
+        console.error('Error fetching Coffee Mix', error);
+        throw error;
+    }
+}
+
 export const createCoffeeMix = async(coffeeMix) => {
     const user = JSON.parse(Cookies.get("userData"));
     const res = await api.post('/api/coffeemix', coffeeMix, {

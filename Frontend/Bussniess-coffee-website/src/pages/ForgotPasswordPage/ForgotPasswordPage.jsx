@@ -32,8 +32,8 @@ function ForgotPasswordPage() {
   // 🔹 Xác minh OTP
   const handleVerifyOTP = async (values) => {
     try {
-      const response = await axios.post(
-        `https://localhost:7240/api/authenticate/verify-otp?email=${email}&otp=${values.otp}`
+      const response = await api.post(
+        `/api/authenticate/verify-otp?email=${email}&otp=${values.otp}`
       );
       if (response.data.succeeded) {
         message.success("Xác minh OTP thành công!");
@@ -50,15 +50,12 @@ function ForgotPasswordPage() {
   // 🔹 Đặt lại mật khẩu
   const handleResetPassword = async (values) => {
     try {
-      const response = await axios.post(
-        "https://localhost:7240/api/authenticate/reset-password",
-        {
-          email,
-          otp,
-          newPassword: values.password,
-          confirmPassword: values.confirm,
-        }
-      );
+      const response = await api.post("/api/authenticate/reset-password", {
+        email,
+        otp,
+        newPassword: values.password,
+        confirmPassword: values.confirm,
+      });
 
       if (response.data.succeeded) {
         setIsModalVisible(true);
@@ -70,6 +67,7 @@ function ForgotPasswordPage() {
       }
     } catch (error) {
       message.error("Lỗi khi đổi mật khẩu! Vui lòng thử lại.");
+      console.log(error);
     }
   };
 

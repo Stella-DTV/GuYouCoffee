@@ -3,6 +3,7 @@ import { fetchAllCoffeeBean } from "@/services/coffeeBeanService";
 import {
   createCoffeeMix,
   fetchCoffeeMix,
+  getCoffeeMixAdmin,
   toggleCoffeeMix,
   updateCoffeeMix,
 } from "@/services/CoffeeMixService";
@@ -38,6 +39,7 @@ function CoffeeMixManagement() {
   const [coffeePercents, setCoffeePercents] = useState([]);
   const [coffeeBeanLs, setCoffeeBeanLs] = useState([]);
   const [categoryCoffeeMix, setCategoryCoffeeMix] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
   // const [previewImage, setPreviewImage] = useState("");
 
   useEffect(() => {
@@ -48,12 +50,15 @@ function CoffeeMixManagement() {
     }
   }, [coffeeBeanLs]);
 
-  const filteredData = data.filter((item) =>
-    item.name.toLowerCase().includes(searchText.toLowerCase())
-  );
+  const filteredData = Array.isArray(data)
+    ? data.filter(
+        (item) =>
+          item.name?.toLowerCase().includes(searchText.toLowerCase()) || false
+      )
+    : [];
 
   const handleSearch = (e) => {
-    setSearchText(e.target.value);
+    setSearchText(e.target.value || "");
   };
 
   const showModal = (CoffeeMix = null) => {
@@ -86,300 +91,6 @@ function CoffeeMixManagement() {
     setEditingCoffeeMix(null);
     form.resetFields();
   };
-
-  // const handleSubmit = async (values) => {
-  //   try {
-  //     await form.validateFields();
-
-  //     const formData = new FormData();
-  //     formData.append("Name", values.name);
-  //     formData.append("Description", values.description);
-  //     formData.append("Price", values.price.toString());
-  //     formData.append("RecommendFor", values.recommendFor);
-  //     formData.append("Bitterness", (values.bitterness || 0).toString());
-  //     formData.append(
-  //       "CaffeinePercent",
-  //       (values.caffeinePercent || 0).toString()
-  //     );
-  //     formData.append("Origin", values.origin || "");
-  //     formData.append(
-  //       "RecommendBrewingMethod",
-  //       values.recommendBrewingMethod || ""
-  //     );
-  //     formData.append("CategoryId", (values.categoryId || 1).toString());
-  //     formData.append("Taste", values.taste || "");
-  //     formData.append(
-  //       "IsRecommend",
-  //       values.isRecommend === true ? "true" : "false"
-  //     );
-  //     formData.append("WeightInGrams", (values.weightInGrams || 0).toString());
-  //     formData.append("RoastType", values.roastType || "");
-
-  //     // Add CoffeeMixId if updating
-  //     if (editingCoffeeMix) {
-  //       formData.append("CoffeeMixId", editingCoffeeMix.coffeeMixId.toString());
-  //     }
-
-  //     // Add image if available
-  //     const imageFile = values.image?.[0]?.originFileObj;
-  //     if (imageFile) {
-  //       formData.append("image", imageFile);
-  //     }
-
-  //     // Prepare CoffeeMixDetails
-  //     const coffeeMixDetails = [];
-  //     coffeeBeanLs.forEach((coffeeBean, index) => {
-  //       if (coffeePercents[index] > 0) {
-  //         coffeeMixDetails.push({
-  //           coffeeBeanId: coffeeBean.coffeeBeanId,
-  //           percentage: coffeePercents[index],
-  //         });
-  //       }
-  //     });
-
-  //     // Add CoffeeMixDetails to formData as a string
-  //     if (coffeeMixDetails.length > 0) {
-  //       formData.append("CoffeeMixDetails", JSON.stringify(coffeeMixDetails));
-  //     }
-
-  //     // Log the formData content for debugging
-  //     // for (let pair of formData.entries()) {
-  //     //   console.log(pair[0]+ ', ' + pair[1]);
-  //     // }
-
-  //     let response;
-  //     if (editingCoffeeMix) {
-  //       response = await updateCoffeeMix(formData);
-  //       setData((prevData) =>
-  //         prevData.map((coffee) =>
-  //           coffee.coffeeMixId === editingCoffeeMix.coffeeMixId
-  //             ? { ...coffee, ...response }
-  //             : coffee
-  //         )
-  //       );
-  //     } else {
-  //       response = await createCoffeeMix(formData);
-  //       setData((prevData) => [...prevData, response]);
-  //     }
-
-  //     handleCancel();
-  //     getCoffeeMix(); // Refresh data after changes
-  //   } catch (error) {
-  //     console.error("Fail to save Coffee Mix", error);
-  //   }
-  // };
-
-  // const handleSubmit = async (values) => {
-  //   try {
-  //     await form.validateFields();
-
-  //     const formData = new FormData();
-
-  //     // Add basic fields
-  //     formData.append("Name", values.name);
-  //     formData.append("Description", values.description);
-  //     formData.append("Price", values.price.toString());
-  //     formData.append("RecommendFor", values.recommendFor);
-
-  //     // Add optional fields with proper conversion to string
-  //     if (values.bitterness !== undefined && values.bitterness !== null)
-  //       formData.append("Bitterness", values.bitterness.toString());
-
-  //     if (
-  //       values.caffeinePercent !== undefined &&
-  //       values.caffeinePercent !== null
-  //     )
-  //       formData.append("CaffeinePercent", values.caffeinePercent.toString());
-
-  //     if (values.origin) formData.append("Origin", values.origin);
-
-  //     if (values.recommendBrewingMethod)
-  //       formData.append(
-  //         "RecommendBrewingMethod",
-  //         values.recommendBrewingMethod
-  //       );
-
-  //     if (values.categoryId)
-  //       formData.append("CategoryId", values.categoryId.toString());
-
-  //     if (values.taste) formData.append("Taste", values.taste);
-
-  //     formData.append(
-  //       "IsRecommend",
-  //       values.isRecommend === true ? "true" : "false"
-  //     );
-
-  //     if (values.weightInGrams !== undefined && values.weightInGrams !== null)
-  //       formData.append("WeightInGrams", values.weightInGrams.toString());
-
-  //     if (values.roastType) formData.append("RoastType", values.roastType);
-
-  //     // Add CoffeeMixId if updating
-  //     if (editingCoffeeMix) {
-  //       formData.append("CoffeeMixId", editingCoffeeMix.coffeeMixId.toString());
-  //     }
-
-  //     // Add image if available
-  //     const imageFile = values.image?.[0]?.originFileObj;
-  //     if (imageFile) {
-  //       formData.append("image", imageFile);
-  //     } else if (editingCoffeeMix && editingCoffeeMix.imagePath) {
-  //       // If editing and no new image selected, keep existing image path
-  //       formData.append("ImagePath", editingCoffeeMix.imagePath);
-  //     }
-
-  //     // Prepare CoffeeMixDetails
-  //     const coffeeMixDetails = [];
-  //     coffeeBeanLs.forEach((coffeeBean, index) => {
-  //       if (coffeePercents[index] > 0) {
-  //         coffeeMixDetails.push({
-  //           coffeeBeanId: coffeeBean.coffeeBeanId,
-  //           percentage: coffeePercents[index],
-  //         });
-  //       }
-  //     });
-
-  //     // Add CoffeeMixDetails to formData
-  //     if (coffeeMixDetails.length > 0) {
-  //       formData.append("CoffeeMixDetails", JSON.stringify(coffeeMixDetails));
-  //     }
-
-  //     // Debug formData
-  //     console.log("FormData contents:");
-  //     for (let pair of formData.entries()) {
-  //       console.log(pair[0] + ": " + pair[1]);
-  //     }
-
-  //     let response;
-  //     if (editingCoffeeMix) {
-  //       response = await updateCoffeeMix(formData);
-  //       setData((prevData) =>
-  //         prevData.map((coffee) =>
-  //           coffee.coffeeMixId === editingCoffeeMix.coffeeMixId
-  //             ? { ...coffee, ...response }
-  //             : coffee
-  //         )
-  //       );
-  //     } else {
-  //       response = await createCoffeeMix(formData);
-  //       setData((prevData) => [...prevData, response]);
-  //     }
-
-  //     handleCancel();
-  //     getCoffeeMix(); // Refresh data after changes
-  //   } catch (error) {
-  //     console.error("Fail to save Coffee Mix", error);
-  //   }
-  // };
-
-  // const handleSubmit = async (values) => {
-  //   try {
-  //     await form.validateFields();
-
-  //     const formData = new FormData();
-
-  //     // Add basic fields
-  //     formData.append("Name", values.name);
-  //     formData.append("Description", values.description);
-  //     formData.append("Price", values.price.toString());
-  //     formData.append("RecommendFor", values.recommendFor);
-
-  //     // Add optional fields with proper conversion to string
-  //     if (values.bitterness !== undefined && values.bitterness !== null)
-  //       formData.append("Bitterness", values.bitterness.toString());
-
-  //     if (
-  //       values.caffeinePercent !== undefined &&
-  //       values.caffeinePercent !== null
-  //     )
-  //       formData.append("CaffeinePercent", values.caffeinePercent.toString());
-
-  //     if (values.origin) formData.append("Origin", values.origin);
-
-  //     if (values.recommendBrewingMethod)
-  //       formData.append(
-  //         "RecommendBrewingMethod",
-  //         values.recommendBrewingMethod
-  //       );
-
-  //     if (values.categoryId)
-  //       formData.append("CategoryId", values.categoryId.toString());
-
-  //     if (values.taste) formData.append("Taste", values.taste);
-
-  //     formData.append(
-  //       "IsRecommend",
-  //       values.isRecommend === true ? "true" : "false"
-  //     );
-
-  //     if (values.weightInGrams !== undefined && values.weightInGrams !== null)
-  //       formData.append("WeightInGrams", values.weightInGrams.toString());
-
-  //     if (values.roastType) formData.append("RoastType", values.roastType);
-
-  //     // Add CoffeeMixId if updating
-  //     if (editingCoffeeMix) {
-  //       formData.append("CoffeeMixId", editingCoffeeMix.coffeeMixId.toString());
-  //     }
-
-  //     // Add image if available
-  //     const imageFile = values.image?.[0]?.originFileObj;
-  //     if (imageFile) {
-  //       formData.append("image", imageFile);
-  //     } else if (editingCoffeeMix && editingCoffeeMix.imagePath) {
-  //       // If editing and no new image selected, keep existing image path
-  //       formData.append("ImagePath", editingCoffeeMix.imagePath);
-  //     }
-
-  //     // Prepare CoffeeMixDetails as individual form entries (not as JSON)
-  //     let detailIndex = 0;
-  //     coffeeBeanLs.forEach((coffeeBean, index) => {
-  //       if (coffeePercents[index] > 0) {
-  //         // Add each detail as separate form fields using array index notation
-  //         formData.append(
-  //           `CoffeeMixDetails[${detailIndex}].coffeeMixId`,
-  //           editingCoffeeMix ? editingCoffeeMix.coffeeMixId.toString() : "0"
-  //         );
-  //         formData.append(
-  //           `CoffeeMixDetails[${detailIndex}].coffeeBeanId`,
-  //           coffeeBean.coffeeBeanId.toString()
-  //         );
-  //         formData.append(
-  //           `CoffeeMixDetails[${detailIndex}].percentage`,
-  //           coffeePercents[index].toString()
-  //         );
-
-  //         detailIndex++;
-  //       }
-  //     });
-
-  //     // Debug formData
-  //     console.log("FormData contents:");
-  //     for (let pair of formData.entries()) {
-  //       console.log(pair[0] + ": " + pair[1]);
-  //     }
-
-  //     let response;
-  //     if (editingCoffeeMix) {
-  //       response = await updateCoffeeMix(formData);
-  //       setData((prevData) =>
-  //         prevData.map((coffee) =>
-  //           coffee.coffeeMixId === editingCoffeeMix.coffeeMixId
-  //             ? { ...coffee, ...response }
-  //             : coffee
-  //         )
-  //       );
-  //     } else {
-  //       response = await createCoffeeMix(formData);
-  //       setData((prevData) => [...prevData, response]);
-  //     }
-
-  //     handleCancel();
-  //     getCoffeeMix(); // Refresh data after changes
-  //   } catch (error) {
-  //     console.error("Fail to save Coffee Mix", error);
-  //   }
-  // };
 
   const handleSubmit = async (values) => {
     try {
@@ -630,10 +341,14 @@ function CoffeeMixManagement() {
 
   const getCoffeeMix = async () => {
     try {
-      const res = await fetchCoffeeMix();
+      setIsLoading(true);
+      const res = await getCoffeeMixAdmin();
       setData(res);
     } catch (error) {
       console.error("Error fetching coffee Mix", error);
+      setData([]);
+    } finally {
+      setIsLoading(false);
     }
   };
   const getCategoryCoffeeMix = async () => {
@@ -748,7 +463,27 @@ function CoffeeMixManagement() {
         onCancel={handleCancel}
         footer={null}
       >
-        <Form form={form} layout="vertical" onFinish={handleSubmit}>
+        <Form
+          form={form}
+          layout="vertical"
+          onFinish={handleSubmit}
+          // Add initialValues to prevent uncontrolled to controlled warning
+          initialValues={{
+            name: "",
+            description: "",
+            recommendFor: "",
+            categoryId: null,
+            price: null,
+            origin: "",
+            roastType: "",
+            recommendBrewingMethod: "",
+            taste: "",
+            weightInGrams: null,
+            caffeinePercent: null,
+            bitterness: null,
+            image: [],
+          }}
+        >
           <Form.Item
             label="CoffeeMix Name"
             name="name"
@@ -937,45 +672,6 @@ function CoffeeMixManagement() {
                 </button>
               )}
             </Upload>
-            {/* <div>
-              {previewImage && (
-                <div className="mb-3">
-                  <p className="mb-1">Current Image:</p>
-                  <img
-                    src={previewImage}
-                    alt="Current coffee mix"
-                    style={{ width: 100, height: 100, objectFit: "cover" }}
-                    className="rounded-md border"
-                  />
-                </div>
-              )}
-              <Upload
-                listType="picture-card"
-                maxCount={1}
-                showPreviewIcon={false}
-                beforeUpload={() => false}
-                customRequest={({ file, onSuccess }) => {
-                  setTimeout(() => {
-                    onSuccess("ok");
-                  }, 0);
-                }}
-              >
-                {form.getFieldValue("image")?.length > 0 ? null : (
-                  <button
-                    style={{
-                      color: "inherit",
-                      cursor: "inherit",
-                      border: 0,
-                      background: "none",
-                    }}
-                    type="button"
-                  >
-                    <PlusOutlined />
-                    <div style={{ marginTop: 8 }}>Upload</div>
-                  </button>
-                )}
-              </Upload>
-            </div> */}
           </Form.Item>
 
           <div className="mb-4">
@@ -1052,13 +748,16 @@ function CoffeeMixManagement() {
 const DescriptionCell = ({ text }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
+  // Add a check to ensure text is a string before checking length
+  const safeText = text || "";
+
   return (
     <div>
       <p className="line-clamp-2 overflow-hidden">
-        {text.length > 100 ? text.substring(0, 100) + "..." : text}
+        {safeText.length > 100 ? safeText.substring(0, 100) + "..." : safeText}
       </p>
 
-      {text.length > 100 && (
+      {safeText.length > 100 && (
         <button
           className="text-blue-500 hover:underline mt-1"
           onClick={() => setIsModalOpen(true)}
@@ -1073,7 +772,7 @@ const DescriptionCell = ({ text }) => {
         onCancel={() => setIsModalOpen(false)}
         footer={null}
       >
-        <ul className="whitespace-pre-line list-none">{text}</ul>
+        <p className="whitespace-pre-line">{safeText}</p>
       </Modal>
     </div>
   );
