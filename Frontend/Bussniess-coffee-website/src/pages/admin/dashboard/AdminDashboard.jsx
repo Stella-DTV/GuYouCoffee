@@ -464,7 +464,6 @@ import { LiaFileInvoiceDollarSolid, LiaMoneyBillSolid } from "react-icons/lia";
 import { BsBoxSeam } from "react-icons/bs";
 import { Avatar, ConfigProvider, Select } from "antd";
 // import { LuExternalLink } from "react-icons/lu";
-import { FiInbox } from "react-icons/fi";
 import axios from "axios";
 
 function AdminDashboard() {
