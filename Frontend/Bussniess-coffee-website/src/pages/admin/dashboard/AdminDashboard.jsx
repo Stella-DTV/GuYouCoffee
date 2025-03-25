@@ -445,7 +445,7 @@
 
 // export default AdminDashboard;
 
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import "./AdminDashboard.scss";
 import {
   Bar,
@@ -462,8 +462,8 @@ import {
 } from "recharts";
 import { LiaFileInvoiceDollarSolid, LiaMoneyBillSolid } from "react-icons/lia";
 import { BsBoxSeam } from "react-icons/bs";
-import { Avatar, ConfigProvider, Select, Tooltip } from "antd";
-import { LuExternalLink } from "react-icons/lu";
+import { Avatar, ConfigProvider, Select } from "antd";
+// import { LuExternalLink } from "react-icons/lu";
 import { FiInbox } from "react-icons/fi";
 import axios from "axios";
 
@@ -474,8 +474,8 @@ function AdminDashboard() {
   const [totalSoldProducts, setTotalSoldProducts] = useState(0);
   const [topSellProduct, setTopSellProduct] = useState([]);
   const [monthlyStatistics, setMonthlyStatistics] = useState([]);
-  const [selectedItem, setSelectedItem] = useState("week1");
-  const [selectTimeChart, setSelectTimeChart] = useState("month");
+  const [selectedItem, setSelectedItem] = useState("3");
+  // const [selectTimeChart, setSelectTimeChart] = useState("month");
 
   const token =
     "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6IjE0NjhlZDY5LWE3NjAtNDZjZC05ODUwLWE2YjBhZWUyNDMzMiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL25hbWVpZGVudGlmaWVyIjoiMTQ2OGVkNjktYTc2MC00NmNkLTk4NTAtYTZiMGFlZTI0MzMyIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiY3VzdG9tZXIiLCJqdGkiOiJmMjQ1MjdmNC1hNGJjLTQxMDMtOGMyZi02YmMwMWEwOTQyYjAiLCJleHAiOjE3NDU0ODcyMTksImlzcyI6IkNvZmZlU2hvcF9CRV9sb2NhbGhvc3QiLCJhdWQiOiJDb2ZmZVNob3BfQkVfbG9jYWxob3N0In0.T22rdgG9bd0ImszNYWJ9lXSr5edpFWVVrdpE7oEroVg";
@@ -602,21 +602,18 @@ function AdminDashboard() {
                   }}
                 >
                   <Avatar.Group size={46}>
-                    {newOrderList.slice(0, 5).map((order, index) => (
-                      <Avatar
-                        key={order.orderId}
-                        src={`https://i.pravatar.cc/150?u=${order.userId}`}
-                      />
-                    ))}
-                    {newOrderList.length > 5 && (
-                      <Avatar
-                        style={{
-                          backgroundColor: "#f56a00",
-                        }}
-                      >
-                        +{newOrderList.length - 5}
-                      </Avatar>
-                    )}
+                    <Avatar src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNvZCqz4-PBWDi5iG5yJ7LHJKD8HtCskVg1A&s" />
+                    <Avatar src="https://img.cand.com.vn/resize/800x800/NewFiles/Images/2022/06/21/image_6487327-1655781685213.JPG" />
+                    <Avatar src="https://gcs.tripi.vn/public-tripi/tripi-feed/img/473769Wrn/son-tung-m-tp-59477.jpg" />
+                    <Avatar src="https://vnn-imgs-f.vgcloud.vn/2021/08/21/10/10-ngoi-sao-noi-tieng-nhat-trung-quoc-2021-3.jpg?width=260&s=sfkaYXeFk-r4EjTxUscZaw" />
+                    <Avatar src="https://gcs.tripi.vn/public-tripi/tripi-feed/img/473732ZDl/trieu-le-dinh-540132.jpg" />
+                    <Avatar
+                      style={{
+                        backgroundColor: "#f56a00",
+                      }}
+                    >
+                      +N
+                    </Avatar>
                   </Avatar.Group>
                 </ConfigProvider>
               </div>
@@ -630,7 +627,7 @@ function AdminDashboard() {
           {newOrderList.map((order) => (
             <div className="order-wrapper" key={order.orderId}>
               <div className="order-item">
-                <img src="https://via.placeholder.com/150" alt="order img" />
+                <img src="/imgs/coffee3.png" alt="order img" />
               </div>
               <div className="order-item">
                 <p>#{order.orderId}</p>
@@ -649,9 +646,9 @@ function AdminDashboard() {
                 </p>
               </div>
               <div className="order-item">
-                <span>
+                {/* <span>
                   <LuExternalLink />
-                </span>
+                </span> */}
               </div>
             </div>
           ))}
@@ -664,7 +661,7 @@ function AdminDashboard() {
                   <h2>Thống kê tháng này</h2>
                   <h1>{TotalRevenue}</h1>
                 </div>
-                <div className="wrapper-item">
+                {/* <div className="wrapper-item">
                   <span
                     className={selectTimeChart === "week" ? "active" : ""}
                     onClick={() => setSelectTimeChart("week")}
@@ -677,7 +674,7 @@ function AdminDashboard() {
                   >
                     Tháng
                   </span>
-                </div>
+                </div> */}
               </div>
               <div className="wrapper-items">
                 <div className="chart-info">
@@ -697,16 +694,8 @@ function AdminDashboard() {
                     style={{ width: 300, height: 40 }}
                     options={[
                       {
-                        value: "week1",
-                        label: "Week 1",
-                      },
-                      {
-                        value: "week2",
-                        label: "Week 2",
-                      },
-                      {
-                        value: "week3",
-                        label: "Week 3",
+                        value: "3",
+                        label: "Tháng 3",
                       },
                     ]}
                   />
@@ -722,10 +711,10 @@ function AdminDashboard() {
                 <div className="top-sell-item" key={product.coffeeMixId}>
                   <img src={product.imagePath} alt="product img" />
                   <h2>{product.name}</h2>
-                  <span>
+                  {/* <span>
                     <FiInbox />
                     <p>{product.totalSales}kg</p>
-                  </span>
+                  </span> */}
                 </div>
               ))}
             </div>
