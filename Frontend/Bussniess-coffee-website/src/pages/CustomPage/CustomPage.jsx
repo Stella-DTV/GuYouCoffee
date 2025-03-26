@@ -65,6 +65,8 @@ const CustomPage = () => {
     5: false,
   });
 
+  const [isLoading, setIsLoading] = useState(true);
+
   // Initialize coffee percentages
   useEffect(() => {
     if (Array.isArray(coffeeBeanLs) && coffeeBeanLs.length > 0) {
@@ -83,10 +85,19 @@ const CustomPage = () => {
   useEffect(() => {
     const getAllCoffeeBean = async () => {
       try {
+        setIsLoading(true);
         const res = await fetchAllCoffeeBean();
         setCoffeeBeanLs(res.items);
+
+        const initialPercents = res.items.map((_, index) =>
+          index === 0 ? 100 : 0
+        );
+        setCoffeePercents(initialPercents);
+
+        setIsLoading(false);
       } catch (error) {
         console.error("Error fetching coffee bean", error);
+        setIsLoading(false);
       }
     };
 
@@ -371,12 +382,43 @@ const CustomPage = () => {
 
   const updatePercent = (index, change) => {
     const newPercents = [...coffeePercents];
-    const newValue = newPercents[index] + change;
-    const total = coffeePercents.reduce((sum, p) => sum + p, 0);
 
-    if (newValue < 0 || newValue > 100 || total + change > 100) return;
+    // Calculate the total current percentage
+    const currentTotal = newPercents.reduce((sum, p) => sum + p, 0);
 
-    newPercents[index] = newValue;
+    // If changing the last item
+    if (index === newPercents.length - 1) {
+      // Adjust the first item in the opposite direction
+      const firstItemChange = -change;
+      const firstItemNewValue = newPercents[0] + firstItemChange;
+
+      // Validate first item change
+      if (firstItemNewValue >= 0 && firstItemNewValue <= 100) {
+        newPercents[0] = firstItemNewValue;
+        newPercents[index] += change;
+      }
+    }
+    // If changing any other item
+    else {
+      // Find the next index to adjust (circular)
+      const nextIndex = (index + 1) % newPercents.length;
+
+      // Calculate new values
+      const newValue = newPercents[index] + change;
+      const nextNewValue = newPercents[nextIndex] - change;
+
+      // Validate changes
+      if (
+        newValue >= 0 &&
+        newValue <= 100 &&
+        nextNewValue >= 0 &&
+        nextNewValue <= 100
+      ) {
+        newPercents[index] = newValue;
+        newPercents[nextIndex] = nextNewValue;
+      }
+    }
+
     setCoffeePercents(newPercents);
   };
 
@@ -834,6 +876,9 @@ const CustomPage = () => {
                 { value: "birthday", label: "Birthday" },
                 { value: "thanks", label: "Thanks Giving" },
                 { value: "halloween", label: "Halloween" },
+                { value: "lunar", label: "Lunar New Year" },
+                { value: "christmas", label: "Christmas" },
+                { value: "woman", label: "Woman Day" },
               ]}
             />
           </ConfigProvider>

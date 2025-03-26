@@ -145,7 +145,7 @@ const CustomerOrder = () => {
                   <h3 className="font-semibold">{item.name}</h3>
                   <div className="text-gray-600">
                     <p>Quantity: {item.quantity}</p>
-                    <p>Unit Price: {item.unitPrice.toLocaleString()} VND</p>
+                    {/* <p>Unit Price: {item.unitPrice.toLocaleString()} VND</p> */}
                   </div>
                 </div>
                 <div className="font-bold">

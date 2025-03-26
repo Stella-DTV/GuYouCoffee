@@ -115,7 +115,7 @@ function AdminLayout() {
 
   // Tạo danh sách breadcrumb items
   const breadcrumbItems = [
-    { path: "/", label: "Home" }, // Home luôn là mục đầu tiên
+    { path: "/admin/dashboard", label: "Home" }, // Home luôn là mục đầu tiên
     ...pathParts.map((part, index) => {
       const path = `/${pathParts.slice(0, index + 1).join("/")}`;
       return { path, label: formatLabel(part) };

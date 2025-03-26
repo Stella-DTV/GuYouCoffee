@@ -57,13 +57,13 @@ export const getAllOrders = async (pageNumber = 1, pageSize = 10) => {
 
 export const updateOrderDetail = async (orderDetailId, quantity) => {
   try {
-    const token = localStorage.getItem('token'); // Assuming token is stored in localStorage
+    const user = JSON.parse(Cookies.get("userData"));
     const response = await api.put(
       '/api/orderdetail',
       { orderDetailId, quantity },
       {
         headers: {
-          'Authorization': `Bearer ${token}`,
+          'Authorization': `Bearer ${user.verificationToken}`,
         }
       }
     );
@@ -76,12 +76,12 @@ export const updateOrderDetail = async (orderDetailId, quantity) => {
 
 export const deleteOrderDetail = async (orderDetailId) => {
   try {
-    const token = localStorage.getItem('token'); // Assuming token is stored in localStorage
+   const user = JSON.parse(Cookies.get("userData"));
     const response = await api.delete(
       `/api/orderdetail/${orderDetailId}`,
       {
         headers: {
-          'Authorization': `Bearer ${token}`
+          'Authorization': `Bearer ${user.verificationToken}`
         }
       }
     );

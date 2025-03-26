@@ -307,4 +307,64 @@ export const layout4 = {
       icon: "/Sticker/icons/halloween_icon_3.png",
     },
   ],
+  lunar: [
+    {
+      id: 1,
+      name: "lunar 1",
+      imgPath: "/Sticker/lunar_1.png",
+      icon: "/Sticker/icons/lunar_icon_1.png",
+    },
+    {
+      id: 2,
+      name: "lunar 2",
+      imgPath: "/Sticker/lunar_2.png",
+      icon: "/Sticker/icons/lunar_icon_2.png",
+    },
+    {
+      id: 3,
+      name: "lunar 3",
+      imgPath: "/Sticker/lunar_3.png",
+      icon: "/Sticker/icons/lunar_icon_3.png",
+    },
+  ],
+  christmas: [
+    {
+      id: 1,
+      name: "christmas 1",
+      imgPath: "/Sticker/christmas_1.png",
+      icon: "/Sticker/icons/christmas_icon_1.png",
+    },
+    {
+      id: 2,
+      name: "christmas 2",
+      imgPath: "/Sticker/christmas_2.png",
+      icon: "/Sticker/icons/christmas_icon_2.png",
+    },
+    {
+      id: 3,
+      name: "christmas 3",
+      imgPath: "/Sticker/christmas_3.png",
+      icon: "/Sticker/icons/christmas_icon_3.png",
+    },
+  ],
+  woman: [
+    {
+      id: 1,
+      name: "woman 1",
+      imgPath: "/Sticker/woman_day_1.png",
+      icon: "/Sticker/icons/woman_icon_1.png",
+    },
+    {
+      id: 2,
+      name: "woman 2",
+      imgPath: "/Sticker/woman_day_2.png",
+      icon: "/Sticker/icons/woman_icon_2.png",
+    },
+    {
+      id: 3,
+      name: "woman 3",
+      imgPath: "/Sticker/woman_day_3.png",
+      icon: "/Sticker/icons/woman_icon_3.png",
+    },
+  ],
 };
