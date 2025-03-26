@@ -58,7 +58,7 @@ function FlipCard({ coffee }) {
             <p>30% Robusta</p> */}
             {coffee?.coffeeMixDetails
               .map((coffee) => `${coffee.percentage}% ${coffee.coffeBeanName}`)
-              .join("/n")}
+              .join(" - ")}
             {/* <p>30% Robusta</p> */}
           </span>
         </div>

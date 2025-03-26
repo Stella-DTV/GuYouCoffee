@@ -149,7 +149,7 @@ const CustomerOrder = () => {
                   </div>
                 </div>
                 <div className="font-bold">
-                  Total: {(item.quantity * item.unitPrice).toLocaleString()} VND
+                  Total: {item.quantity.toLocaleString()} VND
                 </div>
               </div>
             ))}
