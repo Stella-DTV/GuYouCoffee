@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { ConfigProvider, Table, Tag, Modal, Button } from "antd";
 // import { formatDate, formatCurrency } from "@/utils/formatters"; // Assume you have these utility functions
 import Cookies from "js-cookie";
+import { api } from "@/untils/config";
 
 function OrderAdminPage() {
   const [orders, setOrders] = useState([]);
@@ -16,16 +17,9 @@ function OrderAdminPage() {
         ? JSON.parse(Cookies.get("userData")).verificationToken
         : null;
 
-      const response = await fetch(
-        "https://guyouapiservices20250320132433.azurewebsites.net/api/order/getall",
-        {
-          method: "GET",
-          headers: {
-            accept: "text/plain",
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      const response = await api.get("/api/order/getall", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
 
       if (!response.ok) {
         throw new Error("Failed to fetch orders");
